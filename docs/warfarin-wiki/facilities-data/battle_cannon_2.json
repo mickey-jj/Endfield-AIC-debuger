@@ -1,0 +1,3499 @@
+{
+ "loaderData": {
+  "routes/$lang.facilities.$slug": {
+   "lang": "cn",
+   "response": {
+    "meta": {
+     "id": "battle_cannon_2",
+     "slug": "battle_cannon_2",
+     "name": "高爆榴弹塔",
+     "lang": "cn",
+     "type": "facility",
+     "version": "1.7"
+    },
+    "data": {
+     "factoryBuildingTable": {
+      "allowPlayerMove": true,
+      "bandwidth": 2,
+      "bgOnPanel": "bg_port_battle_cannon_2",
+      "buildCamState": "Factory/CCS_Fac_Building_Medium",
+      "canBatchModeTogglePower": true,
+      "canBatchSelect": true,
+      "canDelete": true,
+      "defaultRendererTemplate": "normal__0",
+      "delConfirmText": "",
+      "desc": "<b>攻击力</b>：<@ba.key>5585</>\n<b>攻击间隔</b>：<@ba.key>3</>秒\n<b>攻击方式</b>：以抛物线发射Ⅱ级榴弹攻击敌人，榴弹会在敌人附近地面爆炸并造成范围<@ba.fire>灼热伤害</>，同时在地面留下一片燃烧区域对敌人造成伤害。",
+      "iconOnPanel": "icon_port_battle_cannon_2",
+      "id": "battle_cannon_2",
+      "inputPorts": [],
+      "limitType": 0,
+      "liquidEnabled": false,
+      "markInfoId": "mark_bd_battle_cannon_2",
+      "modelHeight": 3.6,
+      "name": "高爆榴弹塔",
+      "needPower": true,
+      "onlyShowOnMain": false,
+      "outputPorts": [],
+      "placeDomainLimitCnt": [],
+      "placeDomains": [],
+      "placeLevels": [],
+      "powerConsume": 20,
+      "quickBarFacRegionTypeFlags": 3,
+      "quickBarType": "battle_machine",
+      "range": {
+       "depth": 2,
+       "height": 4,
+       "width": 2,
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "recommendDomains": [],
+      "rendererTemplateMap": {
+       "normal__0": {
+        "logisticBaseUnit": "",
+        "machineId": "battle_cannon_2",
+        "machineLevel": 0,
+        "machineModeType": "normal",
+        "machineRenderId": "battle_cannon_2",
+        "nonLogisticBaseUnit": "pedestal+1_001_02x02_04",
+        "suppressExternalDither": false
+       }
+      },
+      "roadAttachSide": 0,
+      "type": 21
+     },
+     "factoryMachineCraftTable": [],
+     "itemTable": {
+      "backpackCanDiscard": true,
+      "decoDesc": "装配了压缩高爆源石榴弹的抛射装置，相较于普通榴弹塔拥有了更高的范围性杀伤能力。",
+      "desc": "<b>攻击力</b>：<@ba.key>5585</>\n<b>攻击间隔</b>：<@ba.key>3</>秒\n<b>攻击方式</b>：以抛物线发射Ⅱ级榴弹攻击敌人，榴弹会在敌人附近地面爆炸并造成范围<@ba.fire>灼热伤害</>，同时在地面留下一片燃烧区域对敌人造成伤害。",
+      "iconCompositeId": "",
+      "iconId": "item_port_battle_cannon_2",
+      "id": "item_port_battle_cannon_2",
+      "maxBackpackStackCount": 50,
+      "maxStackCount": 10000,
+      "modelKey": "int_drop_building",
+      "name": "高爆榴弹塔",
+      "noObtainWayConditionId": [],
+      "noObtainWayHint": "完成武陵工业计划对应研究后制作",
+      "noObtainWayId": [],
+      "notObtainShow": true,
+      "notObtainShowTimeId": "",
+      "obtainWayIds": [],
+      "outcomeItemIds": [],
+      "rarity": 4,
+      "showAllDepotCount": false,
+      "showingType": 17,
+      "sortId1": -104,
+      "sortId2": 8,
+      "type": 54,
+      "valuableDepotRedDot": false,
+      "valuableTabType": 6
+     }
+    },
+    "refs": {}
+   },
+   "itemsResponse": {
+    "meta": {
+     "lang": "cn",
+     "type": "item",
+     "version": "1.7",
+     "count": 3334
+    },
+    "data": [
+     {
+      "id": "item_port_battle_cannon_2",
+      "slug": "item_port_battle_cannon_2",
+      "name": "高爆榴弹塔",
+      "iconId": "item_port_battle_cannon_2",
+      "iconCompositeId": "",
+      "rarity": 4,
+      "type": 54,
+      "typeName": "功能设备"
+     }
+    ],
+    "refs": {
+     "itemTypeTable": {
+      "0": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 0,
+       "name": "无类型",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 0,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "1": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 1,
+       "name": "货币",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "2": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 2,
+       "name": "货币",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "3": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 3,
+       "name": "活动代币",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "4": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 4,
+       "name": "招聘合同",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "5": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 5,
+       "name": "武器",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 2,
+       "unlockSystemType": 251,
+       "valuableTabType": 1
+      },
+      "6": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 6,
+       "name": "装备",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 3
+      },
+      "7": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 7,
+       "name": "干员培养素材",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "8": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 8,
+       "name": "材料",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 3,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "9": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 9,
+       "name": "普通设备",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 3,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "10": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 10,
+       "name": "特种设备",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 3,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "11": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 11,
+       "name": "物流",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "12": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 12,
+       "name": "STA协议模板",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "13": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 13,
+       "name": "任务物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 5
+      },
+      "14": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 14,
+       "name": "珍贵物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "15": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 15,
+       "name": "收集品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "19": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 19,
+       "name": "基质",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 2,
+       "unlockSystemType": 251,
+       "valuableTabType": 2
+      },
+      "20": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 20,
+       "name": "背包储存格",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "21": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 21,
+       "name": "理智",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "22": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 22,
+       "name": "理智药剂",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "25": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 25,
+       "name": "武器培养素材",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "26": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 26,
+       "name": "武器培养素材",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "27": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 27,
+       "name": "干员培养素材",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "28": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 28,
+       "name": "矿点",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "29": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 29,
+       "name": "珍贵物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "32": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": true,
+       "itemType": 32,
+       "name": "拼块玩法道具",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 7
+      },
+      "33": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 33,
+       "name": "礼物",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "34": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 34,
+       "name": "培养基核",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "35": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 35,
+       "name": "",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "36": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 36,
+       "name": "",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 8
+      },
+      "37": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 37,
+       "name": "行动资历",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 7
+      },
+      "38": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 38,
+       "name": "每日活跃度",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "39": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 39,
+       "name": "配方解锁",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "40": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 40,
+       "name": "产物升级",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "41": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 41,
+       "name": "液体存放点",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "42": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 42,
+       "name": "干员信物",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "43": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 43,
+       "name": "物资箱",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "44": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": false,
+       "itemType": 44,
+       "name": "协议交换凭证",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "45": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 45,
+       "name": "晶石",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "47": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 47,
+       "name": "装备制造模板",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "48": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 48,
+       "name": "战术物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 3,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "49": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 49,
+       "name": "珍贵物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "50": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 50,
+       "name": "珍贵物品",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "51": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": true,
+       "hideNewToast": false,
+       "itemType": 51,
+       "name": "据点发展值",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 7
+      },
+      "52": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 52,
+       "name": "消耗品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 3,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "53": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 53,
+       "name": "调度券",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "54": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 54,
+       "name": "功能设备",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 3,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "55": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 55,
+       "name": "探测器",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "56": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 56,
+       "name": "弹性需求物资",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 7
+      },
+      "57": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": false,
+       "itemType": 57,
+       "name": "情报",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "58": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 58,
+       "name": "拍照滤镜",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "59": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 59,
+       "name": "唱片",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 7
+      },
+      "60": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 60,
+       "name": "基质刻写箱",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "61": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 61,
+       "name": "基质培养素材",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "62": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 62,
+       "name": "限时理智药剂",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "63": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 63,
+       "name": "限时理智药剂",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "64": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 64,
+       "name": "系统蓝图",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "65": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 65,
+       "name": "地区建设值",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 502,
+       "valuableTabType": 6
+      },
+      "66": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 66,
+       "name": "头像",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "67": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 67,
+       "name": "头像框",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "68": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 68,
+       "name": "名片主题",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "69": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 69,
+       "name": "帝江号陈列品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "70": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 70,
+       "name": "拍照贴纸",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "71": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 71,
+       "name": "沉积结核",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 3,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "72": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 72,
+       "name": "沉积具象物",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 3,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "73": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 73,
+       "name": "沉积具象物",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "74": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 74,
+       "name": "醚质晶块",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "75": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": true,
+       "itemType": 75,
+       "name": "研发芯片",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 7
+      },
+      "76": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 76,
+       "name": "干员留影",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "77": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": true,
+       "itemType": 77,
+       "name": "行动刻度",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 7
+      },
+      "78": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 78,
+       "name": "刻写券",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "79": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 79,
+       "name": "货币",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "80": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": true,
+       "itemType": 80,
+       "name": "据点协议容量",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "81": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 81,
+       "name": "限时珍贵物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "82": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 82,
+       "name": "限时珍贵物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "83": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 83,
+       "name": "寻访情报书",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "84": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": true,
+       "itemType": 84,
+       "name": "通行证经验",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "85": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 85,
+       "name": "通行证申请",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "86": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 86,
+       "name": "通行证申请",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "87": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 87,
+       "name": "武器培养素材",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "88": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 88,
+       "name": "装备精锻助剂",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "89": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 89,
+       "name": "月卡兑换凭证",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "90": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 90,
+       "name": "月卡兑换凭证",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "91": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 91,
+       "name": "地区增益",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "92": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 92,
+       "name": "工业科技点数",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 5
+      },
+      "93": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 93,
+       "name": "限时珍贵物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "94": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 94,
+       "name": "限时珍贵物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "95": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 95,
+       "name": "珍贵培养素材",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "96": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 96,
+       "name": "珍贵物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "97": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 97,
+       "name": "理智道具",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "98": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 98,
+       "name": "珍贵物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "99": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 99,
+       "name": "档案库文件",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 56,
+       "valuableTabType": 6
+      },
+      "100": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": true,
+       "itemType": 100,
+       "name": "蚀刻章",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "101": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 101,
+       "name": "随身装置",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 3,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "102": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 102,
+       "name": "气体矿点",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "103": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 103,
+       "name": "ID信息更新卡",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 10
+      },
+      "104": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 104,
+       "name": "ID信息更新卡",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "105": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 105,
+       "name": "拍照动作",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "106": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 106,
+       "name": "客栈经营玩法货币",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "108": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 108,
+       "name": "客栈经营玩法菜品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "109": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 109,
+       "name": "客栈经营玩法菜谱",
+       "showCount": false,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "110": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": true,
+       "itemType": 110,
+       "name": "历程积分",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "111": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 111,
+       "name": "装饰物品",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 11
+      },
+      "112": {
+       "barkWhenGot": false,
+       "bgType": 1,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 112,
+       "name": "装备",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "124": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 124,
+       "name": "客栈无限水",
+       "showCount": true,
+       "showCountInTips": false,
+       "storageSpace": 0,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      },
+      "125": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": false,
+       "hideNewToast": false,
+       "itemType": 125,
+       "name": "锻造溶液",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 2,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 4
+      },
+      "132": {
+       "barkWhenGot": false,
+       "bgType": 0,
+       "hideItemInBagToast": true,
+       "hideNewToast": true,
+       "itemType": 132,
+       "name": "棋牌局内货币",
+       "showCount": true,
+       "showCountInTips": true,
+       "storageSpace": 1,
+       "unlockSystemType": 10000000,
+       "valuableTabType": 6
+      }
+     },
+     "categories": [
+      {
+       "groupId": "wiki_group_item_special",
+       "groupName": "培养素材",
+       "iconId": "icon_wiki_group_item_special",
+       "itemIds": [
+        "item_expcard_stage1_low",
+        "item_expcard_stage1_mid",
+        "item_expcard_stage1_high",
+        "item_expcard_stage2_low",
+        "item_expcard_stage2_high",
+        "item_char_break_stage_1_2",
+        "item_char_break_stage_3_4",
+        "item_char_skill_level_1_6",
+        "item_char_skill_level_7_12",
+        "item_char_skill_specialize_1",
+        "item_char_skill_specialize_2",
+        "item_char_skill_specialize_3",
+        "item_char_skill_specialize_4",
+        "item_char_skill_specialize_5",
+        "item_char_skill_specialize_6",
+        "item_char_skill_crown",
+        "item_weapon_expcard_low",
+        "item_weapon_expcard_mid",
+        "item_weapon_expcard_high",
+        "item_weapon_break_low",
+        "item_weapon_break_high",
+        "item_wpngem_enhance_dust",
+        "item_gem_stable_energy_point_tundra",
+        "item_gem_stable_energy_point_wuling",
+        "item_wpnpotentialup_bp"
+       ]
+      },
+      {
+       "groupId": "wiki_group_item_nature",
+       "groupName": "自然资源",
+       "iconId": "icon_wiki_group_item_nature",
+       "itemIds": [
+        "item_originium_ore",
+        "item_quartz_sand",
+        "item_iron_ore",
+        "item_copper_ore",
+        "item_plant_moss_1",
+        "item_plant_moss_seed_1",
+        "item_plant_moss_2",
+        "item_plant_moss_seed_2",
+        "item_plant_moss_3",
+        "item_plant_moss_seed_3",
+        "item_plant_bbflower_1",
+        "item_plant_bbflower_seed_1",
+        "item_plant_grass_1",
+        "item_plant_grass_seed_1",
+        "item_plant_grass_2",
+        "item_plant_grass_seed_2",
+        "item_plant_tundra_wood",
+        "item_liquid_water",
+        "item_liquid_acid",
+        "item_gas_inert",
+        "item_gas_xiranite",
+        "item_plant_moss_spc_1",
+        "item_plant_moss_spc_2",
+        "item_plant_grass_spc_1",
+        "item_plant_grass_spc_2",
+        "item_plant_sp_1",
+        "item_plant_sp_seed_1",
+        "item_plant_sp_2",
+        "item_plant_sp_seed_2",
+        "item_plant_sp_3",
+        "item_plant_sp_seed_3",
+        "item_plant_sp_4",
+        "item_plant_sp_seed_4",
+        "item_plant_grass_spmushroom_1",
+        "item_corp_potato_1",
+        "item_corp_potato_seed_1",
+        "item_byproduct_potato_1",
+        "item_corp_tomato_1",
+        "item_corp_tomato_seed_1",
+        "item_corp_cabbage_1",
+        "item_corp_cabbage_seed_1",
+        "item_corp_cabbage_2",
+        "item_corp_sugarcane_1",
+        "item_corp_sugarcane_seed_1",
+        "item_corp_bean_1",
+        "item_corp_bean_seed_1",
+        "item_byproduct_bean_1",
+        "item_corp_mushroom_1",
+        "item_corp_mushroom_seed_1",
+        "item_corp_mushroom_2",
+        "item_corp_strawberry_1",
+        "item_corp_strawberry_seed_1",
+        "item_corp_strawberry_2",
+        "item_corp_whitegourd_1",
+        "item_corp_whitegourd_seed_1",
+        "item_corp_canolaflower_1",
+        "item_corp_canolaflower_seed_1",
+        "item_ranch_meat_1",
+        "item_ranch_meat_2",
+        "item_ranch_milk_1",
+        "item_ranch_milk_2",
+        "item_ranch_egg_1",
+        "item_ranch_egg_2",
+        "item_ranch_fishmeat_1",
+        "item_ranch_fishmeat_2"
+       ]
+      },
+      {
+       "groupId": "wiki_group_item_material",
+       "groupName": "采集材料",
+       "iconId": "icon_wiki_group_item_material",
+       "itemIds": [
+        "item_plant_tundra_insect_1",
+        "item_plant_tundra_insect_2",
+        "item_muck_feces_1",
+        "item_drop_agmelee_1",
+        "item_drop_agrange_1",
+        "item_drop_lbmob_1",
+        "item_drop_erhound_1",
+        "item_drop_hsmob_1",
+        "item_drop_dog_1",
+        "item_drop_slimeml_1",
+        "item_drop_lbshield_1",
+        "item_drop_agfly_1",
+        "item_drop_wgslime_1",
+        "item_drop_wgthorns_1",
+        "item_drop_hsfly_1",
+        "item_drop_ethillu_1",
+        "item_drop_jzmonk_1",
+        "item_drop_slwood_1",
+        "item_drop_inkbiter_1",
+        "item_drop_mimicw_1",
+        "item_drop_lbshamman_1",
+        "item_drop_firebat_1",
+        "item_drop_hscrane_1",
+        "item_drop_wgshoal_1",
+        "item_drop_hshog_1",
+        "item_drop_inkkirin_1",
+        "item_drop_lbtough_1",
+        "item_drop_hvybow_1",
+        "item_drop_agdisk_1",
+        "item_drop_hsmino_1",
+        "item_drop_sandb_1",
+        "item_drop_lbroshan_1",
+        "item_drop_hstiger_1",
+        "item_drop_jzogre_1",
+        "item_drop_klcreatures_1",
+        "item_drop_klbuds_1",
+        "item_drop_klcaps_1",
+        "item_drop_babyents_1",
+        "item_drop_inklion_1",
+        "item_drop_mushbug_1",
+        "item_drop_mushro_1",
+        "item_drop_agshield_1",
+        "item_drop_wgabyss_1",
+        "item_drop_hsbear_1"
+       ]
+      },
+      {
+       "groupId": "wiki_group_item_nurturance",
+       "groupName": "珍贵材料",
+       "iconId": "icon_wiki_group_item_nurturance",
+       "itemIds": [
+        "item_plant_mushroom_1_1",
+        "item_plant_mushroom_seed_1_1",
+        "item_plant_mushroom_1_2",
+        "item_plant_mushroom_seed_1_2",
+        "item_plant_mushroom_1_3",
+        "item_plant_mushroom_seed_1_3",
+        "item_plant_crylplant_1_1",
+        "item_plant_crylplant_seed_1_1",
+        "item_plant_crylplant_1_2",
+        "item_plant_crylplant_seed_1_2",
+        "item_plant_crylplant_1_3",
+        "item_plant_crylplant_seed_1_3",
+        "item_plant_spcstone_1_1",
+        "item_plant_spcstone_seed_1_1",
+        "item_plant_spcstone_1_2",
+        "item_plant_spcstone_seed_1_2",
+        "item_plant_spcstone_1_3",
+        "item_plant_spcstone_seed_1_3",
+        "item_plant_mushroom_2_1",
+        "item_plant_mushroom_seed_2_1",
+        "item_plant_crylplant_2_1",
+        "item_plant_crylplant_seed_2_1",
+        "item_plant_spcstone_2_1",
+        "item_plant_spcstone_seed_2_1",
+        "item_plant_mushroom_2_2",
+        "item_plant_mushroom_seed_2_2",
+        "item_plant_crylplant_2_2",
+        "item_plant_crylplant_seed_2_2",
+        "item_plant_spcstone_2_2",
+        "item_plant_spcstone_seed_2_2",
+        "item_plant_mushroom_2_3",
+        "item_plant_mushroom_seed_2_3",
+        "item_plant_crylplant_2_3",
+        "item_plant_crylplant_seed_2_3",
+        "item_plant_spcstone_2_3",
+        "item_plant_spcstone_seed_2_3"
+       ]
+      },
+      {
+       "groupId": "wiki_group_item_product",
+       "groupName": "工业产物",
+       "iconId": "icon_wiki_group_item_product",
+       "itemIds": [
+        "item_liquid_plant_grass_1",
+        "item_liquid_plant_grass_2",
+        "item_liquid_xiranite",
+        "item_liquid_xiranite_enr",
+        "item_liquid_xiranite_poly",
+        "item_liquid_xiranite_lowpoly",
+        "item_liquid_copper",
+        "item_liquid_copper_enr",
+        "item_liquid_sewage",
+        "item_gas_water",
+        "item_gas_acid",
+        "item_gas_xiranite_enr",
+        "item_gas_copper",
+        "item_gas_copper_enr",
+        "item_gas_copper_enr2",
+        "item_gas_copper_enr_heng",
+        "item_gas_xiranite_enr_heng",
+        "item_gas_copper_bright_turbid",
+        "item_gas_copper_bright_clear",
+        "item_carbon_mtl",
+        "item_crystal_shell",
+        "item_quartz_glass",
+        "item_iron_nugget",
+        "item_copper_nugget",
+        "item_carbon_enr",
+        "item_crystal_enr",
+        "item_quartz_enr",
+        "item_iron_enr",
+        "item_copper_enr",
+        "item_copper_enr2",
+        "item_copper_ming",
+        "item_copper_hui",
+        "item_copper_enr_heng",
+        "item_copper_bright",
+        "item_muck_xiranite_1",
+        "item_muck_inn_1",
+        "item_muck_inn_4",
+        "item_xiranite_powder",
+        "item_xiranite_enr_powder",
+        "item_xiranite_ming",
+        "item_xiranite_hui",
+        "item_xiranite_enr_heng",
+        "item_xiranite_poly",
+        "item_xiranite_lowpoly",
+        "item_carbon_powder",
+        "item_originium_powder",
+        "item_crystal_powder",
+        "item_quartz_powder",
+        "item_iron_powder",
+        "item_copper_powder",
+        "item_plant_moss_powder_3",
+        "item_plant_bbflower_powder_1",
+        "item_plant_moss_enr_powder_1",
+        "item_plant_moss_enr_powder_2",
+        "item_carbon_enr_powder",
+        "item_originium_enr_powder",
+        "item_crystal_enr_powder",
+        "item_quartz_enr_powder",
+        "item_iron_enr_powder",
+        "item_glass_bottle",
+        "item_iron_bottle",
+        "item_glass_enr_bottle",
+        "item_iron_enr_bottle",
+        "item_copper_bottle",
+        "item_copper_enr_bottle",
+        "item_copper_jar",
+        "item_glass_cmpt",
+        "item_iron_cmpt",
+        "item_glass_enr_cmpt",
+        "item_iron_enr_cmpt",
+        "item_copper_cmpt",
+        "item_copper_enr_cmpt",
+        "item_copper_enr2_cmpt",
+        "item_copper_ming_cmpt",
+        "item_copper_hui_cmpt",
+        "item_copper_bright_cmpt",
+        "item_equip_script_1",
+        "item_equip_script_2",
+        "item_equip_script_3",
+        "item_equip_script_4",
+        "item_equip_script_4_1",
+        "item_equip_script_4_2",
+        "item_equip_script_4_3",
+        "item_proc_battery_1",
+        "item_proc_battery_2",
+        "item_proc_battery_3",
+        "item_proc_battery_4",
+        "item_proc_battery_5",
+        "item_proc_battery_6",
+        "item_filter_core",
+        "item_copper_xiranite_ming",
+        "item_copper_xiranite_hui",
+        "item_copper_bright_cube",
+        "item_activity_xiranite_bottle",
+        "item_activity_xiranite_cmpt",
+        "item_activity_xiranite_enr_bottle",
+        "item_activity_xiranite_enr_cmpt",
+        "item_activity_xiranite_enr_tool",
+        "item_activity_xiranite_hulu",
+        "item_activity_xiranite_enr_hulu",
+        "item_activity_xiranite_nugget",
+        "item_activity_xiranite_box",
+        "item_activity_copper_xiranite_tool",
+        "item_activity_xiranite_enr_nugget",
+        "item_activity_xiranite_enr_box",
+        "item_activity_copper_poly_gas",
+        "item_activity_copper_poly",
+        "item_activity_copper_poly_cmpt",
+        "item_activity_copper_poly_tool",
+        "item_activity_xiranite_lung",
+        "item_activity_xiranite_enr_lung",
+        "item_Ingredient_flour_1",
+        "item_Ingredient_paprika_1",
+        "item_Ingredient_starch_1",
+        "item_Ingredient_sugar_1",
+        "item_Ingredient_oil_1",
+        "item_Ingredient_spices_1",
+        "item_byproduct_potato_moss_1",
+        "item_byproduct_bean_moss_1",
+        "item_ranch_fodder_1",
+        "item_ranch_fodder_2",
+        "item_fbottle_xiranenr_grass_2",
+        "item_fbottle_glass_water",
+        "item_fbottle_glass_acid",
+        "item_fbottle_glass_sewage",
+        "item_fbottle_glass_grass_1",
+        "item_fbottle_glass_grass_2",
+        "item_fbottle_glass_xiranite",
+        "item_fbottle_glass_xiranite_enr",
+        "item_fbottle_glass_xiranite_poly",
+        "item_fbottle_glass_xiranite_lowpoly",
+        "item_fbottle_glass_copper",
+        "item_fbottle_glass_copper_enr",
+        "item_fbottle_glassenr_water",
+        "item_fbottle_glassenr_acid",
+        "item_fbottle_glassenr_sewage",
+        "item_fbottle_glassenr_grass_1",
+        "item_fbottle_glassenr_grass_2",
+        "item_fbottle_glassenr_xiranite",
+        "item_fbottle_glassenr_xiranite_enr",
+        "item_fbottle_glassenr_xiranite_poly",
+        "item_fbottle_glassenr_xiranite_lowpoly",
+        "item_fbottle_glassenr_copper",
+        "item_fbottle_glassenr_copper_enr",
+        "item_fbottle_iron_water",
+        "item_fbottle_iron_acid",
+        "item_fbottle_iron_sewage",
+        "item_fbottle_iron_grass_1",
+        "item_fbottle_iron_grass_2",
+        "item_fbottle_iron_xiranite",
+        "item_fbottle_iron_xiranite_enr",
+        "item_fbottle_iron_xiranite_poly",
+        "item_fbottle_iron_xiranite_lowpoly",
+        "item_fbottle_iron_copper",
+        "item_fbottle_iron_copper_enr",
+        "item_fbottle_ironenr_water",
+        "item_fbottle_ironenr_acid",
+        "item_fbottle_ironenr_sewage",
+        "item_fbottle_ironenr_grass_1",
+        "item_fbottle_ironenr_grass_2",
+        "item_fbottle_ironenr_xiranite",
+        "item_fbottle_ironenr_xiranite_enr",
+        "item_fbottle_ironenr_xiranite_poly",
+        "item_fbottle_ironenr_xiranite_lowpoly",
+        "item_fbottle_ironenr_copper",
+        "item_fbottle_ironenr_copper_enr",
+        "item_fbottle_copper_water",
+        "item_fbottle_copper_acid",
+        "item_fbottle_copper_sewage",
+        "item_fbottle_copper_grass_1",
+        "item_fbottle_copper_grass_2",
+        "item_fbottle_copper_xiranite",
+        "item_fbottle_copper_xiranite_enr",
+        "item_fbottle_copper_xiranite_poly",
+        "item_fbottle_copper_xiranite_lowpoly",
+        "item_fbottle_copper_copper",
+        "item_fbottle_copper_copper_enr",
+        "item_fbottle_copperenr_water",
+        "item_fbottle_copperenr_acid",
+        "item_fbottle_copperenr_sewage",
+        "item_fbottle_copperenr_grass_1",
+        "item_fbottle_copperenr_grass_2",
+        "item_fbottle_copperenr_xiranite",
+        "item_fbottle_copperenr_xiranite_enr",
+        "item_fbottle_copperenr_xiranite_poly",
+        "item_fbottle_copperenr_xiranite_lowpoly",
+        "item_fbottle_copperenr_copper",
+        "item_fbottle_copperenr_copper_enr",
+        "item_gasjar_copper_gas_water",
+        "item_gasjar_copper_gas_acid",
+        "item_gasjar_copper_gas_xiranite",
+        "item_gasjar_copper_gas_xiranite_enr",
+        "item_gasjar_copper_gas_inert",
+        "item_gasjar_copper_gas_copper",
+        "item_gasjar_copper_gas_copper_enr",
+        "item_gasjar_copper_gas_copper_enr2",
+        "item_gasjar_copper_gas_copper_bright_turbid",
+        "item_gasjar_copper_gas_copper_bright_clear",
+        "item_gasjar_copper_gas_xiranite_enr_heng",
+        "item_gasjar_copper_gas_copper_enr_heng"
+       ]
+      },
+      {
+       "groupId": "wiki_group_item_usable",
+       "groupName": "可用道具",
+       "iconId": "icon_wiki_group_item_usable",
+       "itemIds": [
+        "item_proc_bomb_1",
+        "item_plant_moss_powder_1",
+        "item_plant_moss_powder_2",
+        "item_plant_grass_powder_1",
+        "item_plant_grass_powder_2",
+        "item_plant_moss_spc_powder_1",
+        "item_plant_moss_spc_powder_2",
+        "item_plant_grass_spc_powder_1",
+        "item_plant_grass_spc_powder_2",
+        "item_bottled_rec_hp_1",
+        "item_bottled_rec_hp_2",
+        "item_bottled_food_1",
+        "item_bottled_food_2",
+        "item_bottled_food_4",
+        "item_bottled_rec_hp_4",
+        "item_bottled_rec_hp_3",
+        "item_bottled_food_3",
+        "item_bottled_food_5",
+        "item_bottled_rec_hp_5",
+        "item_bottled_flower1spc_1",
+        "item_bottled_flower1spc_2",
+        "item_bottled_flower2spc_1",
+        "item_bottled_flower2spc_2",
+        "item_bottled_grass1spc_1",
+        "item_bottled_grass2spc_1",
+        "item_bottled_flower1spc_3",
+        "item_bottled_flower2spc_3",
+        "item_bottled_grass1spc_2",
+        "item_bottled_grass2spc_2",
+        "item_bottled_insec1_1",
+        "item_bottled_insec2_1",
+        "item_bottled_moss_1_2_1",
+        "item_bottled_insec1_2",
+        "item_bottled_insec2_2",
+        "item_agmelee_1_moss_1_lbmob_1_1",
+        "item_agrange_1_moss_2_lbmob_1_1",
+        "item_lbmob_1_dog_1_moss_1_1",
+        "item_lbshamman_1_agmelee_1_1",
+        "item_dog_1_slimeml_1_1",
+        "item_slimeml_1_agrange_1_moss_2_1",
+        "item_mimicw_1_moss_1_moss_2_1",
+        "item_lbmob_1_lbshamman_1_sp_1_1",
+        "item_firebat_1_agrange_1_1",
+        "item_erhound_1_agmelee_1_moss_1_1",
+        "item_lbshield_1_slimeml_1_dog_1_1",
+        "item_agfly_1_agmelee_1_moss_2_1",
+        "item_hsmob_1_dog_1_1",
+        "item_wgslime_1_wgthorns_1_1",
+        "item_wgshoal_1_grass_1_grass_2_1",
+        "item_ethillu_1_wgslime_1_wgthorns_1_1",
+        "item_agmelee_1_sp_2_slimeml_1_1",
+        "item_lbmob_1_moss_2_bottled_1",
+        "item_agrange_1_lbshamman_bottled_1",
+        "item_agrange_1_erhound_1_sp_1_1",
+        "item_bottled_moss_2_animal_1",
+        "item_corp3_grass1_1",
+        "item_corp4_grass2_1",
+        "item_sp_1_moss_1_agmelee_1_1",
+        "item_sp_2_moss_2_agrange_1_1",
+        "item_slimeml_1_erhound_1_agfly_1_1",
+        "item_hsmob_1_grass_2_1",
+        "item_hscrane_1_hsmob_1_grass_1_1",
+        "item_wgslime_1_hsmob_1_grass_2_1",
+        "item_wgthorns_1_hshog_1_hsmob_1_1",
+        "item_hshog_1_hsmob_1_slimeml_1_1",
+        "item_hsfly_1_slimeml_1_hsmob_1_1",
+        "item_dog_hsmob_corp_1",
+        "item_jzmonk_1_hsmob_1_1",
+        "item_klcreatures_1_wgthorns_1_1",
+        "item_klbuds_1_hsfly_1_1",
+        "item_slwood_1_hshog_1_1",
+        "item_inkkirin_1_hscrane_1_1",
+        "item_jzmonk_1_mushbug_spmushroom1_1",
+        "item_wgthorns_1_mushbug_spmushroom1_1",
+        "item_corp1_animal_1",
+        "item_corp2_animal_1",
+        "item_corp3_animal_1",
+        "item_corp4_animal_1",
+        "item_corp4_spc",
+        "item_inkbiter_1_wgshoal_1_1",
+        "item_inn_drink_1",
+        "item_inn_drink_2",
+        "item_inn_drink_3",
+        "item_inn_drink_4",
+        "item_inn_drink_5",
+        "item_inn_drink_6",
+        "item_inn_drink_7",
+        "item_inn_drink_8",
+        "item_inn_drink_9",
+        "item_inn_drink_10"
+       ]
+      },
+      {
+       "groupId": "wiki_group_item_other",
+       "groupName": "功能道具",
+       "iconId": "icon_wiki_group_item_other",
+       "itemIds": [
+        "item_spaceship_cmpt_1",
+        "item_spaceship_cmpt_2",
+        "item_factech_tundra_point",
+        "item_factech_jinlong_point",
+        "item_domain_tundra_coupon",
+        "item_domain_jinlong_coupon",
+        "item_factech_tundra_key",
+        "item_factech_jinlong_key",
+        "item_spaceship_key_1"
+       ]
+      },
+      {
+       "groupId": "wiki_group_item_portable_device",
+       "groupName": "随身装置",
+       "iconId": "icon_wiki_group_item_portable_device",
+       "itemIds": [
+        "item_device_xiranite_nexus_1",
+        "item_device_xiranite_nexus_2",
+        "item_device_xiranite_nexus_3",
+        "item_device_xiranite_radar_1",
+        "item_device_balloon_recycle_1",
+        "item_device_balloon_recycle_2",
+        "item_device_balloon_recycle_3",
+        "item_arrow_chip_multiple",
+        "item_arrow_chip_shield_breaker",
+        "item_arrow_chip_frozen",
+        "item_arrow_chip_bomb",
+        "item_arrow_chip_penetrate",
+        "item_device_buff_snow_1",
+        "item_device_buff_snow_2",
+        "item_device_buff_snow_3",
+        "item_device_buff_ink_1",
+        "item_device_buff_ink_2",
+        "item_device_buff_ink_3",
+        "item_device_buff_mushroom_1",
+        "item_device_buff_mushroom_2",
+        "item_device_buff_mushroom_3"
+       ]
+      },
+      {
+       "groupId": "wiki_group_item_gift",
+       "groupName": "干员礼物",
+       "iconId": "icon_wiki_group_item_gift",
+       "itemIds": [
+        "item_gift_tundra_1",
+        "item_gift_tundra_2",
+        "item_gift_tundra_3",
+        "item_gift_tundra_4",
+        "item_gift_tundra_5",
+        "item_gift_tundra_6",
+        "item_gift_tundra_7",
+        "item_gift_jinlong_1",
+        "item_gift_jinlong_2",
+        "item_gift_jinlong_3",
+        "item_gift_jinlong_4",
+        "item_gift_jinlong_5",
+        "item_gift_jinlong_6",
+        "item_gift_jinlong_7",
+        "item_gift_jinlong_8",
+        "item_gift_jinlong_9",
+        "item_gift_jinlong_10",
+        "item_gift_jinlong_11",
+        "item_gift_jinlong_12",
+        "item_gift_jinlong_13",
+        "item_gift_jinlong_14",
+        "item_gift_jinlong_15"
+       ]
+      }
+     ],
+     "itemIconCompositeTable": {
+      "item_icon_composite_Inn_recipe": {
+       "bgIcons": [
+        "item_icon_bg_recipe_qualitycolor_grey",
+        "item_icon_bg_recipe_qualitycolor_green",
+        "item_icon_bg_recipe_qualitycolor_blue",
+        "item_icon_bg_recipe_qualitycolor_purple",
+        "item_icon_bg_recipe_qualitycolor_gold",
+        "item_icon_bg_recipe_qualitycolor_orange"
+       ],
+       "iconTransType": 1,
+       "id": "item_icon_composite_Inn_recipe",
+       "markIcon": "",
+       "noRarityBgColor": "e9e9e999",
+       "showRarity": false
+      },
+      "item_icon_composite_big_gem": {
+       "bgIcons": [],
+       "iconTransType": 2,
+       "id": "item_icon_composite_big_gem",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": true
+      },
+      "item_icon_composite_itemUpgrade_medicine": {
+       "bgIcons": [],
+       "iconTransType": 0,
+       "id": "item_icon_composite_itemUpgrade_medicine",
+       "markIcon": "item_icon_mark_upgrade",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_big_gem_skill": {
+       "bgIcons": [
+        "item_gem_rarity_5",
+        "item_gem_rarity_5",
+        "item_gem_rarity_5",
+        "item_gem_rarity_5",
+        "item_gem_rarity_5",
+        "item_gem_rarity_5"
+       ],
+       "iconTransType": 2,
+       "id": "item_icon_composite_big_gem_skill",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": true
+      },
+      "item_icon_composite_blueprint": {
+       "bgIcons": [
+        "item_icon_bg_blueprint",
+        "item_icon_bg_blueprint",
+        "item_icon_bg_blueprint",
+        "item_icon_bg_blueprint",
+        "item_icon_bg_blueprint",
+        "item_icon_bg_blueprint"
+       ],
+       "iconTransType": 1,
+       "id": "item_icon_composite_blueprint",
+       "markIcon": "item_icon_mark_unlocked",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_20": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_20",
+       "markIcon": "item_icon_subscript_add_20",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_charpotentialup": {
+       "bgIcons": [
+        "item_potential_4star",
+        "item_potential_4star",
+        "item_potential_4star",
+        "item_potential_4star",
+        "item_potential_5star",
+        "item_potential_6star"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_charpotentialup",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": true
+      },
+      "item_icon_composite_formulaUnlock_device": {
+       "bgIcons": [
+        "item_icon_bg_equip_qualitycolor_grey",
+        "item_icon_bg_equip_qualitycolor_green",
+        "item_icon_bg_equip_qualitycolor_blue",
+        "item_icon_bg_equip_qualitycolor_purple",
+        "item_icon_bg_equip_qualitycolor_gold",
+        "item_icon_bg_equip_qualitycolor_gold"
+       ],
+       "iconTransType": 1,
+       "id": "item_icon_composite_formulaUnlock_device",
+       "markIcon": "item_icon_mark_unlocked",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_formulaUnlock_equip": {
+       "bgIcons": [
+        "item_icon_bg_equip_qualitycolor_grey",
+        "item_icon_bg_equip_qualitycolor_green",
+        "item_icon_bg_equip_qualitycolor_blue",
+        "item_icon_bg_equip_qualitycolor_purple",
+        "item_icon_bg_equip_qualitycolor_gold",
+        "item_icon_bg_equip_qualitycolor_gold"
+       ],
+       "iconTransType": 1,
+       "id": "item_icon_composite_formulaUnlock_equip",
+       "markIcon": "item_icon_mark_unlocked",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_200": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_200",
+       "markIcon": "item_icon_subscript_add_200",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_formulaUnlock_food": {
+       "bgIcons": [
+        "item_icon_bg_food_qualitycolor_grey",
+        "item_icon_bg_food_qualitycolor_green",
+        "item_icon_bg_food_qualitycolor_blue",
+        "item_icon_bg_food_qualitycolor_purple",
+        "item_icon_bg_food_qualitycolor_gold",
+        "item_icon_bg_food_qualitycolor_gold"
+       ],
+       "iconTransType": 1,
+       "id": "item_icon_composite_formulaUnlock_food",
+       "markIcon": "item_icon_mark_unlocked",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_15": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_15",
+       "markIcon": "item_icon_subscript_add_15",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_800": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_800",
+       "markIcon": "item_icon_subscript_add_800",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_formulaUnlock_medicine": {
+       "bgIcons": [
+        "item_icon_bg_medicine_qualitycolor_grey",
+        "item_icon_bg_medicine_qualitycolor_green",
+        "item_icon_bg_medicine_qualitycolor_blue",
+        "item_icon_bg_medicine_qualitycolor_purple",
+        "item_icon_bg_medicine_qualitycolor_gold",
+        "item_icon_bg_medicine_qualitycolor_gold"
+       ],
+       "iconTransType": 1,
+       "id": "item_icon_composite_formulaUnlock_medicine",
+       "markIcon": "item_icon_mark_unlocked",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_level_1": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_level_1",
+       "markIcon": "item_icon_subscript_level_1",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_level_3": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_level_3",
+       "markIcon": "item_icon_subscript_level_3",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_gasPoint": {
+       "bgIcons": [
+        "item_icon_bg_gas",
+        "item_icon_bg_gas",
+        "item_icon_bg_gas",
+        "item_icon_bg_gas",
+        "item_icon_bg_gas",
+        "item_icon_bg_gas"
+       ],
+       "iconTransType": 1,
+       "id": "item_icon_composite_gasPoint",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_itemUpgrade_device": {
+       "bgIcons": [],
+       "iconTransType": 0,
+       "id": "item_icon_composite_itemUpgrade_device",
+       "markIcon": "item_icon_mark_upgrade",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_100": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_100",
+       "markIcon": "item_icon_subscript_add_100",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_itemUpgrade_food": {
+       "bgIcons": [],
+       "iconTransType": 0,
+       "id": "item_icon_composite_itemUpgrade_food",
+       "markIcon": "item_icon_mark_upgrade",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_minePoint": {
+       "bgIcons": [
+        "item_icon_bg_miner",
+        "item_icon_bg_miner",
+        "item_icon_bg_miner",
+        "item_icon_bg_miner",
+        "item_icon_bg_miner",
+        "item_icon_bg_miner"
+       ],
+       "iconTransType": 1,
+       "id": "item_icon_composite_minePoint",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_onlyIcon": {
+       "bgIcons": [],
+       "iconTransType": 0,
+       "id": "item_icon_composite_onlyIcon",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_regionbuff_level_1": {
+       "bgIcons": [],
+       "iconTransType": 0,
+       "id": "item_icon_composite_regionbuff_level_1",
+       "markIcon": "item_icon_subscript_level_1",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_regionbuff_level_2": {
+       "bgIcons": [],
+       "iconTransType": 0,
+       "id": "item_icon_composite_regionbuff_level_2",
+       "markIcon": "item_icon_subscript_level_2",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_regionbuff_level_3": {
+       "bgIcons": [],
+       "iconTransType": 0,
+       "id": "item_icon_composite_regionbuff_level_3",
+       "markIcon": "item_icon_subscript_level_3",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_300": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_300",
+       "markIcon": "item_icon_subscript_add_300",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_stm_band_bd_1": {
+       "bgIcons": [
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_stm_band_bd_1",
+       "markIcon": "item_icon_subscript_add_1",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_600": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_600",
+       "markIcon": "item_icon_subscript_add_600",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_percentage_5": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_percentage_5",
+       "markIcon": "item_icon_subscript_percentage_5",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_stm_band_bd_2": {
+       "bgIcons": [
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_stm_band_bd_2",
+       "markIcon": "item_icon_subscript_add_2",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_700": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_700",
+       "markIcon": "item_icon_subscript_add_700",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_stm_band_bd_3": {
+       "bgIcons": [
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_stm_band_bd_3",
+       "markIcon": "item_icon_subscript_add_3",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_stm_band_bd_4": {
+       "bgIcons": [
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement",
+        "item_icon_bg_settlement"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_stm_band_bd_4",
+       "markIcon": "item_icon_subscript_add_4",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_systembp_blue": {
+       "bgIcons": [
+        "item_icon_bg_blueprint_blue",
+        "item_icon_bg_blueprint_blue",
+        "item_icon_bg_blueprint_blue",
+        "item_icon_bg_blueprint_blue",
+        "item_icon_bg_blueprint_blue",
+        "item_icon_bg_blueprint_blue"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_systembp_blue",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_level_2": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_level_2",
+       "markIcon": "item_icon_subscript_level_2",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_systembp_cyan": {
+       "bgIcons": [
+        "item_icon_bg_blueprint_cyan",
+        "item_icon_bg_blueprint_cyan",
+        "item_icon_bg_blueprint_cyan",
+        "item_icon_bg_blueprint_cyan",
+        "item_icon_bg_blueprint_cyan",
+        "item_icon_bg_blueprint_cyan"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_systembp_cyan",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_percentage_10": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_percentage_10",
+       "markIcon": "item_icon_subscript_percentage_10",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_systembp_gray": {
+       "bgIcons": [
+        "item_icon_bg_blueprint_gray",
+        "item_icon_bg_blueprint_gray",
+        "item_icon_bg_blueprint_gray",
+        "item_icon_bg_blueprint_gray",
+        "item_icon_bg_blueprint_gray",
+        "item_icon_bg_blueprint_gray"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_systembp_gray",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_systembp_green": {
+       "bgIcons": [
+        "item_icon_bg_blueprint_green",
+        "item_icon_bg_blueprint_green",
+        "item_icon_bg_blueprint_green",
+        "item_icon_bg_blueprint_green",
+        "item_icon_bg_blueprint_green",
+        "item_icon_bg_blueprint_green"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_systembp_green",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_150": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_150",
+       "markIcon": "item_icon_subscript_add_150",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_systembp_orange": {
+       "bgIcons": [
+        "item_icon_bg_blueprint_orange",
+        "item_icon_bg_blueprint_orange",
+        "item_icon_bg_blueprint_orange",
+        "item_icon_bg_blueprint_orange",
+        "item_icon_bg_blueprint_orange",
+        "item_icon_bg_blueprint_orange"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_systembp_orange",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_systembp_purple": {
+       "bgIcons": [
+        "item_icon_bg_blueprint_purple",
+        "item_icon_bg_blueprint_purple",
+        "item_icon_bg_blueprint_purple",
+        "item_icon_bg_blueprint_purple",
+        "item_icon_bg_blueprint_purple",
+        "item_icon_bg_blueprint_purple"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_systembp_purple",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_systembp_yellow": {
+       "bgIcons": [
+        "item_icon_bg_blueprint_yellow",
+        "item_icon_bg_blueprint_yellow",
+        "item_icon_bg_blueprint_yellow",
+        "item_icon_bg_blueprint_yellow",
+        "item_icon_bg_blueprint_yellow",
+        "item_icon_bg_blueprint_yellow"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_systembp_yellow",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_5": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_5",
+       "markIcon": "item_icon_subscript_add_5",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_waterPoint": {
+       "bgIcons": [
+        "item_icon_bg_liquid",
+        "item_icon_bg_liquid",
+        "item_icon_bg_liquid",
+        "item_icon_bg_liquid",
+        "item_icon_bg_liquid",
+        "item_icon_bg_liquid"
+       ],
+       "iconTransType": 1,
+       "id": "item_icon_composite_waterPoint",
+       "markIcon": "",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_1": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_1",
+       "markIcon": "item_icon_subscript_add_1",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_10": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_10",
+       "markIcon": "item_icon_subscript_add_10",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_1000": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_1000",
+       "markIcon": "item_icon_subscript_add_1000",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_900": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_900",
+       "markIcon": "item_icon_subscript_add_900",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_2": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_2",
+       "markIcon": "item_icon_subscript_add_2",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_25": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_25",
+       "markIcon": "item_icon_subscript_add_25",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_3": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_3",
+       "markIcon": "item_icon_subscript_add_3",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_30": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_30",
+       "markIcon": "item_icon_subscript_add_30",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_3000": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_3000",
+       "markIcon": "item_icon_subscript_add_3000",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_4": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_4",
+       "markIcon": "item_icon_subscript_add_4",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_percentage_50": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_percentage_50",
+       "markIcon": "item_icon_subscript_percentage_50",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_400": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_400",
+       "markIcon": "item_icon_subscript_add_400",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_50": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_50",
+       "markIcon": "item_icon_subscript_add_50",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_500": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_500",
+       "markIcon": "item_icon_subscript_add_500",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_percentage_20": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_percentage_20",
+       "markIcon": "item_icon_subscript_percentage_20",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_add_5000": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_add_5000",
+       "markIcon": "item_icon_subscript_add_5000",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_percentage_15": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_percentage_15",
+       "markIcon": "item_icon_subscript_percentage_15",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_percentage_25": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_percentage_25",
+       "markIcon": "item_icon_subscript_percentage_25",
+       "noRarityBgColor": "",
+       "showRarity": false
+      },
+      "item_icon_composite_weekraid_percentage_30": {
+       "bgIcons": [
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg",
+        "icon_weekraid_tech_bg"
+       ],
+       "iconTransType": 0,
+       "id": "item_icon_composite_weekraid_percentage_30",
+       "markIcon": "item_icon_subscript_percentage_30",
+       "noRarityBgColor": "",
+       "showRarity": false
+      }
+     },
+     "fullBottleTable": {
+      "item_fbottle_copper_acid": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_acid",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_acid"
+      },
+      "item_fbottle_copper_copper": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_copper",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper"
+      },
+      "item_fbottle_copper_copper_enr": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_copper_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper_enr"
+      },
+      "item_fbottle_copper_grass_1": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_grass_1",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_1"
+      },
+      "item_fbottle_copper_grass_2": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_grass_2",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_2"
+      },
+      "item_fbottle_ironenr_xiranite_poly": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_xiranite_poly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_poly"
+      },
+      "item_fbottle_copper_sewage": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_sewage",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_sewage"
+      },
+      "item_fbottle_glassenr_xiranite_enr": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_xiranite_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_enr"
+      },
+      "item_fbottle_glassenr_xiranite_poly": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_xiranite_poly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_poly"
+      },
+      "item_fbottle_copper_water": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_water",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_water"
+      },
+      "item_fbottle_copper_xiranite": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_xiranite",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite"
+      },
+      "item_fbottle_copperenr_copper": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_copper",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper"
+      },
+      "item_fbottle_copper_xiranite_enr": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_xiranite_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_enr"
+      },
+      "item_fbottle_copper_xiranite_poly": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_xiranite_poly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_poly"
+      },
+      "item_fbottle_iron_copper": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_copper",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper"
+      },
+      "item_fbottle_ironenr_grass_1": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_grass_1",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_1"
+      },
+      "item_fbottle_ironenr_xiranite_enr": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_xiranite_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_enr"
+      },
+      "item_fbottle_copper_xiranite_lowpoly": {
+       "emptyBottleId": "item_copper_bottle",
+       "id": "item_fbottle_copper_xiranite_lowpoly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_lowpoly"
+      },
+      "item_fbottle_xiranenr_grass_2": {
+       "emptyBottleId": "item_activity_xiranite_enr_bottle",
+       "id": "item_fbottle_xiranenr_grass_2",
+       "liquidCapacity": 5,
+       "liquidId": "item_liquid_plant_grass_2"
+      },
+      "item_fbottle_copperenr_acid": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_acid",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_acid"
+      },
+      "item_fbottle_glassenr_copper_enr": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_copper_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper_enr"
+      },
+      "item_fbottle_iron_xiranite_enr": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_xiranite_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_enr"
+      },
+      "item_fbottle_copperenr_copper_enr": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_copper_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper_enr"
+      },
+      "item_fbottle_iron_sewage": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_sewage",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_sewage"
+      },
+      "item_fbottle_iron_water": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_water",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_water"
+      },
+      "item_fbottle_copperenr_grass_1": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_grass_1",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_1"
+      },
+      "item_fbottle_ironenr_acid": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_acid",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_acid"
+      },
+      "item_fbottle_copperenr_grass_2": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_grass_2",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_2"
+      },
+      "item_fbottle_copperenr_xiranite_lowpoly": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_xiranite_lowpoly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_lowpoly"
+      },
+      "item_fbottle_glassenr_grass_2": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_grass_2",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_2"
+      },
+      "item_fbottle_iron_xiranite_poly": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_xiranite_poly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_poly"
+      },
+      "item_fbottle_ironenr_water": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_water",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_water"
+      },
+      "item_fbottle_copperenr_sewage": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_sewage",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_sewage"
+      },
+      "item_fbottle_copperenr_water": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_water",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_water"
+      },
+      "item_fbottle_ironenr_copper": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_copper",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper"
+      },
+      "item_fbottle_copperenr_xiranite": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_xiranite",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite"
+      },
+      "item_fbottle_copperenr_xiranite_enr": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_xiranite_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_enr"
+      },
+      "item_fbottle_glass_grass_2": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_grass_2",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_2"
+      },
+      "item_fbottle_copperenr_xiranite_poly": {
+       "emptyBottleId": "item_copper_enr_bottle",
+       "id": "item_fbottle_copperenr_xiranite_poly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_poly"
+      },
+      "item_fbottle_glass_acid": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_acid",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_acid"
+      },
+      "item_fbottle_iron_grass_2": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_grass_2",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_2"
+      },
+      "item_fbottle_ironenr_grass_2": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_grass_2",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_2"
+      },
+      "item_fbottle_glass_copper": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_copper",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper"
+      },
+      "item_fbottle_glass_copper_enr": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_copper_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper_enr"
+      },
+      "item_fbottle_glass_grass_1": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_grass_1",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_1"
+      },
+      "item_fbottle_glass_sewage": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_sewage",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_sewage"
+      },
+      "item_fbottle_iron_grass_1": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_grass_1",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_1"
+      },
+      "item_fbottle_glass_water": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_water",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_water"
+      },
+      "item_fbottle_glass_xiranite": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_xiranite",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite"
+      },
+      "item_fbottle_glass_xiranite_enr": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_xiranite_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_enr"
+      },
+      "item_fbottle_glass_xiranite_lowpoly": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_xiranite_lowpoly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_lowpoly"
+      },
+      "item_fbottle_glass_xiranite_poly": {
+       "emptyBottleId": "item_glass_bottle",
+       "id": "item_fbottle_glass_xiranite_poly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_poly"
+      },
+      "item_fbottle_glassenr_acid": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_acid",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_acid"
+      },
+      "item_fbottle_glassenr_copper": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_copper",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper"
+      },
+      "item_fbottle_glassenr_grass_1": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_grass_1",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_plant_grass_1"
+      },
+      "item_fbottle_glassenr_sewage": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_sewage",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_sewage"
+      },
+      "item_fbottle_glassenr_water": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_water",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_water"
+      },
+      "item_fbottle_glassenr_xiranite": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_xiranite",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite"
+      },
+      "item_fbottle_glassenr_xiranite_lowpoly": {
+       "emptyBottleId": "item_glass_enr_bottle",
+       "id": "item_fbottle_glassenr_xiranite_lowpoly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_lowpoly"
+      },
+      "item_fbottle_iron_acid": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_acid",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_acid"
+      },
+      "item_fbottle_iron_copper_enr": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_copper_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper_enr"
+      },
+      "item_fbottle_iron_xiranite": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_xiranite",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite"
+      },
+      "item_fbottle_iron_xiranite_lowpoly": {
+       "emptyBottleId": "item_iron_bottle",
+       "id": "item_fbottle_iron_xiranite_lowpoly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_lowpoly"
+      },
+      "item_fbottle_ironenr_copper_enr": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_copper_enr",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_copper_enr"
+      },
+      "item_fbottle_ironenr_sewage": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_sewage",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_sewage"
+      },
+      "item_fbottle_ironenr_xiranite": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_xiranite",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite"
+      },
+      "item_fbottle_ironenr_xiranite_lowpoly": {
+       "emptyBottleId": "item_iron_enr_bottle",
+       "id": "item_fbottle_ironenr_xiranite_lowpoly",
+       "liquidCapacity": 1,
+       "liquidId": "item_liquid_xiranite_lowpoly"
+      }
+     },
+     "fullGasJarTable": {
+      "item_gasjar_copper_gas_acid": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_acid",
+       "id": "item_gasjar_copper_gas_acid"
+      },
+      "item_gasjar_copper_gas_copper": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_copper",
+       "id": "item_gasjar_copper_gas_copper"
+      },
+      "item_gasjar_copper_gas_copper_bright_turbid": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_copper_bright_turbid",
+       "id": "item_gasjar_copper_gas_copper_bright_turbid"
+      },
+      "item_gasjar_copper_gas_copper_enr": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_copper_enr",
+       "id": "item_gasjar_copper_gas_copper_enr"
+      },
+      "item_gasjar_copper_gas_water": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_water",
+       "id": "item_gasjar_copper_gas_water"
+      },
+      "item_gasjar_copper_gas_copper_bright_clear": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_copper_bright_clear",
+       "id": "item_gasjar_copper_gas_copper_bright_clear"
+      },
+      "item_gasjar_copper_gas_copper_enr2": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_copper_enr2",
+       "id": "item_gasjar_copper_gas_copper_enr2"
+      },
+      "item_gasjar_copper_gas_copper_enr_heng": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_copper_enr_heng",
+       "id": "item_gasjar_copper_gas_copper_enr_heng"
+      },
+      "item_gasjar_copper_gas_inert": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_inert",
+       "id": "item_gasjar_copper_gas_inert"
+      },
+      "item_gasjar_copper_gas_xiranite": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_xiranite",
+       "id": "item_gasjar_copper_gas_xiranite"
+      },
+      "item_gasjar_copper_gas_xiranite_enr": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_xiranite_enr",
+       "id": "item_gasjar_copper_gas_xiranite_enr"
+      },
+      "item_gasjar_copper_gas_xiranite_enr_heng": {
+       "emptyJarId": "item_copper_jar",
+       "gasCapacity": 1,
+       "gasId": "item_gas_xiranite_enr_heng",
+       "id": "item_gasjar_copper_gas_xiranite_enr_heng"
+      }
+     }
+    }
+   },
+   "facilitiesResponse": {
+    "meta": {
+     "lang": "cn",
+     "type": "facility",
+     "version": "1.7",
+     "count": 136
+    },
+    "data": [
+     {
+      "slug": "battle_cannon_2",
+      "id": "battle_cannon_2",
+      "name": "高爆榴弹塔",
+      "icon": "item_port_battle_cannon_2",
+      "quickBarType": "battle_machine",
+      "type": 21,
+      "rarity": 4
+     }
+    ],
+    "refs": {}
+   }
+  },
+  "root": null,
+  "routes/$lang": null
+ },
+ "actionData": null,
+ "errors": null
+}

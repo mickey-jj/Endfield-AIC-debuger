@@ -1,0 +1,60 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } })
+const errors = []
+p.on('pageerror', (e) => errors.push(e.message))
+p.on('dialog', (d) => d.accept())
+const click = (name) => p.getByRole('button', { name, exact: true }).first().click()
+const ready = () => p.locator('.app[data-run=ready]').waitFor()
+const r = p.locator('.right')
+try {
+  await p.goto(process.env.AIC_URL ?? 'http://127.0.0.1:18790')
+  await p.locator('canvas').waitFor()
+  await p.keyboard.press('F10')
+  await r
+    .getByText(/精炼炉 · furnace0/)
+    .first()
+    .click()
+  await r.getByText('选区调试', { exact: true }).click()
+  await r.getByText(/合成供料 ·/).click()
+  await p.getByLabel('合成供料速度').press('Home')
+  await r.getByText(/合成供料 · 0 /).waitFor()
+  await click('运行仿真')
+  await ready()
+  await p.getByTitle('到最新帧').click()
+  await click('实录对比')
+  await r.getByText(/121 帧 · 边界观测一致/).waitFor()
+  assert.ok(await p.getByLabel('仿真秒数').isDisabled())
+  const first = r.getByRole('button', { name: /首笔跨界/ })
+  const tick = Number((await first.innerText()).match(/第 (\d+)/)[1])
+  await first.click()
+  await p.locator('.app[data-tick="' + tick + '"]').waitFor()
+  await r.getByText(/逐拍边界/).click()
+  await r
+    .getByText(/输入 .*belt0-3 → furnace0/)
+    .first()
+    .waitFor()
+  await click('搭建')
+  await p.keyboard.press('Control+a')
+  await p.keyboard.press('r')
+  await click('运行仿真')
+  await r
+    .getByText(/边界变化/)
+    .first()
+    .waitFor()
+  await r.getByText(/首次变化/).click()
+  await click('返回上层 · 1/8')
+  await ready()
+  await p.locator('.app[data-tick="120"]').waitFor()
+  if (!(await r.getByText('实录对比', { exact: true }).isVisible()))
+    await r.getByText('选区调试', { exact: true }).click()
+  await r.getByText('实录对比', { exact: true }).waitFor()
+  assert.deepEqual(errors, [])
+  console.log('PASS replay boundary, changed B and restored A, first transfer', tick)
+} catch (e) {
+  console.error((await p.locator('body').innerText()).slice(-900), errors)
+  throw e
+} finally {
+  await b.close()
+}

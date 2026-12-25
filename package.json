@@ -1,0 +1,53 @@
+{
+  "name": "aic-industrial-runtime",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "lucide-react": "^1.79.0",
+    "mobx": "6.15.0",
+    "pixi.js": "^8.24.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zod": "^4.5.4"
+  },
+  "scripts": {
+    "build": "tsc -p frontend && vite build --config frontend/vite.config.mjs",
+    "verify": "node tools/build-industrial.mjs && node tools/verify-industrial.mjs && node tools/industrial-report.mjs 1",
+    "build:scala-comparison": "node tools/build-scala-comparison.mjs",
+    "verify:scala-nodes": "node tools/build-scala-comparison.mjs && node .local/compare-topology.mjs --runtime-nodes",
+    "check:scala-plans": "node tools/build-scala-comparison.mjs && node .local/check-native-plans.mjs",
+    "verify:scala-continuous": "node tools/build-scala-comparison.mjs && node tools/verify-compiled-scala.mjs",
+    "verify:scala-transport": "node tools/build-scala-comparison.mjs && node .local/compare-transport.mjs full",
+    "verify:scala-api": "node tools/verify-native-api.mjs",
+    "verify:scala-policies": "node tools/verify-dense-policies.mjs",
+    "verify:scala-harvest": "node tools/verify-dense-policies.mjs harvest",
+    "verify:scala-full": "node tools/build-industrial.mjs && node tools/verify-scala-industrial.mjs",
+    "verify:initial-reference": "node tools/build-industrial.mjs && node tools/verify-initial-reference.mjs",
+    "build:catalog": "node tools/build-industrial.mjs",
+    "typecheck": "tsc -p frontend",
+    "test": "node --experimental-strip-types --test tools/frontend.test.mjs",
+    "test:shoudun": "node --experimental-strip-types tools/verify-complete-shoudun.mjs && node --experimental-strip-types tools/shoudun-dense.test.mjs",
+    "test:long": "node --experimental-transform-types tools/long-replay.mjs",
+    "test:studio": "node --experimental-strip-types --test tools/studio.test.mjs",
+    "test:experiment": "node --experimental-transform-types --test tools/experiment.test.mjs && node tools/verify-experiment.mjs",
+    "test:special": "node --experimental-transform-types --test tools/special.test.mjs && node --experimental-strip-types tools/check-panels.mjs && node --experimental-strip-types tools/verify-special.mjs",
+    "test:full": "node tools/build-reference.mjs && node tools/full-library.mjs",
+    "test:large": "node tools/benchmark-large.mjs",
+    "test:analysis": "node --experimental-transform-types --test tools/analysis.test.mjs && node --experimental-strip-types tools/verify-analysis.mjs",
+    "test:resources": "node --experimental-strip-types --test tools/resources.test.mjs && node tools/verify-resources.mjs && node tools/verify-inventory.mjs",
+    "test:bases": "node tools/verify-bases.mjs",
+    "test:ui": "node --experimental-strip-types tools/verify-web.mjs",
+    "test:storage": "node --experimental-strip-types --test tools/storage-backend.test.mjs",
+    "test:library": "node tools/verify-web-library.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.56.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

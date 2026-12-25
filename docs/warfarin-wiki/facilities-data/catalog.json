@@ -1,0 +1,1093 @@
+{
+ "loaderData": {
+  "routes/$lang.facilities._index": {
+   "lang": "cn",
+   "response": {
+    "meta": {
+     "lang": "cn",
+     "type": "facility",
+     "version": "1.7",
+     "count": 9
+    },
+    "data": [
+     {
+      "groupId": "wiki_group_building_source",
+      "groupName": "资源开采",
+      "iconId": "icon_wiki_group_building_source",
+      "entries": [
+       {
+        "slug": "miner_1",
+        "id": "miner_1",
+        "name": "便携源石矿机",
+        "iconId": "item_port_miner_1",
+        "type": 8,
+        "rarity": 1,
+        "order": 1
+       },
+       {
+        "slug": "miner_2",
+        "id": "miner_2",
+        "name": "电驱矿机",
+        "iconId": "item_port_miner_2",
+        "type": 8,
+        "rarity": 2,
+        "order": 2
+       },
+       {
+        "slug": "miner_3",
+        "id": "miner_3",
+        "name": "二型电驱矿机",
+        "iconId": "item_port_miner_3",
+        "type": 8,
+        "rarity": 3,
+        "order": 3
+       },
+       {
+        "slug": "miner_4",
+        "id": "miner_4",
+        "name": "水驱矿机",
+        "iconId": "item_port_miner_4",
+        "type": 8,
+        "rarity": 3,
+        "order": 4
+       },
+       {
+        "slug": "pump_1",
+        "id": "pump_1",
+        "name": "水泵",
+        "iconId": "item_port_pump_1",
+        "type": 25,
+        "rarity": 2,
+        "order": 5
+       },
+       {
+        "slug": "pump_2",
+        "id": "pump_2",
+        "name": "二型耐酸水泵",
+        "iconId": "item_port_pump_2",
+        "type": 25,
+        "rarity": 3,
+        "order": 6
+       },
+       {
+        "slug": "gas_pump_1",
+        "id": "gas_pump_1",
+        "name": "气体收集泵",
+        "iconId": "item_port_gas_pump_1",
+        "type": 41,
+        "rarity": 2,
+        "order": 7
+       }
+      ]
+     },
+     {
+      "groupId": "wiki_group_building_storage",
+      "groupName": "仓储存取",
+      "iconId": "icon_wiki_group_building_storage",
+      "entries": [
+       {
+        "slug": "storager_1",
+        "id": "storager_1",
+        "name": "协议储存箱",
+        "iconId": "item_port_storager_1",
+        "type": 4,
+        "rarity": 1,
+        "order": 1
+       },
+       {
+        "slug": "loader_1",
+        "id": "loader_1",
+        "name": "仓库存货口",
+        "iconId": "item_port_loader_1",
+        "type": 10,
+        "rarity": 3,
+        "order": 2
+       },
+       {
+        "slug": "unloader_1",
+        "id": "unloader_1",
+        "name": "仓库取货口",
+        "iconId": "item_port_unloader_1",
+        "type": 11,
+        "rarity": 3,
+        "order": 3
+       },
+       {
+        "slug": "liquid_storager_1",
+        "id": "liquid_storager_1",
+        "name": "储液罐",
+        "iconId": "item_port_liquid_storager_1",
+        "type": 24,
+        "rarity": 2,
+        "order": 4
+       },
+       {
+        "slug": "log_hongs_bus",
+        "id": "log_hongs_bus",
+        "name": "仓库存取线基段",
+        "iconId": "item_port_log_hongs_bus",
+        "type": 32,
+        "rarity": 4,
+        "order": 5
+       },
+       {
+        "slug": "log_hongs_bus_source",
+        "id": "log_hongs_bus_source",
+        "name": "仓库存取线源桩",
+        "iconId": "item_port_log_hongs_bus_source",
+        "type": 31,
+        "rarity": 4,
+        "order": 6
+       },
+       {
+        "slug": "udpipe_loader_1",
+        "id": "udpipe_loader_1",
+        "name": "暗管入口",
+        "iconId": "item_port_udpipe_loader_1",
+        "type": 33,
+        "rarity": 3,
+        "order": 7
+       },
+       {
+        "slug": "udpipe_loader_2",
+        "id": "udpipe_loader_2",
+        "name": "多口暗管入口",
+        "iconId": "item_port_udpipe_loader_2",
+        "type": 33,
+        "rarity": 4,
+        "order": 8
+       },
+       {
+        "slug": "udpipe_unloader_1",
+        "id": "udpipe_unloader_1",
+        "name": "暗管出口",
+        "iconId": "item_port_udpipe_unloader_1",
+        "type": 34,
+        "rarity": 3,
+        "order": 9
+       },
+       {
+        "slug": "udpipe_unloader_2",
+        "id": "udpipe_unloader_2",
+        "name": "多口暗管出口",
+        "iconId": "item_port_udpipe_unloader_2",
+        "type": 34,
+        "rarity": 4,
+        "order": 10
+       },
+       {
+        "slug": "gas_storager_1",
+        "id": "gas_storager_1",
+        "name": "储气罐",
+        "iconId": "item_port_gas_storager_1",
+        "type": 24,
+        "rarity": 2,
+        "order": 11
+       },
+       {
+        "slug": "wonder_supply_port_1",
+        "id": "wonder_supply_port_1",
+        "name": "重建供应端口",
+        "iconId": "item_port_wonder_supply_port_1",
+        "type": 44,
+        "rarity": 4,
+        "order": 12
+       }
+      ]
+     },
+     {
+      "groupId": "wiki_group_building_basic",
+      "groupName": "基础生产",
+      "iconId": "icon_wiki_group_building_basic",
+      "entries": [
+       {
+        "slug": "furnance_1",
+        "id": "furnance_1",
+        "name": "精炼炉",
+        "iconId": "item_port_furnance_1",
+        "type": 6,
+        "rarity": 1,
+        "order": 1
+       },
+       {
+        "slug": "grinder_1",
+        "id": "grinder_1",
+        "name": "粉碎机",
+        "iconId": "item_port_grinder_1",
+        "type": 6,
+        "rarity": 1,
+        "order": 2
+       },
+       {
+        "slug": "component_mc_1",
+        "id": "component_mc_1",
+        "name": "配件机",
+        "iconId": "item_port_cmpt_mc_1",
+        "type": 6,
+        "rarity": 2,
+        "order": 3
+       },
+       {
+        "slug": "shaper_1",
+        "id": "shaper_1",
+        "name": "塑形机",
+        "iconId": "item_port_shaper_1",
+        "type": 6,
+        "rarity": 2,
+        "order": 4
+       },
+       {
+        "slug": "planter_1",
+        "id": "planter_1",
+        "name": "种植机",
+        "iconId": "item_port_planter_1",
+        "type": 6,
+        "rarity": 3,
+        "order": 5
+       },
+       {
+        "slug": "seedcollector_1",
+        "id": "seedcollector_1",
+        "name": "采种机",
+        "iconId": "item_port_seedcol_1",
+        "type": 6,
+        "rarity": 3,
+        "order": 6
+       },
+       {
+        "slug": "liquid_cleaner_1",
+        "id": "liquid_cleaner_1",
+        "name": "废料处理机",
+        "iconId": "item_port_liquid_cleaner_1",
+        "type": 28,
+        "rarity": 3,
+        "order": 7
+       },
+       {
+        "slug": "magic_spawner_1",
+        "id": "magic_spawner_1",
+        "name": "明晦炉",
+        "iconId": "item_port_magic_spawner_1",
+        "type": 45,
+        "rarity": 4,
+        "order": 8
+       },
+       {
+        "slug": "magic_spawner_2",
+        "id": "magic_spawner_2",
+        "name": "分影明晦炉",
+        "iconId": "item_port_magic_spawner_2",
+        "type": 45,
+        "rarity": 4,
+        "order": 9
+       }
+      ]
+     },
+     {
+      "groupId": "wiki_group_building_assemble",
+      "groupName": "合成制造",
+      "iconId": "icon_wiki_group_building_assemble",
+      "entries": [
+       {
+        "slug": "winder_1",
+        "id": "winder_1",
+        "name": "装备原件机",
+        "iconId": "item_port_winder_1",
+        "type": 6,
+        "rarity": 1,
+        "order": 1
+       },
+       {
+        "slug": "filling_powder_mc_1",
+        "id": "filling_powder_mc_1",
+        "name": "灌装机",
+        "iconId": "item_port_filling_pd_mc_1",
+        "type": 6,
+        "rarity": 3,
+        "order": 2
+       },
+       {
+        "slug": "tools_assebling_mc_1",
+        "id": "tools_assebling_mc_1",
+        "name": "封装机",
+        "iconId": "item_port_tools_asm_mc_1",
+        "type": 6,
+        "rarity": 3,
+        "order": 3
+       },
+       {
+        "slug": "thickener_1",
+        "id": "thickener_1",
+        "name": "研磨机",
+        "iconId": "item_port_thickener_1",
+        "type": 6,
+        "rarity": 4,
+        "order": 4
+       },
+       {
+        "slug": "mix_pool_1",
+        "id": "mix_pool_1",
+        "name": "反应池",
+        "iconId": "item_port_mix_pool_1",
+        "type": 27,
+        "rarity": 3,
+        "order": 5
+       },
+       {
+        "slug": "mix_pool_2",
+        "id": "mix_pool_2",
+        "name": "扩容反应池",
+        "iconId": "item_port_mix_pool_2",
+        "type": 27,
+        "rarity": 3,
+        "order": 6
+       },
+       {
+        "slug": "xiranite_oven_1",
+        "id": "xiranite_oven_1",
+        "name": "天有洪炉",
+        "iconId": "item_port_xiranite_oven_1",
+        "type": 6,
+        "rarity": 4,
+        "order": 7
+       },
+       {
+        "slug": "liquid_purifier_1",
+        "id": "liquid_purifier_1",
+        "name": "提纯机",
+        "iconId": "item_port_liquid_purifier_1",
+        "type": 6,
+        "rarity": 4,
+        "order": 8
+       },
+       {
+        "slug": "dismantler_1",
+        "id": "dismantler_1",
+        "name": "拆解机",
+        "iconId": "item_port_dismantler_1",
+        "type": 6,
+        "rarity": 3,
+        "order": 9
+       },
+       {
+        "slug": "transmuter_1",
+        "id": "transmuter_1",
+        "name": "液气转化机",
+        "iconId": "item_port_phase_trans_1",
+        "type": 39,
+        "rarity": 4,
+        "order": 10
+       },
+       {
+        "slug": "transmuter_2",
+        "id": "transmuter_2",
+        "name": "固气转化机",
+        "iconId": "item_port_phase_trans_2",
+        "type": 39,
+        "rarity": 4,
+        "order": 11
+       },
+       {
+        "slug": "vaporizer_1",
+        "id": "vaporizer_1",
+        "name": "气体散布机",
+        "iconId": "item_port_vaporizer_1",
+        "type": 40,
+        "rarity": 4,
+        "order": 12
+       },
+       {
+        "slug": "gas_reactor_1",
+        "id": "gas_reactor_1",
+        "name": "气体反应炉",
+        "iconId": "item_port_gas_reactor_1",
+        "type": 6,
+        "rarity": 4,
+        "order": 13
+       },
+       {
+        "slug": "magic_balancer_1",
+        "id": "magic_balancer_1",
+        "name": "平衡炉",
+        "iconId": "item_port_magic_balancer_1",
+        "type": 6,
+        "rarity": 4,
+        "order": 14
+       }
+      ]
+     },
+     {
+      "groupId": "wiki_group_building_electric",
+      "groupName": "电力供应",
+      "iconId": "icon_wiki_group_building_electric",
+      "entries": [
+       {
+        "slug": "power_diffuser_1",
+        "id": "power_diffuser_1",
+        "name": "供电桩",
+        "iconId": "item_port_power_diffuser_1",
+        "type": 23,
+        "rarity": 1,
+        "order": 1
+       },
+       {
+        "slug": "power_diffuser_2",
+        "id": "power_diffuser_2",
+        "name": "息壤供电桩",
+        "iconId": "item_port_power_diffuser_2",
+        "type": 23,
+        "rarity": 1,
+        "order": 2
+       },
+       {
+        "slug": "power_pole_2",
+        "id": "power_pole_2",
+        "name": "中继器",
+        "iconId": "item_port_power_pole_2",
+        "type": 2,
+        "rarity": 1,
+        "order": 3
+       },
+       {
+        "slug": "power_pole_3",
+        "id": "power_pole_3",
+        "name": "息壤中继器",
+        "iconId": "item_port_power_pole_3",
+        "type": 2,
+        "rarity": 1,
+        "order": 4
+       },
+       {
+        "slug": "power_station_1",
+        "id": "power_station_1",
+        "name": "热能池",
+        "iconId": "item_port_power_sta_1",
+        "type": 3,
+        "rarity": 2,
+        "order": 5
+       }
+      ]
+     },
+     {
+      "groupId": "wiki_group_building_extra",
+      "groupName": "功能设备",
+      "iconId": "icon_wiki_group_building_extra",
+      "entries": [
+       {
+        "slug": "carrier_1",
+        "id": "carrier_1",
+        "name": "便捷存取站",
+        "iconId": "item_port_carrier_1",
+        "type": 36,
+        "rarity": 2,
+        "order": 1
+       },
+       {
+        "slug": "marker_1",
+        "id": "marker_1",
+        "name": "留言信标",
+        "iconId": "item_port_marker_1",
+        "type": 35,
+        "rarity": 2,
+        "order": 2
+       },
+       {
+        "slug": "travel_pole_1",
+        "id": "travel_pole_1",
+        "name": "滑索架",
+        "iconId": "item_port_travel_pole_1",
+        "type": 16,
+        "rarity": 2,
+        "order": 3
+       },
+       {
+        "slug": "travel_pole_2",
+        "id": "travel_pole_2",
+        "name": "长距滑索架",
+        "iconId": "item_port_travel_pole_2",
+        "type": 16,
+        "rarity": 4,
+        "order": 4
+       },
+       {
+        "slug": "squirter_1",
+        "id": "squirter_1",
+        "name": "洒水机",
+        "iconId": "item_port_squirter_1",
+        "type": 29,
+        "rarity": 3,
+        "order": 5
+       },
+       {
+        "slug": "dumper_1",
+        "id": "dumper_1",
+        "name": "给水器",
+        "iconId": "item_port_dumper_1",
+        "type": 26,
+        "rarity": 3,
+        "order": 6
+       }
+      ]
+     },
+     {
+      "groupId": "wiki_group_building_battle",
+      "groupName": "战斗辅助",
+      "iconId": "icon_wiki_group_building_battle",
+      "entries": [
+       {
+        "slug": "battle_turret_1",
+        "id": "battle_turret_1",
+        "name": "铳械塔",
+        "iconId": "item_port_battle_turret_1",
+        "type": 21,
+        "rarity": 1,
+        "order": 1
+       },
+       {
+        "slug": "battle_medic_1",
+        "id": "battle_medic_1",
+        "name": "医疗塔",
+        "iconId": "item_port_battle_medic_1",
+        "type": 21,
+        "rarity": 1,
+        "order": 2
+       },
+       {
+        "slug": "battle_cannon_1",
+        "id": "battle_cannon_1",
+        "name": "榴弹塔",
+        "iconId": "item_port_battle_cannon_1",
+        "type": 21,
+        "rarity": 2,
+        "order": 3
+       },
+       {
+        "slug": "battle_frost_1",
+        "id": "battle_frost_1",
+        "name": "液氮塔",
+        "iconId": "item_port_battle_frost_1",
+        "type": 21,
+        "rarity": 2,
+        "order": 4
+       },
+       {
+        "slug": "battle_turret_2",
+        "id": "battle_turret_2",
+        "name": "扩装铳械塔",
+        "iconId": "item_port_battle_turret_2",
+        "type": 21,
+        "rarity": 3,
+        "order": 5
+       },
+       {
+        "slug": "battle_shockwave_1",
+        "id": "battle_shockwave_1",
+        "name": "全向声波塔",
+        "iconId": "item_port_battle_shockwave_1",
+        "type": 21,
+        "rarity": 3,
+        "order": 6
+       },
+       {
+        "slug": "battle_laser_1",
+        "id": "battle_laser_1",
+        "name": "射线塔",
+        "iconId": "item_port_battle_laser_1",
+        "type": 21,
+        "rarity": 4,
+        "order": 7
+       },
+       {
+        "slug": "battle_lightning_1",
+        "id": "battle_lightning_1",
+        "name": "电涌塔",
+        "iconId": "item_port_battle_lightning_1",
+        "type": 21,
+        "rarity": 4,
+        "order": 8
+       },
+       {
+        "slug": "battle_sniper_1",
+        "id": "battle_sniper_1",
+        "name": "哨戒塔",
+        "iconId": "item_port_battle_sniper_1",
+        "type": 21,
+        "rarity": 4,
+        "order": 9
+       },
+       {
+        "slug": "battle_cannon_2",
+        "id": "battle_cannon_2",
+        "name": "高爆榴弹塔",
+        "iconId": "item_port_battle_cannon_2",
+        "type": 21,
+        "rarity": 4,
+        "order": 10
+       },
+       {
+        "slug": "battle_fog_1",
+        "id": "battle_fog_1",
+        "name": "“毒沼”MK-Ⅰ",
+        "iconId": "item_port_battle_fog_1",
+        "type": 21,
+        "rarity": 4,
+        "order": 11
+       },
+       {
+        "slug": "battle_jet_1",
+        "id": "battle_jet_1",
+        "name": "激流塔",
+        "iconId": "item_port_battle_jet_1",
+        "type": 21,
+        "rarity": 4,
+        "order": 12
+       },
+       {
+        "slug": "battle_trap_1",
+        "id": "battle_trap_1",
+        "name": "AF1“熔甲者”",
+        "iconId": "item_port_battle_trap_1",
+        "type": 21,
+        "rarity": 5,
+        "order": 13
+       },
+       {
+        "slug": "battle_laser_2",
+        "id": "battle_laser_2",
+        "name": "高能射线塔",
+        "iconId": "item_port_battle_laser_2",
+        "type": 21,
+        "rarity": 5,
+        "order": 14
+       },
+       {
+        "slug": "battle_debuff_1",
+        "id": "battle_debuff_1",
+        "name": "“酸洗”MK-Ⅰ",
+        "iconId": "item_port_battle_debuff_1",
+        "type": 21,
+        "rarity": 5,
+        "order": 15
+       },
+       {
+        "slug": "battle_rocket_1",
+        "id": "battle_rocket_1",
+        "name": "重锤迫击炮",
+        "iconId": "item_port_battle_rocket_1",
+        "type": 21,
+        "rarity": 5,
+        "order": 16
+       },
+       {
+        "slug": "battle_turret_3",
+        "id": "battle_turret_3",
+        "name": "“暴雨”铳械塔",
+        "iconId": "item_port_battle_turret_3",
+        "type": 21,
+        "rarity": 5,
+        "order": 17
+       },
+       {
+        "slug": "battle_lightning_2",
+        "id": "battle_lightning_2",
+        "name": "甲二型“电荷”",
+        "iconId": "item_port_battle_lightning_2",
+        "type": 21,
+        "rarity": 5,
+        "order": 18
+       }
+      ]
+     },
+     {
+      "groupId": "wiki_group_building_decorate",
+      "groupName": "装饰物品",
+      "iconId": "icon_wiki_group_building_decorate",
+      "entries": [
+       {
+        "slug": "air_dancer_1",
+        "id": "air_dancer_1",
+        "name": "充气教授",
+        "iconId": "item_port_air_dancer_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 1
+       },
+       {
+        "slug": "chubby_lung_stone_1",
+        "id": "chubby_lung_stone_1",
+        "name": "龙泡泡石墩",
+        "iconId": "item_port_chubby_lung_stone_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 2
+       },
+       {
+        "slug": "pear_blossom_bonsai_1",
+        "id": "pear_blossom_bonsai_1",
+        "name": "山樆小景",
+        "iconId": "item_port_pear_blossom_bonsai_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 3
+       },
+       {
+        "slug": "chubby_lung_balloon_1",
+        "id": "chubby_lung_balloon_1",
+        "name": "龙泡泡气球",
+        "iconId": "item_port_chubby_lung_balloon_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 4
+       },
+       {
+        "slug": "jail_1",
+        "id": "jail_1",
+        "name": "虎·牢·关",
+        "iconId": "item_port_jail_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 5
+       },
+       {
+        "slug": "photo_frame_1",
+        "id": "photo_frame_1",
+        "name": "猩红记忆",
+        "iconId": "item_port_photo_frame_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 6
+       },
+       {
+        "slug": "signboard_1",
+        "id": "signboard_1",
+        "name": "震撼美味！",
+        "iconId": "item_port_signboard_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 7
+       },
+       {
+        "slug": "cat_tree_1",
+        "id": "cat_tree_1",
+        "name": "小咆兽活动架",
+        "iconId": "item_port_cat_tree_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 8
+       },
+       {
+        "slug": "microphone_1",
+        "id": "microphone_1",
+        "name": "“缎带之声”麦克风",
+        "iconId": "item_port_microphone_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 9
+       },
+       {
+        "slug": "display_stand_1",
+        "id": "display_stand_1",
+        "name": "“偶像的身姿”立牌",
+        "iconId": "item_port_display_stand_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 10
+       },
+       {
+        "slug": "doll_1",
+        "id": "doll_1",
+        "name": "陪伴款“晨星”玩偶",
+        "iconId": "item_port_doll_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 11
+       },
+       {
+        "slug": "rainbow_1",
+        "id": "rainbow_1",
+        "name": "彩虹",
+        "iconId": "item_port_rainbow_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 12
+       },
+       {
+        "slug": "barbecue_1",
+        "id": "barbecue_1",
+        "name": "炽热宴会",
+        "iconId": "item_port_barbecue_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 13
+       },
+       {
+        "slug": "crystal_ball_1",
+        "id": "crystal_ball_1",
+        "name": "安玛的关切",
+        "iconId": "item_port_crystal_ball_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 14
+       },
+       {
+        "slug": "dream_bubble_1",
+        "id": "dream_bubble_1",
+        "name": "显梦",
+        "iconId": "item_port_dream_bubble_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 15
+       },
+       {
+        "slug": "burger_1",
+        "id": "burger_1",
+        "name": "汉堡之王",
+        "iconId": "item_port_burger_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 16
+       },
+       {
+        "slug": "horse_1",
+        "id": "horse_1",
+        "name": "摇摇怒骊",
+        "iconId": "item_port_horse_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 17
+       },
+       {
+        "slug": "ugly_paint_1",
+        "id": "ugly_paint_1",
+        "name": "挑灯看龙",
+        "iconId": "item_port_ugly_paint_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 18
+       },
+       {
+        "slug": "stock_board_1",
+        "id": "stock_board_1",
+        "name": "调度的具象",
+        "iconId": "item_port_stock_board_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 19
+       },
+       {
+        "slug": "biscuitmountain_1",
+        "id": "biscuitmountain_1",
+        "name": "甜美祈愿",
+        "iconId": "item_port_biscuitmountain_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 20
+       },
+       {
+        "slug": "dg017oven_1",
+        "id": "dg017oven_1",
+        "name": "“甜有蜜炉”",
+        "iconId": "item_port_dg017oven_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 21
+       },
+       {
+        "slug": "mushman_1",
+        "id": "mushman_1",
+        "name": "“真核之子”",
+        "iconId": "item_port_mushman_1",
+        "type": 42,
+        "rarity": 5,
+        "order": 22
+       }
+      ]
+     },
+     {
+      "groupId": "wiki_group_building_soil",
+      "groupName": "种植调配",
+      "iconId": "icon_wiki_group_building_soil",
+      "entries": [
+       {
+        "slug": "soil_moss_1",
+        "id": "soil_moss_1",
+        "name": "荞花田块",
+        "iconId": "item_port_soil_moss_1",
+        "type": 15,
+        "rarity": 2,
+        "order": 1
+       },
+       {
+        "slug": "soil_moss_2",
+        "id": "soil_moss_2",
+        "name": "柑实田块",
+        "iconId": "item_port_soil_moss_2",
+        "type": 15,
+        "rarity": 2,
+        "order": 2
+       },
+       {
+        "slug": "soil_moss_3",
+        "id": "soil_moss_3",
+        "name": "砂叶田块",
+        "iconId": "item_port_soil_moss_3",
+        "type": 15,
+        "rarity": 2,
+        "order": 3
+       },
+       {
+        "slug": "soil_bbflower_1",
+        "id": "soil_bbflower_1",
+        "name": "酮化灌木田块",
+        "iconId": "item_port_soil_bbflower_1",
+        "type": 15,
+        "rarity": 2,
+        "order": 4
+       },
+       {
+        "slug": "soil_grass_1",
+        "id": "soil_grass_1",
+        "name": "锦草田块",
+        "iconId": "item_port_soil_grass_1",
+        "type": 15,
+        "rarity": 2,
+        "order": 5
+       },
+       {
+        "slug": "soil_grass_2",
+        "id": "soil_grass_2",
+        "name": "芽针田块",
+        "iconId": "item_port_soil_grass_2",
+        "type": 15,
+        "rarity": 2,
+        "order": 6
+       },
+       {
+        "slug": "soil_sp_1",
+        "id": "soil_sp_1",
+        "name": "灰芦麦田块",
+        "iconId": "item_port_soil_sp_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 7
+       },
+       {
+        "slug": "soil_sp_2",
+        "id": "soil_sp_2",
+        "name": "苦叶椒田块",
+        "iconId": "item_port_soil_sp_2",
+        "type": 15,
+        "rarity": 3,
+        "order": 8
+       },
+       {
+        "slug": "soil_sp_3",
+        "id": "soil_sp_3",
+        "name": "琼叶参田块",
+        "iconId": "item_port_soil_sp_3",
+        "type": 15,
+        "rarity": 3,
+        "order": 9
+       },
+       {
+        "slug": "soil_sp_4",
+        "id": "soil_sp_4",
+        "name": "金石稻田块",
+        "iconId": "item_port_soil_sp_4",
+        "type": 15,
+        "rarity": 3,
+        "order": 10
+       },
+       {
+        "slug": "soil_corp_potato_1",
+        "id": "soil_corp_potato_1",
+        "name": "平薯田块",
+        "iconId": "item_port_soil_corp_potato_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 11
+       },
+       {
+        "slug": "soil_corp_tomato_1",
+        "id": "soil_corp_tomato_1",
+        "name": "茄果田块",
+        "iconId": "item_port_soil_corp_tomato_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 12
+       },
+       {
+        "slug": "soil_corp_cabbage_1",
+        "id": "soil_corp_cabbage_1",
+        "name": "青菜田块",
+        "iconId": "item_port_soil_corp_cabbage_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 13
+       },
+       {
+        "slug": "soil_corp_sugarcane_1",
+        "id": "soil_corp_sugarcane_1",
+        "name": "脆蔗田块",
+        "iconId": "item_port_soil_corp_sugarcane_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 14
+       },
+       {
+        "slug": "soil_corp_bean_1",
+        "id": "soil_corp_bean_1",
+        "name": "球豆田块",
+        "iconId": "item_port_soil_corp_bean_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 15
+       },
+       {
+        "slug": "soil_corp_mushroom_1",
+        "id": "soil_corp_mushroom_1",
+        "name": "多味菇田块",
+        "iconId": "item_port_soil_corp_mushroom_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 16
+       },
+       {
+        "slug": "soil_corp_strawberry_1",
+        "id": "soil_corp_strawberry_1",
+        "name": "青叶莓田块",
+        "iconId": "item_port_soil_corp_strawberry_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 17
+       },
+       {
+        "slug": "soil_corp_whitegourd_1",
+        "id": "soil_corp_whitegourd_1",
+        "name": "白瓜田块",
+        "iconId": "item_port_soil_corp_whitegourd_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 18
+       },
+       {
+        "slug": "soil_corp_canolaflower_1",
+        "id": "soil_corp_canolaflower_1",
+        "name": "籽油花田块",
+        "iconId": "item_port_soil_corp_canolaflower_1",
+        "type": 15,
+        "rarity": 3,
+        "order": 19
+       }
+      ]
+     }
+    ],
+    "refs": {}
+   }
+  },
+  "root": null,
+  "routes/$lang": null
+ },
+ "actionData": null,
+ "errors": null
+}

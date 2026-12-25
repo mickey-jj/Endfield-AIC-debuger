@@ -1,0 +1,30 @@
+[
+  {
+    "files": [
+      "v1.7-bio-wuling-old-dam.json",
+      "v1.7-bio-wuling-protocol-core.json",
+      "v1.7-bio-wuling-tianwangping-aid.json",
+      "v1.7-bio-wuling-yinglong-pass.json",
+      "v1.7-bio-wuling-yuanyuan-zhuang.json"
+    ],
+    "active": "wuling_old_dam_construction_site",
+    "seconds": 210,
+    "frames": 841,
+    "transfers": 0,
+    "first": null,
+    "diagnostics": 0
+  },
+  {
+    "files": [
+      "v1.7-wuling-ultimate-old-dam.json",
+      "v1.7-wuling-ultimate-protocol-core.json",
+      "v1.7-wuling-ultimate-yinglong-pass.json"
+    ],
+    "active": "wuling_old_dam_construction_site",
+    "seconds": 210,
+    "frames": 841,
+    "transfers": 72012,
+    "first": 0.25,
+    "diagnostics": 0
+  }
+]

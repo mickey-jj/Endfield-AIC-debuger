@@ -1,0 +1,784 @@
+{
+  "version": "1.7.2@12286495-6",
+  "source": "https://chatgpt.com/library?file_id=libfile_529d632af13081918e79c974fa1be3e0&account_id=personal",
+  "formation": [
+    {
+      "id": "formation_magic_hui_item_xiranite_hui_2",
+      "name": "晦状息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_hui",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_ming_item_copper_ming_1",
+      "name": "明状赤铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_ming",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_hui_item_xiranite_hui_1",
+      "name": "晦状息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_hui",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_ming_item_copper_ming_2",
+      "name": "明状赤铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_ming",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_heng_item_xiranite_enr_heng_2",
+      "name": "衡息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_enr_heng",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_hui_item_xiranite_hui_4",
+      "name": "晦状息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_hui",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_ming_item_copper_ming_3",
+      "name": "明状赤铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_ming",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_heng_item_copper_enr_heng_2",
+      "name": "衡铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_enr_heng",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_hui_item_copper_hui_1",
+      "name": "晦状赤铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_hui",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_heng_item_copper_enr_heng_1",
+      "name": "衡铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_enr_heng",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_heng_item_xiranite_enr_heng_1",
+      "name": "衡息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_enr_heng",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_hui_item_copper_hui_2",
+      "name": "晦状赤铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_hui",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_hui_item_copper_hui_3",
+      "name": "晦状赤铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_hui",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_hui_item_copper_hui_4",
+      "name": "晦状赤铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_hui",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_hui_item_xiranite_hui_3",
+      "name": "晦状息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_hui",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_ming_item_copper_ming_4",
+      "name": "明状赤铜生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_copper_nugget",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_copper_ming",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_ming_item_xiranite_ming_1",
+      "name": "明状息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_ming",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_ming_item_xiranite_ming_2",
+      "name": "明状息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_ming",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_ming_item_xiranite_ming_3",
+      "name": "明状息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_ming",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    },
+    {
+      "id": "formation_magic_ming_item_xiranite_ming_4",
+      "name": "明状息壤生成",
+      "facility": "magic_balancer_1",
+      "durationMs": 10000,
+      "inputs": [
+        [
+          {
+            "item": "item_xiranite_powder",
+            "count": 1
+          }
+        ]
+      ],
+      "outputs": [
+        {
+          "item": "item_xiranite_ming",
+          "count": 1
+        }
+      ],
+      "environment": 0,
+      "probabilityUnverified": false,
+      "source": "https://warfarin.wiki/cn/facilities/magic_balancer_1",
+      "group": "group_magic_balancer_1_normal",
+      "kind": "formation_on_belt",
+      "probabilisticByproduct": null
+    }
+  ],
+  "constants": {
+    "battleBuildingRepairTime": 5,
+    "buildingIdsToPlayBlendCameraWhenPlace": [
+      "power_diffuser_1",
+      "power_station_1"
+    ],
+    "checkPowerNotEnoughAudioDelay": 30,
+    "domain2SpHubId": "map02_lv002_sp_hub_1",
+    "domainTransportIntervalTime": 3600,
+    "electricalOptionIcon": "electrical_int_icon",
+    "envUnlockTechId": "tech_jinlong_4_vaporizer_1",
+    "facBackUpPowerCooldownTime": 43200,
+    "facBackUpPowerDuration": 1800,
+    "facBoxValveSpeedSliderDefault": 1,
+    "facBoxValveSpeedSliderMax": 5,
+    "facBoxValveSpeedSliderMin": 0,
+    "facBoxValveSpeedSliderStep": 6,
+    "facFluidValveSpeedSliderDefault": 1,
+    "facFluidValveSpeedSliderMax": 10,
+    "facFluidValveSpeedSliderMin": 0,
+    "facFluidValveSpeedSliderStep": 6,
+    "facFormationEffectInterval": 10000,
+    "facFormationGroundCheck": 0.300000011920929,
+    "facFormationHengUnlockTechId": "tech_jinlong_4_magic_spwaner_1_heng",
+    "facFormationHuiUnlockTechId": "tech_jinlong_4_magic_spwaner_1_hui",
+    "facFormationMingUnlockTechId": "tech_jinlong_4_magic_spwaner_1_ming",
+    "facFormationWikiDefaultLevelHeng": 1,
+    "facFormationWikiDefaultLevelHui": 1,
+    "facFormationWikiDefaultLevelMing": 1,
+    "facRiftJumpToMissionId": "f1m32",
+    "facRiftJumpToTechId": "tech_jinlong_4_dumper_mode_1",
+    "facRiftJumpToTechQuestId": "f1m32_q#SettlementTalk",
+    "facValveCountSliderMax": 5000,
+    "facValveCountSliderMin": 1,
+    "facValveCountSliderStep": 1,
+    "farmlandSoilCountLimit": 24,
+    "hsWireBuildingSet": [
+      "power_diffuser_2",
+      "power_pole_3"
+    ],
+    "illegalBuildingDismantleDelayTime": 7776000,
+    "levelFluidRouterCountLimit": 128,
+    "manualWorkCountLimit": 5,
+    "maxBuildingCoverGridHeightDiff": 4,
+    "maxFillingBottleCount": 10,
+    "maxStatisticBookmarkNum": 20,
+    "nearbyWaterSensorRange": [
+      6.5,
+      5,
+      6.5
+    ],
+    "outOfRangeHeight": 3,
+    "packDropDistance": 2,
+    "packMergeDistance": 2,
+    "packPickDistance": 3,
+    "pillarGenerateMinDistance": 30,
+    "pipeAngleLimit": 30,
+    "powerPoleOptionLangKeyToBeginLink": "lang_int_fac_powerpole_large_option_start",
+    "powerPoleOptionLangKeyToCancel": "lang_int_fac_powerpole_large_option_cancel",
+    "powerPoleOptionLangKeyToConnect": "lang_int_fac_powerpole_large_option_link",
+    "powerPoleStrongLineSet": [
+      "power_pole_2",
+      "power_pole_3"
+    ],
+    "signNodeCountLimit": 10,
+    "singleConveyorLengthLimit": 110,
+    "singleFluidConveyorLengthLimit": 80,
+    "smartAlertTriggerStableTime": 9,
+    "tickBasedTotalProgress": 60000,
+    "travelPole1Radius": 80,
+    "travelPole1Speed": 15,
+    "travelPole1TemplateKey": "travel_pole_1",
+    "travelPole1VisibleRadius": 150,
+    "travelPole2Radius": 110,
+    "travelPole2Speed": 15,
+    "travelPole2TemplateKey": "travel_pole_2",
+    "travelPole2VisibleRadius": 150,
+    "travelPoleNop1Radius": 300,
+    "travelPoleNop1Speed": 15,
+    "travelPoleNop1TemplateKey": "travel_pole_nop_1",
+    "travelPoleNop1VisibleRadius": 120,
+    "travelPoleQteTiming": 3,
+    "travelPoleSpeedLineEffectKey": "P_travelpole01_moving_speedline",
+    "travelPoleSpeedLineEffectKeyDefaultNext": "P_travelpole01_moving_speedline_pro",
+    "udPipeConnectMaxLength": 300,
+    "udpipeOptionIcon": "btn_common_trans_complete_icon",
+    "udpipeOptionLangKeyToBeginLink": "lang_int_fac_udpipe_option_start",
+    "udpipeOptionLangKeyToCancel": "lang_int_fac_udpipe_option_cancel",
+    "udpipeOptionLangKeyToConnect": "lang_int_fac_udpipe_option_link",
+    "udpipeToastLoaderConnected": "lang_int_fac_udpipe_toast_loader_connected",
+    "udpipeToastUnloaderConnected": "lang_int_fac_udpipe_toast_unloader_connected",
+    "unlockGasCollectionGuideId": "guide_group_gasTechtree_unlock"
+  },
+  "referenceRules": [
+    {
+      "id": "BELT-01",
+      "title": "传送带 · 连接",
+      "status": "教学＋配置",
+      "detail": "核心工业区内按箭头接线。可从设备或既有传送带起铺，地面点击可规划路线。取货口朝外送物，输入口收货。堵塞时停止相应进出，并显示阻塞警示。 待核：起铺交互的所有例外、路径长度与单件延迟、单格占用、堵塞回传顺序",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_belt"
+    },
+    {
+      "id": "PIPE-01",
+      "title": "管道 · 连接",
+      "status": "教学＋配置",
+      "detail": "沿流向箭头连接；单次铺设有最大长度，落点生成支架供续接。液态和气态均使用管道端口，是否可接入由设施和配方模式约束。 待核：角字段作用的工程定义、管内到达延迟、残液与换种条件",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_pipe"
+    },
+    {
+      "id": "ROUTE-01",
+      "title": "分流、汇流、交叉",
+      "status": "教学＋配置",
+      "detail": "分流是一路到最多三路，固体教学称平均分配；汇流是最多三路到一路。交叉桥保持两条相交通道独立，不能按四口公共节点建模。 待核：首选出口、并发仲裁、堵一路是否跳过以及恢复后的游标",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_splitter"
+    },
+    {
+      "id": "VALVE-01",
+      "title": "准入口",
+      "status": "教学＋官方公告＋配置",
+      "detail": "准入口可设置允许通过的物料，以及数量和速度。可直接吸附在相应设备端口并自动对齐；作用是限制流量。 待核：限速 UI 的原始字段组合到单位/分钟的映射、计数复位规则",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_conditioner"
+    },
+    {
+      "id": "UD-01",
+      "title": "暗管、多口暗管",
+      "status": "教学＋官方公告＋配置",
+      "detail": "入端与对应出端配对后输送液体或气体；单口和多口分别有 1 和 2 个地面管接口。春晓时公告说明在核心工业区内移动已成对端点时保存连接。 待核：250 ms 对两个地面口的分配方法、介质是否共享缓存、内部延迟",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_udpipe"
+    },
+    {
+      "id": "DEPOT-01",
+      "title": "仓库存取",
+      "status": "教学＋配置",
+      "detail": "协议核心、次级核心的取货口选择物品后从地区仓库出货。武陵基段需连接源桩或已激活段后才能沿线挂仓库存取口。跨地区传输另有入口。 待核：取货冲突、无货、库存满时的调度与缓冲",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_port"
+    },
+    {
+      "id": "STORE-01",
+      "title": "单介质储存",
+      "status": "教学＋配置",
+      "detail": "储液罐存单种液体，储气罐存单种气体。 待核：罐内耗尽换种的判定时机",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_liquid_storage"
+    },
+    {
+      "id": "STORE-02",
+      "title": "协议储存箱",
+      "status": "教学＋配置",
+      "detail": "储存箱可接传送带出入；普通型通电后会间隔将物品传回仓库。 待核：每次传回数量、库存满后恢复、变体的可放置入口",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_storager"
+    },
+    {
+      "id": "PROD-01",
+      "title": "配方组与加工",
+      "status": "教学＋配置",
+      "detail": "机型有相态/用途模式；实际可用配方和可选接口读配方组。普通机同一时刻加工一种配方。 待核：配方选择冲突、切换模式后在途货和缓存处理",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_formula"
+    },
+    {
+      "id": "PROD-02",
+      "title": "反应池和扩容",
+      "status": "教学＋配置",
+      "detail": "手动绑定各产物出口，按颜色辨识管口。缓存扩展以及扩容反应池支持更多配方同时反应。 待核：并发槽数、进料占用和副产物堵塞触发点",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_mix_pool"
+    },
+    {
+      "id": "EXTRACT-01",
+      "title": "矿机与泵",
+      "status": "教学＋配置",
+      "detail": "矿机依矿床类型安装。水泵在可抽液源处通电运作；耐酸型可抽腐蚀液。气体收集泵在气源处无需供电。 待核：每张图的采点、矿脉纯度和所有动态变体的实际速率",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_miner_intro"
+    },
+    {
+      "id": "ENV-01",
+      "title": "环境与转化",
+      "status": "教学＋配置",
+      "detail": "两类转化机都需持续通入激活介质，液气型用液化息壤，固气型用息壤气。散布机持续耗气以维持对应环境；部分配方要求特定气体环境。 待核：阈值字段与 UI 单位的直接对应、激活延迟、边界覆盖和重叠裁决",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_transmuter_1"
+    },
+    {
+      "id": "FORMA-01",
+      "title": "明、晦、衡阵列",
+      "status": "教学＋配置",
+      "detail": "明晦炉以息壤气激活并投影明或晦阵列。明、晦完全重叠可构成衡阵列。阵列周期性改造范围内的带上物料。分影炉可同时投影两处，颜色对应选择口和平面投影口。平衡炉承担调和加工；formation_ 行按阵列在带上作用处理。 待核：投影覆盖空间的完整计算、重叠边界、对同一格多件物料的处理",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_magic_spwaner_1_ming"
+    },
+    {
+      "id": "WASTE-01",
+      "title": "废料和净水节点",
+      "status": "游戏内教学",
+      "detail": "废料处理机可分解特定工业废料。净水节点升级后按污水处理速率产出壤晶废液；产物到上限时继续处理污水。 待核：速率、精确缓存和等级关系",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_liquid_cleaner"
+    },
+    {
+      "id": "POWER-01",
+      "title": "发电与接线",
+      "status": "教学＋配置",
+      "detail": "热能池消耗源矿或电池发电；电池效率更高。供电桩和中继器的自动连接、作用范围和连接对象由设备配置约束。 待核：燃料轮数和功率已记录，接续断电时的进度与读数待实测",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_power_sta"
+    },
+    {
+      "id": "WONDER-01",
+      "title": "重建供应",
+      "status": "游戏内教学",
+      "detail": "工业制造的重建物资通过重建供应端口送往重建仓库。 待核：逐阶段的供应清单、累计上限和吞吐",
+      "source": "https://warfarin.wiki/cn/tutorials/wiki_tut_fac_wonder_supply_port_1"
+    },
+    {
+      "id": "C06–C08",
+      "title": "加工中断冻结",
+      "status": "玩家回报",
+      "detail": "失电或掉激活保留当前批次和原料账，恢复后推进剩余时间。激活介质时钟未经同版校准。",
+      "source": "https://chatgpt.com/library?file_id=libfile_ef05da3e2c68819195e15068859b0d22&account_id=personal"
+    },
+    {
+      "id": "C09",
+      "title": "全批原子提交",
+      "status": "玩家回报",
+      "detail": "以尝试时实际的各产物缓存余量决定能否提交。满格可以正常排出并连续生产；任一产物不足以容纳本批，整批拒绝。",
+      "source": "https://chatgpt.com/library?file_id=libfile_ef05da3e2c68819195e15068859b0d22&account_id=personal"
+    },
+    {
+      "id": "C10",
+      "title": "反应池锁定、并行与清空",
+      "status": "玩家回报＋官方公告",
+      "detail": "普通反应池保留单反应锁。扩容池部分阻塞可独立推进；多条活动配方全堵触发自动清空。退锁窗口、并行最大值和清空后状态待核。",
+      "source": "https://endfield.hypergryph.com/news/0439"
+    },
+    {
+      "id": "C03/C04",
+      "title": "轮询与当次改派",
+      "status": "玩家回报",
+      "detail": "分流顺时针与汇流逆时针，当前候选不能通过时尝试下一口。初始游标、失败游标和直贴竞争关系需区分。",
+      "source": "https://chatgpt.com/library?file_id=libfile_ef05da3e2c68819195e15068859b0d22&account_id=personal"
+    },
+    {
+      "id": "C01/C02",
+      "title": "净空与高架",
+      "status": "玩家回报",
+      "detail": "观察到普通高架直管跨过带和仓储源桩基段，精炼炉不允许跨过。地面管件不能领用高架直管的跨越能力。",
+      "source": "https://chatgpt.com/library?file_id=libfile_ef05da3e2c68819195e15068859b0d22&account_id=personal"
+    },
+    {
+      "id": "C12",
+      "title": "辉铜气联合分布",
+      "status": "待核",
+      "detail": "清型和浊型各 2、边际各 50%。同一批的产物组合和重试是否重抽均待核。",
+      "source": "https://warfarin.wiki/cn/facilities/gas_reactor_1"
+    },
+    {
+      "id": "CLOCK-01",
+      "title": "启动时钟与同拍",
+      "status": "项目试算",
+      "detail": "整数毫秒。首件延迟以及不同事件同刻发生时的顺序均要明确作为试算输入。",
+      "source": "https://chatgpt.com/library?file_id=libfile_ef05da3e2c68819195e15068859b0d22&account_id=personal"
+    }
+  ],
+  "recipesDataSource": "https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/FactoryMachineCraftTable.json",
+  "ignoredTableScope": "设备制造与剧情设施供应保留原调研总表。"
+}

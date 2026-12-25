@@ -1,0 +1,134 @@
+{
+  "devices": [
+    {
+      "id": "ore-feed",
+      "definition": "unloader_1",
+      "at": {
+        "x": 8,
+        "y": 0
+      },
+      "rotation": 2,
+      "enabled": true,
+      "recipeIds": [],
+      "bufferCapacity": null,
+      "inputStock": {},
+      "outputStock": {},
+      "powerOff": false,
+      "activationRequired": false,
+      "gate": null,
+      "autoClear": true,
+      "store": "regional",
+      "portItems": {
+        "o0": "item_iron_ore"
+      }
+    },
+    {
+      "id": "refinery-a",
+      "definition": "furnance_1",
+      "at": {
+        "x": 8,
+        "y": 6
+      },
+      "rotation": 2,
+      "enabled": true,
+      "recipeIds": [
+        "furnance_iron_nugget_1"
+      ],
+      "bufferCapacity": 50,
+      "inputStock": {},
+      "outputStock": {},
+      "powerOff": false,
+      "activationRequired": false,
+      "gate": null,
+      "autoClear": true,
+      "store": null,
+      "portItems": {}
+    },
+    {
+      "id": "ingot-box",
+      "definition": "storager_1",
+      "at": {
+        "x": 8,
+        "y": 12
+      },
+      "rotation": 2,
+      "enabled": true,
+      "recipeIds": [],
+      "bufferCapacity": 500,
+      "inputStock": {},
+      "outputStock": {},
+      "powerOff": false,
+      "activationRequired": false,
+      "gate": null,
+      "autoClear": true,
+      "store": null,
+      "portItems": {}
+    }
+  ],
+  "routes": [
+    {
+      "id": "w-ore",
+      "medium": "Belt",
+      "from": {
+        "device": "ore-feed",
+        "port": "o0"
+      },
+      "to": {
+        "device": "refinery-a",
+        "port": "i1"
+      },
+      "cells": [
+        {
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "level": 0,
+      "phaseMs": 0
+    },
+    {
+      "id": "w-ingot",
+      "medium": "Belt",
+      "from": {
+        "device": "refinery-a",
+        "port": "o1"
+      },
+      "to": {
+        "device": "ingot-box",
+        "port": "i1"
+      },
+      "cells": [
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 10
+        },
+        {
+          "x": 9,
+          "y": 11
+        }
+      ],
+      "level": 0,
+      "phaseMs": 0
+    }
+  ]
+}

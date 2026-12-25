@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "materialContractVersion": 2,
+  "pixelsPerCell": 64,
+  "pages": {
+    "baked-static": {
+      "file": "baked-static.webp",
+      "width": 272,
+      "height": 272
+    }
+  },
+  "frames": {
+    "belt/straight": {
+      "page": "baked-static",
+      "rect": [
+        2,
+        2,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/straight/00": {
+      "page": "baked-static",
+      "rect": [
+        70,
+        2,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/straight/01": {
+      "page": "baked-static",
+      "rect": [
+        138,
+        2,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/straight/10": {
+      "page": "baked-static",
+      "rect": [
+        206,
+        2,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/straight/11": {
+      "page": "baked-static",
+      "rect": [
+        2,
+        70,
+        64,
+        64
+      ]
+    },
+    "belt/left": {
+      "page": "baked-static",
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/left/00": {
+      "page": "baked-static",
+      "rect": [
+        138,
+        70,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/left/01": {
+      "page": "baked-static",
+      "rect": [
+        206,
+        70,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/left/10": {
+      "page": "baked-static",
+      "rect": [
+        2,
+        138,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/left/11": {
+      "page": "baked-static",
+      "rect": [
+        70,
+        138,
+        64,
+        64
+      ]
+    },
+    "belt/right": {
+      "page": "baked-static",
+      "rect": [
+        138,
+        138,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/right/00": {
+      "page": "baked-static",
+      "rect": [
+        206,
+        138,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/right/01": {
+      "page": "baked-static",
+      "rect": [
+        2,
+        206,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/right/10": {
+      "page": "baked-static",
+      "rect": [
+        70,
+        206,
+        64,
+        64
+      ]
+    },
+    "pipe/empty/right/11": {
+      "page": "baked-static",
+      "rect": [
+        138,
+        206,
+        64,
+        64
+      ]
+    },
+    "belt/straight-base": {
+      "page": "baked-static",
+      "rect": [
+        206,
+        206,
+        64,
+        64
+      ]
+    }
+  },
+  "sourceSite": {
+    "siteUrl": "https://hsyhhssyy.github.io/Endfield-Building-TopView-Assets/",
+    "releaseId": "v1.5-20260924-20260926-134224-cst",
+    "sourceVersion": "v1.5-20260924",
+    "indexSha256": "4169796e8720e6a93fc0c473c45e3a0a1cc3df5d66272f67415cddb3b99c6f9d",
+    "sourceResolution": 0.5
+  }
+}

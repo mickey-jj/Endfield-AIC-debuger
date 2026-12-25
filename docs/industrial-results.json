@@ -1,0 +1,1211 @@
+{
+  "verified": true,
+  "groups": [
+    {
+      "prefix": "blueprints/",
+      "files": 19,
+      "seconds": [
+        210
+      ],
+      "frames": 15979,
+      "states": 11012054,
+      "transfers": 819919,
+      "matched": 19
+    },
+    {
+      "prefix": "fixtures/",
+      "files": 40,
+      "seconds": [
+        120
+      ],
+      "frames": 19240,
+      "states": 194805,
+      "transfers": 9737,
+      "matched": 40
+    }
+  ],
+  "jar": "1f8804cef46680400edce7583dc507a2b2143d8ad34c9e1a116275bf5d98809a",
+  "engine": "ff462da2d44c07b24ef506a27094e23a38d691fe1ef73640a547dc01eb0d8094",
+  "results": [
+    {
+      "file": "blueprints/dark-pipe-premium-needle-line.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 137,
+      "nativeTopology": {
+        "entityCount": 137,
+        "physicalConnectionCount": 141,
+        "runtimeNodeCount": 283,
+        "transferEdgeCount": 146
+      },
+      "runtimeEntities": 137,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 21922,
+      "frames": 841,
+      "states": 115217,
+      "sha256": "363a6a4952d6834c83ebb6f66d4cca54384791c217fc6036afbec5acfb1bec89",
+      "matched": true
+    },
+    {
+      "file": "blueprints/dual-oven-xiranite.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 148,
+      "nativeTopology": {
+        "entityCount": 148,
+        "physicalConnectionCount": 166,
+        "runtimeNodeCount": 324,
+        "transferEdgeCount": 176
+      },
+      "runtimeEntities": 148,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 3582,
+      "frames": 841,
+      "states": 124468,
+      "sha256": "77e3a7455c923cfc6775ea4b5cdbfffd90b9c9b3cfc84efea54ab8841dc42943",
+      "matched": true
+    },
+    {
+      "file": "blueprints/getting-started-tutorial.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 34,
+      "nativeTopology": {
+        "entityCount": 34,
+        "physicalConnectionCount": 29,
+        "runtimeNodeCount": 68,
+        "transferEdgeCount": 34
+      },
+      "runtimeEntities": 34,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 2143,
+      "frames": 841,
+      "states": 28594,
+      "sha256": "3aa523f8c96f35ff6c3e3935771ea1615411e513af729b7163cfd43b8d33d9be",
+      "matched": true
+    },
+    {
+      "file": "blueprints/premium-capsule-line.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 227,
+      "nativeTopology": {
+        "entityCount": 227,
+        "physicalConnectionCount": 237,
+        "runtimeNodeCount": 454,
+        "transferEdgeCount": 242
+      },
+      "runtimeEntities": 246,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 21371,
+      "frames": 841,
+      "states": 206886,
+      "sha256": "9d00d7bd98ac908c0d8d76f5ae4a93660b63a950bf911c7aa969fb5518be3b28",
+      "matched": true
+    },
+    {
+      "file": "blueprints/resurrection-machine-7.1.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 188,
+      "nativeTopology": {
+        "entityCount": 188,
+        "physicalConnectionCount": 204,
+        "runtimeNodeCount": 409,
+        "transferEdgeCount": 239
+      },
+      "runtimeEntities": 207,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 6979,
+      "frames": 841,
+      "states": 174087,
+      "sha256": "5aff5a103187414cdf79e85d461ee2b9deee2ccd879044564f2d462ff44f0c29",
+      "matched": true
+    },
+    {
+      "file": "blueprints/utimate-xiranite.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 678,
+      "nativeTopology": {
+        "entityCount": 678,
+        "physicalConnectionCount": 742,
+        "runtimeNodeCount": 1430,
+        "transferEdgeCount": 782
+      },
+      "runtimeEntities": 678,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 87787,
+      "frames": 841,
+      "states": 570198,
+      "sha256": "8a38d5d59de409fd4bdbfb250f3ed855da8d801d4c1f1b624d9b385c14d5fd8e",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.4-4-core-xiranite.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 162,
+      "nativeTopology": {
+        "entityCount": 162,
+        "physicalConnectionCount": 173,
+        "runtimeNodeCount": 355,
+        "transferEdgeCount": 193
+      },
+      "runtimeEntities": 162,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 29214,
+      "frames": 841,
+      "states": 136242,
+      "sha256": "052b5e2ee58cf833bd86b7a1306574d625e7fba7a6018e11be1c95369ef00628",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.5-copper-block-bud-needle-line.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 76,
+      "nativeTopology": {
+        "entityCount": 76,
+        "physicalConnectionCount": 79,
+        "runtimeNodeCount": 151,
+        "transferEdgeCount": 79
+      },
+      "runtimeEntities": 76,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 2690,
+      "frames": 841,
+      "states": 63916,
+      "sha256": "ccf9b37f3422b3d3860bbc8e3fccf0cb7a8e575141b6270a39fb4480be56daec",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.5-copper-block-separation-core-line.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 54,
+      "nativeTopology": {
+        "entityCount": 54,
+        "physicalConnectionCount": 56,
+        "runtimeNodeCount": 118,
+        "transferEdgeCount": 66
+      },
+      "runtimeEntities": 54,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 444,
+      "frames": 841,
+      "states": 45414,
+      "sha256": "6423cbb4014d62c086bb45f971bf99ff2baa15f9aed162b2b8cbe69fbeecffb4",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.5-six-xiranite-full-speed-gas-solid-conversion.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 190,
+      "nativeTopology": {
+        "entityCount": 190,
+        "physicalConnectionCount": 196,
+        "runtimeNodeCount": 372,
+        "transferEdgeCount": 196
+      },
+      "runtimeEntities": 190,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 15489,
+      "frames": 841,
+      "states": 159790,
+      "sha256": "7987455e57650d0adf1a31992ab70d23bf545098cc571b34500784598e93d936",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-old-dam.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 1501,
+      "nativeTopology": {
+        "entityCount": 1501,
+        "physicalConnectionCount": 1454,
+        "runtimeNodeCount": 2998,
+        "transferEdgeCount": 1574
+      },
+      "runtimeEntities": 1501,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 0,
+      "frames": 841,
+      "states": 1262341,
+      "sha256": "9d0906d2434d8d3f35e100073510cc8f5e996f1007504a8bfe175147079638b5",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-protocol-core.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 1841,
+      "nativeTopology": {
+        "entityCount": 1841,
+        "physicalConnectionCount": 1857,
+        "runtimeNodeCount": 3821,
+        "transferEdgeCount": 2017
+      },
+      "runtimeEntities": 1841,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 222989,
+      "frames": 841,
+      "states": 1548281,
+      "sha256": "c7410688a87f5fd995b1ea151fcbd628d6b9969284041ffd9ea12491140296de",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-tianwangping-aid.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 636,
+      "nativeTopology": {
+        "entityCount": 636,
+        "physicalConnectionCount": 657,
+        "runtimeNodeCount": 1430,
+        "transferEdgeCount": 762
+      },
+      "runtimeEntities": 636,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 32239,
+      "frames": 841,
+      "states": 534876,
+      "sha256": "a7870af9a4139e4f0c26ce222dc1e6324c43dacb092c6f3850a80506f053de4c",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-yinglong-pass.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 661,
+      "nativeTopology": {
+        "entityCount": 661,
+        "physicalConnectionCount": 689,
+        "runtimeNodeCount": 1407,
+        "transferEdgeCount": 699
+      },
+      "runtimeEntities": 661,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 10281,
+      "frames": 841,
+      "states": 555901,
+      "sha256": "e4d26777f73f22e9a34560ddb19d30d86768018ecea022dfdcab8168aece97b6",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-yuanyuan-zhuang.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 309,
+      "nativeTopology": {
+        "entityCount": 309,
+        "physicalConnectionCount": 346,
+        "runtimeNodeCount": 674,
+        "transferEdgeCount": 416
+      },
+      "runtimeEntities": 385,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 5813,
+      "frames": 841,
+      "states": 323785,
+      "sha256": "5213dd4e893d14921d3de7b07526ee09bfb03b20d4b5daa9208bba8b799d121c",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.7-wuling-ultimate-old-dam.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 2141,
+      "nativeTopology": {
+        "entityCount": 2141,
+        "physicalConnectionCount": 2126,
+        "runtimeNodeCount": 4354,
+        "transferEdgeCount": 2411
+      },
+      "runtimeEntities": 2141,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 71009,
+      "frames": 841,
+      "states": 1800581,
+      "sha256": "31fb47cb0842e9c2db4d1bb5661a372de1e7e8f152e1b64a58a8a0b63e7c6363",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.7-wuling-ultimate-protocol-core.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 2503,
+      "nativeTopology": {
+        "entityCount": 2503,
+        "physicalConnectionCount": 2510,
+        "runtimeNodeCount": 4969,
+        "transferEdgeCount": 2575
+      },
+      "runtimeEntities": 2503,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 221029,
+      "frames": 841,
+      "states": 2105023,
+      "sha256": "1e8105f6366028d8acb17c8f5cc9603e6988c5dc6fcb2145167bd597f61cbd91",
+      "matched": true
+    },
+    {
+      "file": "blueprints/v1.7-wuling-ultimate-yinglong-pass.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 1156,
+      "nativeTopology": {
+        "entityCount": 1156,
+        "physicalConnectionCount": 1162,
+        "runtimeNodeCount": 2378,
+        "transferEdgeCount": 1262
+      },
+      "runtimeEntities": 1156,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 30359,
+      "frames": 841,
+      "states": 972196,
+      "sha256": "e8767c4f0a0a3eee4dbc8db5d64c8951b0ca1e220eceb80687adbfa050b72158",
+      "matched": true
+    },
+    {
+      "file": "blueprints/wuling-battery-line.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 210,
+      "entities": 338,
+      "nativeTopology": {
+        "entityCount": 338,
+        "physicalConnectionCount": 341,
+        "runtimeNodeCount": 665,
+        "transferEdgeCount": 346
+      },
+      "runtimeEntities": 338,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 34579,
+      "frames": 841,
+      "states": 284258,
+      "sha256": "4c1c8e19ed0d4ff151ac3570596b905c3548a386a823022b6a417e0199687a99",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-1-1.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 222,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "c76fae9ca021f3cb0d0ad814004dca4aaf6bb62605bf6ebdeacebadd26032483",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-1-5.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 212,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "9094a5295db143d2bd3e29a56778e361186699faaced85c482cb30d0ed94b632",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-1-9.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 212,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "9094a5295db143d2bd3e29a56778e361186699faaced85c482cb30d0ed94b632",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-5-1-reordered.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 212,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "84fe9dfb6d156dcafcd12e0f9548c0b048d82b3efa4ddd832cc966c46b6f8f59",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-5-1.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 212,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "ec20b435ad6090138b95556a2129f56cb926565b7a73024725554022b5a50981",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-5-5.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 183,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "7c36a5e64775dbb1d328e7f437da9214a4fa3029a48301b15cc026aa48fc6021",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-5-9.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 183,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "7c36a5e64775dbb1d328e7f437da9214a4fa3029a48301b15cc026aa48fc6021",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-9-1.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 212,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "ec20b435ad6090138b95556a2129f56cb926565b7a73024725554022b5a50981",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-9-5.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 183,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "7c36a5e64775dbb1d328e7f437da9214a4fa3029a48301b15cc026aa48fc6021",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/1-9-9.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 183,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "7c36a5e64775dbb1d328e7f437da9214a4fa3029a48301b15cc026aa48fc6021",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-1-1.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "6750f77557927ede81359daa9247a8b5029cb79e7f8a7e2b84115c8fe7a70c07",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-1-5.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "3b25bdd51ad305a40ba66e7eaa96a6c7079c636e8f6ed70ef726707424dbd885",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-1-9-reordered.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "532e57fed0237f513f34345748c86dfeb947d900ed0d65ed163fb98b3b7119c5",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-1-9.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "3b25bdd51ad305a40ba66e7eaa96a6c7079c636e8f6ed70ef726707424dbd885",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-5-1.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "ba144d694a476983b95d834c67eb19dcec726ec730d92706c2f59b1cf3fa2b1c",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-5-5.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 222,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "c76fae9ca021f3cb0d0ad814004dca4aaf6bb62605bf6ebdeacebadd26032483",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-5-9.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 212,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "9094a5295db143d2bd3e29a56778e361186699faaced85c482cb30d0ed94b632",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-9-1.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "ba144d694a476983b95d834c67eb19dcec726ec730d92706c2f59b1cf3fa2b1c",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-9-5.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 212,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "ec20b435ad6090138b95556a2129f56cb926565b7a73024725554022b5a50981",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/5-9-9.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 183,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "7c36a5e64775dbb1d328e7f437da9214a4fa3029a48301b15cc026aa48fc6021",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-1-1.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "6750f77557927ede81359daa9247a8b5029cb79e7f8a7e2b84115c8fe7a70c07",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-1-5.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "3b25bdd51ad305a40ba66e7eaa96a6c7079c636e8f6ed70ef726707424dbd885",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-1-9.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "3b25bdd51ad305a40ba66e7eaa96a6c7079c636e8f6ed70ef726707424dbd885",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-5-1-reordered.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "525024939c8329c468977ed87c4d88764102710da458090dab4c2ca62f105673",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-5-1.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "ba144d694a476983b95d834c67eb19dcec726ec730d92706c2f59b1cf3fa2b1c",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-5-5.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "6750f77557927ede81359daa9247a8b5029cb79e7f8a7e2b84115c8fe7a70c07",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-5-9.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "3b25bdd51ad305a40ba66e7eaa96a6c7079c636e8f6ed70ef726707424dbd885",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-9-1.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "ba144d694a476983b95d834c67eb19dcec726ec730d92706c2f59b1cf3fa2b1c",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-9-5.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 241,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "ba144d694a476983b95d834c67eb19dcec726ec730d92706c2f59b1cf3fa2b1c",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/9-9-9.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 222,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "c76fae9ca021f3cb0d0ad814004dca4aaf6bb62605bf6ebdeacebadd26032483",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/high-depleted.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 232,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "10217b0d47088219858458b9b9e10af48c3cba2e0bbc72353f6836271be9c654",
+      "matched": true
+    },
+    {
+      "file": "fixtures/converger-priority/high-empty.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 10,
+      "nativeTopology": {
+        "entityCount": 10,
+        "physicalConnectionCount": 9,
+        "runtimeNodeCount": 39,
+        "transferEdgeCount": 14
+      },
+      "runtimeEntities": 10,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 237,
+      "frames": 481,
+      "states": 4810,
+      "sha256": "95f476ec3e3db847d0c57d784474975bc54c5bd34eca29cc7534a58df443479e",
+      "matched": true
+    },
+    {
+      "file": "fixtures/pipe-converger-splitter-priority/custom-splitter-side-high.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 14,
+      "nativeTopology": {
+        "entityCount": 14,
+        "physicalConnectionCount": 13,
+        "runtimeNodeCount": 37,
+        "transferEdgeCount": 13
+      },
+      "runtimeEntities": 14,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 137,
+      "frames": 481,
+      "states": 6734,
+      "sha256": "231a3a2475b7721543f152aca211fd7ea10b825007bdf711e4487064d5a38a22",
+      "matched": true
+    },
+    {
+      "file": "fixtures/pipe-converger-splitter-priority/default-line-placed-last.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 14,
+      "nativeTopology": {
+        "entityCount": 14,
+        "physicalConnectionCount": 13,
+        "runtimeNodeCount": 37,
+        "transferEdgeCount": 13
+      },
+      "runtimeEntities": 14,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 137,
+      "frames": 481,
+      "states": 6734,
+      "sha256": "231a3a2475b7721543f152aca211fd7ea10b825007bdf711e4487064d5a38a22",
+      "matched": true
+    },
+    {
+      "file": "fixtures/pipe-converger-splitter-priority/default-splitter-placed-last.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 14,
+      "nativeTopology": {
+        "entityCount": 14,
+        "physicalConnectionCount": 13,
+        "runtimeNodeCount": 37,
+        "transferEdgeCount": 13
+      },
+      "runtimeEntities": 14,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 133,
+      "frames": 481,
+      "states": 6734,
+      "sha256": "d7d5a995f72fb6f6a1bd04a71785a307c86560d2c5c507c57d1449f9ecfef72c",
+      "matched": true
+    },
+    {
+      "file": "fixtures/port-priority-routing/scene-01-mix-pool-solid-output-priority-routing.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 4,
+      "nativeTopology": {
+        "entityCount": 4,
+        "physicalConnectionCount": 2,
+        "runtimeNodeCount": 6,
+        "transferEdgeCount": 2
+      },
+      "runtimeEntities": 4,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 2,
+      "frames": 481,
+      "states": 1924,
+      "sha256": "fdd955f8cb5bb8aeb77612842643898025f85ae2eaf5ee67a8afe3198ddbbee4",
+      "matched": true
+    },
+    {
+      "file": "fixtures/port-priority-routing/scene-02-mix-pool-solid-output-priority-scarce.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 4,
+      "nativeTopology": {
+        "entityCount": 4,
+        "physicalConnectionCount": 2,
+        "runtimeNodeCount": 6,
+        "transferEdgeCount": 2
+      },
+      "runtimeEntities": 4,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 1,
+      "frames": 481,
+      "states": 1924,
+      "sha256": "63d3cd9c9632f60021b930e1c1a1e2e4a6fee0ed42c2761599892f96bf27abde",
+      "matched": true
+    },
+    {
+      "file": "fixtures/port-priority-routing/scene-03-mix-pool-single-input-priority-stream.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 9,
+      "nativeTopology": {
+        "entityCount": 9,
+        "physicalConnectionCount": 6,
+        "runtimeNodeCount": 44,
+        "transferEdgeCount": 21
+      },
+      "runtimeEntities": 9,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 236,
+      "frames": 481,
+      "states": 4329,
+      "sha256": "9a0c2c5a37b8a0e5c11620205db6e0604c69eab7d041934be5e37fc891fa2efb",
+      "matched": true
+    },
+    {
+      "file": "fixtures/port-priority-routing/scene-04-mix-pool-four-belt-priority-stream.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 15,
+      "nativeTopology": {
+        "entityCount": 15,
+        "physicalConnectionCount": 12,
+        "runtimeNodeCount": 56,
+        "transferEdgeCount": 27
+      },
+      "runtimeEntities": 15,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 404,
+      "frames": 481,
+      "states": 7215,
+      "sha256": "a73c454a0817dcba368aa9b7eb3c29e8ca4f56ff426a8c44fddc542f7bdbf66b",
+      "matched": true
+    },
+    {
+      "file": "fixtures/splitter-dead-port/scene-01-splitter-dead-port-test-757c4db0.schema7.json",
+      "commit": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+      "seconds": 120,
+      "entities": 11,
+      "nativeTopology": {
+        "entityCount": 11,
+        "physicalConnectionCount": 10,
+        "runtimeNodeCount": 22,
+        "transferEdgeCount": 10
+      },
+      "runtimeEntities": 11,
+      "topology": 0,
+      "runtime": 0,
+      "transfers": 1538,
+      "frames": 481,
+      "states": 5291,
+      "sha256": "a4086fb9dfb7a0f0aa5edffdb4702263536fe21d2c246941df9936e1f5fa5df1",
+      "matched": true
+    }
+  ]
+}

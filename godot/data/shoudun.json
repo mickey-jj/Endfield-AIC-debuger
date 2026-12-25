@@ -1,0 +1,329 @@
+{
+  "name": "首墩 · 混合灌装",
+  "region": "wuling",
+  "size": 50,
+  "request": {
+    "seconds": 86400,
+    "stock": {},
+    "infinite": [
+      "item_plant_grass_powder_1",
+      "item_plant_grass_powder_2",
+      "item_copper_nugget",
+      "item_xiranite_powder",
+      "item_fbottle_iron_sewage",
+      "item_glass_bottle",
+      "item_copper_enr_bottle",
+      "item_iron_bottle"
+    ],
+    "water": true,
+    "acid": true,
+    "groups": [
+      [
+        "item_fbottle_glass_acid",
+        "item_fbottle_glass_copper",
+        "item_fbottle_glass_copper_enr"
+      ],
+      [
+        "item_fbottle_glass_grass_1",
+        "item_fbottle_glass_grass_2",
+        "item_fbottle_glass_water"
+      ],
+      [
+        "item_fbottle_glass_xiranite",
+        "item_fbottle_glass_xiranite_lowpoly",
+        "item_fbottle_glass_xiranite_poly"
+      ],
+      [
+        "item_fbottle_copperenr_acid",
+        "item_fbottle_copperenr_copper",
+        "item_fbottle_copperenr_copper_enr"
+      ],
+      [
+        "item_fbottle_copperenr_xiranite",
+        "item_fbottle_copperenr_xiranite_lowpoly",
+        "item_fbottle_copperenr_xiranite_poly"
+      ],
+      [
+        "item_fbottle_copperenr_water",
+        "item_fbottle_copperenr_grass_2",
+        "item_fbottle_copperenr_grass_1"
+      ],
+      [
+        "item_fbottle_iron_acid",
+        "item_fbottle_iron_copper",
+        "item_fbottle_iron_copper_enr"
+      ],
+      [
+        "item_fbottle_iron_water",
+        "item_fbottle_iron_xiranite",
+        "item_fbottle_iron_xiranite_lowpoly"
+      ],
+      [
+        "item_fbottle_iron_xiranite_poly",
+        "item_fbottle_iron_grass_2",
+        "item_fbottle_iron_grass_1"
+      ]
+    ],
+    "autoClear": true
+  },
+  "materials": {
+    "glass": "紫晶质",
+    "copperenr": "赫铜",
+    "iron": "蓝铁",
+    "ironenr": "钢质",
+    "glassenr": "高晶质",
+    "copper": "赤铜"
+  },
+  "liquids": {
+    "acid": "沉积酸",
+    "copper": "赤铜溶液",
+    "copper_enr": "赫铜溶液",
+    "grass_1": "锦草溶液",
+    "grass_2": "芽针溶液",
+    "water": "清水",
+    "xiranite": "液化息壤",
+    "xiranite_lowpoly": "惰性壤晶废液",
+    "xiranite_poly": "壤晶废液"
+  },
+  "stations": [
+    [
+      "暗",
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      "草",
+      4,
+      0,
+      5,
+      5
+    ],
+    [
+      "拆",
+      11,
+      1,
+      6,
+      4
+    ],
+    [
+      "双",
+      2,
+      13,
+      6,
+      5
+    ],
+    [
+      "提",
+      9,
+      13,
+      5,
+      5
+    ],
+    [
+      "废",
+      17,
+      16,
+      5,
+      5
+    ],
+    [
+      "灌",
+      5,
+      19,
+      6,
+      4
+    ],
+    [
+      "塑",
+      2,
+      21,
+      3,
+      3
+    ],
+    [
+      "暗",
+      13,
+      22,
+      3,
+      3
+    ],
+    [
+      "核",
+      0,
+      41,
+      9,
+      9
+    ],
+    [
+      "粉",
+      10,
+      41,
+      3,
+      3
+    ]
+  ],
+  "bus": [
+    [
+      3,
+      7,
+      20,
+      4
+    ],
+    [
+      19,
+      10,
+      24,
+      4
+    ],
+    [
+      37,
+      14,
+      4,
+      24
+    ],
+    [
+      4,
+      35,
+      37,
+      4
+    ]
+  ],
+  "banks": [
+    [
+      23,
+      1,
+      18,
+      2,
+      5,
+      6
+    ],
+    [
+      32,
+      1,
+      45,
+      0,
+      5,
+      6
+    ],
+    [
+      42,
+      16,
+      45,
+      9,
+      5,
+      6
+    ],
+    [
+      27,
+      17,
+      22,
+      18,
+      5,
+      6
+    ],
+    [
+      11,
+      26,
+      4,
+      26,
+      6,
+      5
+    ],
+    [
+      27,
+      26,
+      21,
+      26,
+      5,
+      6
+    ],
+    [
+      42,
+      27,
+      44,
+      38,
+      6,
+      5
+    ],
+    [
+      22,
+      41,
+      15,
+      41,
+      5,
+      6
+    ],
+    [
+      33,
+      41,
+      45,
+      43,
+      5,
+      6
+    ]
+  ],
+  "links": [
+    [
+      "外部清水",
+      "草",
+      "暗",
+      "灌"
+    ],
+    [
+      "核",
+      "粉",
+      "仓库",
+      "双"
+    ],
+    [
+      "外部沉积酸",
+      "双",
+      "灌"
+    ],
+    [
+      "双",
+      "提",
+      "灌"
+    ],
+    [
+      "双",
+      "废",
+      "灌"
+    ],
+    [
+      "仓库",
+      "拆",
+      "废"
+    ],
+    [
+      "拆",
+      "仓库"
+    ],
+    [
+      "仓库",
+      "灌",
+      "仓库"
+    ],
+    [
+      "仓库",
+      "首箱",
+      "次箱",
+      "仓库"
+    ],
+    [
+      "首箱",
+      "汇流器",
+      "扩容池"
+    ]
+  ],
+  "observedStock": {
+    "item_glass_bottle": 3459,
+    "item_iron_bottle": 0,
+    "item_copper_enr_bottle": 4890,
+    "item_fbottle_iron_sewage": 45629,
+    "item_copper_nugget": 72847,
+    "item_xiranite_powder": 6438
+  }
+}

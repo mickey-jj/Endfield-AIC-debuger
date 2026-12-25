@@ -1,0 +1,59 @@
+{
+  "version": "v1.3.0",
+  "folders": [
+    {
+      "name": "赤石科技",
+      "blueprints": [
+        "resurrection-machine-7.1"
+      ]
+    },
+    {
+      "name": "1.7穿越甚大蘑境与你相逢版本蓝图",
+      "blueprints": [
+        "v1.7-wuling-ultimate-protocol-core",
+        "v1.7-wuling-ultimate-yinglong-pass",
+        "v1.7-wuling-ultimate-old-dam",
+        "v1.7-bio-wuling-protocol-core",
+        "v1.7-bio-wuling-tianwangping-aid",
+        "v1.7-bio-wuling-yinglong-pass",
+        "v1.7-bio-wuling-old-dam",
+        "v1.7-bio-wuling-yuanyuan-zhuang"
+      ]
+    },
+    {
+      "name": "1.5雪凇幽梦版本蓝图",
+      "blueprints": [
+        "v1.5-copper-block-bud-needle-line",
+        "v1.5-copper-block-separation-core-line",
+        "v1.5-six-xiranite-full-speed-gas-solid-conversion"
+      ]
+    },
+    {
+      "name": "1.4向渊行版本蓝图",
+      "blueprints": [
+        "v1.4-4-core-xiranite"
+      ]
+    },
+    {
+      "name": "武陵产线样例",
+      "blueprints": [
+        "dual-oven-xiranite",
+        "wuling-battery-line",
+        "dark-pipe-premium-needle-line",
+        "utimate-xiranite"
+      ]
+    },
+    {
+      "name": "四号谷地产线样例",
+      "blueprints": [
+        "premium-capsule-line"
+      ]
+    },
+    {
+      "name": "新手教程",
+      "blueprints": [
+        "getting-started-tutorial"
+      ]
+    }
+  ]
+}

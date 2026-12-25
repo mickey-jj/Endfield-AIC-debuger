@@ -1,0 +1,542 @@
+{
+  "stage": "transport",
+  "mode": "scala-vs-upstream-stage",
+  "usesUpstreamBeforeStageState": true,
+  "fileCount": 59,
+  "ticks": 35160,
+  "matched": 35160,
+  "transfers": 829656,
+  "rows": [
+    {
+      "file": "blueprints/dark-pipe-premium-needle-line.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 21922,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/dual-oven-xiranite.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 3582,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/getting-started-tutorial.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 2143,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/premium-capsule-line.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 21371,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/resurrection-machine-7.1.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 6979,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/utimate-xiranite.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 87787,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.4-4-core-xiranite.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 29214,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.5-copper-block-bud-needle-line.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 2690,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.5-copper-block-separation-core-line.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 444,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.5-six-xiranite-full-speed-gas-solid-conversion.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 15489,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-old-dam.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 0,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-protocol-core.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 222989,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-tianwangping-aid.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 32239,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-yinglong-pass.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 10281,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.7-bio-wuling-yuanyuan-zhuang.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 5813,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.7-wuling-ultimate-old-dam.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 71009,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.7-wuling-ultimate-protocol-core.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 221029,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/v1.7-wuling-ultimate-yinglong-pass.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 30359,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "blueprints/wuling-battery-line.json",
+      "limit": 840,
+      "ticks": 840,
+      "matched": 840,
+      "transfers": 34579,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-1-1.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 222,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-1-5.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 212,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-1-9.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 212,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-5-1-reordered.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 212,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-5-1.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 212,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-5-5.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 183,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-5-9.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 183,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-9-1.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 212,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-9-5.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 183,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/1-9-9.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 183,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-1-1.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-1-5.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-1-9-reordered.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-1-9.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-5-1.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-5-5.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 222,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-5-9.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 212,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-9-1.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-9-5.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 212,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/5-9-9.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 183,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-1-1.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-1-5.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-1-9.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-5-1-reordered.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-5-1.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-5-5.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-5-9.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-9-1.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-9-5.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 241,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/9-9-9.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 222,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/high-depleted.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 232,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/converger-priority/high-empty.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 237,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/pipe-converger-splitter-priority/custom-splitter-side-high.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 137,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/pipe-converger-splitter-priority/default-line-placed-last.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 137,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/pipe-converger-splitter-priority/default-splitter-placed-last.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 133,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/port-priority-routing/scene-01-mix-pool-solid-output-priority-routing.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 2,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/port-priority-routing/scene-02-mix-pool-solid-output-priority-scarce.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 1,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/port-priority-routing/scene-03-mix-pool-single-input-priority-stream.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 236,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/port-priority-routing/scene-04-mix-pool-four-belt-priority-stream.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 404,
+      "firstDifference": null,
+      "failure": null
+    },
+    {
+      "file": "fixtures/splitter-dead-port/scene-01-splitter-dead-port-test-757c4db0.schema7.json",
+      "limit": 480,
+      "ticks": 480,
+      "matched": 480,
+      "transfers": 1538,
+      "firstDifference": null,
+      "failure": null
+    }
+  ]
+}
