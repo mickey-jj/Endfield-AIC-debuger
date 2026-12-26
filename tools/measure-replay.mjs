@@ -7,7 +7,7 @@ try {
   await page.goto(process.env.AIC_URL ?? 'http://127.0.0.1:18790')
   await page.locator('canvas').waitFor()
   await page.keyboard.press('F1')
-  await page.locator('.libraryRow').filter({ hasText: '首墩 · 完整产线 · 全库存满仓' }).first().click()
+  await page.locator('[data-blueprint-id="sample:shoudun-full"]').getByRole('button', { name: '独立调试' }).click()
   await page.getByLabel('仿真秒数').fill('864000')
   await page.getByRole('button', { name: '运行仿真' }).click()
   await page.waitForFunction(() => Number(document.querySelector('.app').dataset.frames) > 150)

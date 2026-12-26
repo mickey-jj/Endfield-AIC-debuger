@@ -309,6 +309,16 @@ function parseBlueprintArray(raw: unknown): Blueprint[] {
   return parsed
 }
 
+// Startup and migration must use the same generated IDs for pre-ID drafts.
+let initialLegacyDrafts: { raw: string | null; drafts: Blueprint[] } | undefined
+export function readLegacyDrafts(): Blueprint[] {
+  const raw = getLocalStorage()?.getItem(LEGACY_KEYS.drafts) ?? null
+  if (initialLegacyDrafts?.raw !== raw) {
+    initialLegacyDrafts = { raw, drafts: parseBlueprintArray(parseJsonSafe(raw)) }
+  }
+  return initialLegacyDrafts.drafts
+}
+
 function enforceSnapshotLimit(
   snapshots: ComparisonSnapshot[],
   maxPerKey = MAX_SNAPSHOTS_PER_KEY,
@@ -335,7 +345,7 @@ export async function migrateLegacyLocalStorage(force = false): Promise<boolean>
   const run = async (): Promise<boolean> => {
     const ls = getLocalStorage()
     if (!ls) return false
-    if (!force && ls.getItem(LEGACY_KEYS.migrated) === '1') return false
+    if (!force && hasIndexedDB() && ls.getItem(LEGACY_KEYS.migrated) === '1') return false
 
     const existingBases = await idbGetAll<Blueprint>('bases')
     const legacyBases = parseBlueprintArray(parseJsonSafe(ls.getItem(LEGACY_KEYS.bases)))
@@ -347,7 +357,7 @@ export async function migrateLegacyLocalStorage(force = false): Promise<boolean>
 
     const existingDrafts = await idbGetAll<Blueprint>('drafts')
     const legacyDrafts = [
-      ...parseBlueprintArray(parseJsonSafe(ls.getItem(LEGACY_KEYS.drafts))),
+      ...readLegacyDrafts(),
       ...parseBlueprintArray(parseJsonSafe(ls.getItem(LEGACY_KEYS.draftsAlt))),
     ]
     const mergedDrafts: Blueprint[] = existingDrafts.length ? existingDrafts : []
@@ -358,8 +368,21 @@ export async function migrateLegacyLocalStorage(force = false): Promise<boolean>
         const id = String(withId.blueprintId)
         if (seen.has(id)) continue
         seen.add(id)
-        await idbPut('drafts', id, withId)
         mergedDrafts.push(withId)
+      }
+      await saveDrafts(mergedDrafts, 'append')
+      // Keep the sync startup mirror's IDs aligned with the new records.
+      // Do not replace legacy data that contains an unreadable entry.
+      const rawDrafts = parseJsonSafe(ls.getItem(LEGACY_KEYS.drafts))
+      const rawList = Array.isArray(rawDrafts) ? rawDrafts : rawDrafts ? [rawDrafts] : []
+      const normalized = readLegacyDrafts()
+      if (rawList.length === normalized.length && rawList.some((d) => !d?.blueprintId)) {
+        try {
+          const identified = rawList.map((d, i) => ({ ...d, blueprintId: normalized[i].blueprintId }))
+          ls.setItem(LEGACY_KEYS.drafts, JSON.stringify(identified))
+        } catch {
+          // Quota-limited sync storage. The originals are preserved in IndexedDB.
+        }
       }
     }
 
@@ -413,13 +436,13 @@ export async function migrateLegacyLocalStorage(force = false): Promise<boolean>
     }
 
     try {
-      ls.setItem(LEGACY_KEYS.migrated, '1')
+      if (await openDatabase()) ls.setItem(LEGACY_KEYS.migrated, '1')
     } catch {
       // Ignore quota errors on migration flag.
     }
     return true
   }
-  migrationPromise = run().catch(() => false)
+  migrationPromise = run().finally(() => { initialLegacyDrafts = undefined })
   return migrationPromise
 }
 
@@ -448,13 +471,81 @@ export async function saveDraft(draft: Blueprint): Promise<Blueprint> {
   return doc
 }
 
-export async function saveDrafts(drafts: Blueprint[]): Promise<Blueprint[]> {
+export async function saveDrafts(drafts: Blueprint[], mode: 'replace' | 'append' = 'replace'): Promise<Blueprint[]> {
   const normalized = drafts.map(ensureBlueprintId)
-  await idbClear('drafts')
-  for (const doc of normalized) {
-    await idbPut('drafts', String(doc.blueprintId), doc)
+  const db = await openDatabase()
+  if (!db) {
+    const next = new Map(mode === 'append' ? ensureMemoryStore('drafts') : [])
+    for (const d of normalized) next.set(String(d.blueprintId), cloneValue(d))
+    MEMORY_STORES.set('drafts', next)
+    return normalized
   }
+  const tx = db.transaction('drafts', 'readwrite')
+  const store = tx.objectStore('drafts')
+  try {
+    if (mode === 'replace') store.clear()
+    for (const doc of normalized) store.add(doc, String(doc.blueprintId))
+  } catch (error) {
+    tx.abort()
+    throw error
+  }
+  await txDone(tx)
   return normalized
+}
+
+export type DraftEdit =
+  | { kind: 'save'; doc: Blueprint; previous?: Blueprint }
+  | { kind: 'delete'; previous: Blueprint }
+
+// Compare the asset in the same transaction as the write so a second window
+// cannot silently overwrite or delete a newer version.
+export async function commitDraftEdit(edit: DraftEdit, next: Blueprint[]): Promise<void> {
+  const key = String(edit.kind === 'save' ? edit.doc.blueprintId : edit.previous.blueprintId)
+  const db = await openDatabase()
+  const ls = getLocalStorage()
+  if (!db) {
+    if (hasIndexedDB() || !ls) throw new Error('本地数据库暂时无法访问')
+    // If localStorage is the only persistent store, quota failures must propagate.
+    ls.setItem(LEGACY_KEYS.drafts, JSON.stringify(next))
+    if (edit.kind === 'save') await saveDraft(edit.doc)
+    else await deleteDraft(key)
+    return
+  }
+  const tx = db.transaction('drafts', 'readwrite')
+  const done = txDone(tx)
+  const store = tx.objectStore('drafts')
+  const request = store.get(key)
+  let conflict = false
+  request.onsuccess = () => {
+    const previous = edit.previous
+    const current: Blueprint | undefined = request.result
+    if (current?.updatedAt !== previous?.updatedAt || current?.name !== previous?.name) {
+      conflict = true
+      tx.abort()
+      return
+    }
+    try {
+      if (edit.kind === 'save') store.put(edit.doc, key)
+      else store.delete(key)
+    } catch {
+      tx.abort()
+    }
+  }
+  await done.catch((error) => {
+    if (conflict) throw new Error('该蓝图已在其他窗口更改，请另存为或重新加载')
+    throw error
+  })
+  try {
+    ls?.setItem(LEGACY_KEYS.drafts, JSON.stringify(next))
+  } catch {
+    // IndexedDB is authoritative. Preserve a startup preview even when the
+    // growing library no longer fits into the synchronous cache.
+    try {
+      ls?.setItem(LEGACY_KEYS.drafts, JSON.stringify(next.slice(0, 1)))
+    } catch {
+      // The cache is optional and its failure cannot undo the commit.
+    }
+  }
 }
 
 export async function deleteDraft(blueprintId: string): Promise<void> {

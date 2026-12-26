@@ -104,6 +104,9 @@ export function diagnose(c: Catalog, doc: Blueprint, base: boolean) {
       (typeof rate !== 'number' || !Number.isInteger(rate) || rate < 0 || rate > 100000)
     )
       add('采集产速应为 0 至 100000 的整数')
+    // A module may rely on a bus or hub outside its selection. Check the
+    // connecting edge once it is placed in an actual base.
+    if (!base) continue
     if ((source(e) || isBus(e)) && region?.tag === '四号谷地') add('谷地使用外围固定存取线')
     if (isBus(e) && !active.has(e)) add('须至少一格共边连通源桩')
     if (

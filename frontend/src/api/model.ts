@@ -215,6 +215,7 @@ export const blueprintIndexEntrySchema = z
     mainInputs: z.array(str).default([]),
     mainOutputs: z.array(str).default([]),
     thumbSvg: str.default(''),
+    thumbLayout: z.record(z.string().regex(/^#[a-f0-9]{6}$/i), z.array(num)).optional(),
     terminal: z.object({
       mode: z.enum(['minimal', 'area', 'ports', 'buffer']),
       summary: str,

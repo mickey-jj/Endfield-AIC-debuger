@@ -20,9 +20,106 @@ import {
   type BreakpointHit,
   type BreakpointRule,
 } from './Breakpoints'
+import { humanBase, label } from './catalog'
 import type { WatchPinTarget } from './Inspector'
+import { vent } from './resources'
 import type { Run } from './useDebugStack'
 import { WatchPanel, type WatchTarget } from './WatchPanel'
+
+export function CanvasStatusFooter({
+  c,
+  doc,
+  entityCount,
+  tool,
+  hasTrial,
+  run,
+  latest,
+  onLocate,
+  onFollowLive,
+  onDismissError,
+}: {
+  c: Catalog
+  doc: Blueprint
+  entityCount: number
+  tool: string
+  hasTrial: boolean
+  run: Run
+  latest?: Frame
+  onLocate: (id: string) => void
+  onFollowLive: () => void
+  onDismissError: () => void
+}) {
+  const hint =
+    tool === vent
+      ? '外圈放气矿 · 选中调速切气种'
+      : tool === 'select'
+        ? '左/右键平移 · 双击内部 · I 吸管 · Home 全图'
+        : tool === 'box'
+          ? '框选调试 · Shift 追加'
+          : tool === 'move' || tool === 'paste'
+            ? '单击放置 · Shift 连放 · 右键取消'
+            : tool === 'pipe' || tool === 'belt'
+              ? '拖动铺线 · 单击反向 · R 改弯'
+              : `${label(c, tool)} · 单击放置 · Shift 连放 · R 旋转`
+
+  return (
+    <>
+      <div className="status row">
+        <i />{' '}
+        {doc.aicAreas ? (
+          <select
+            className="areas"
+            aria-label="切换联调基地"
+            value=""
+            onChange={(ev) => {
+              const area = (doc.aicAreas as { ids: string[] }[])[Number(ev.target.value)]
+              const id = area.ids.find((k) => doc.entities[k])
+              if (id) onLocate(id)
+            }}
+          >
+            <option disabled value="">
+              联调基地
+            </option>
+            {(doc.aicAreas as { name: string }[]).map((a, i) => (
+              <option key={i} value={i}>
+                {a.name}
+              </option>
+            ))}
+          </select>
+        ) : (
+          humanBase(doc.baseId)
+        )}{' '}
+        <span>{entityCount} 实体</span>
+        {run.kind === 'busy' ? (
+          <button type="button" className="ml-auto" onClick={onFollowLive}>
+            跟随实时 · {latest?.elapsedSimulationSeconds ?? 0} / {run.seconds} s
+          </button>
+        ) : (
+          <span className="ml-auto truncate">
+            {run.kind === 'ready' && run.isolated
+              ? '隔离回放 · 虚拟边界'
+              : hasTrial
+                ? '实录对比 · 只编辑选区，外部按原图运行'
+                : hint}
+          </span>
+        )}
+      </div>
+
+      {run.kind === 'error' && (
+        <div className="toast failure" role="alert">
+          <div className="row">
+            <AlertTriangle />
+            仿真未完成
+            <button type="button" className="ml-auto" onClick={onDismissError}>
+              <X />
+            </button>
+          </div>
+          {run.issues.join(' · ')}
+        </div>
+      )}
+    </>
+  )
+}
 
 export function CanvasUtilityBar({
   c,

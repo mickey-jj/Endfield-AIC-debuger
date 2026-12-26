@@ -1,6 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Activity,
+  Clock3,
+  LayoutGrid,
+  List,
+  Maximize2,
+  Scan,
+  Beaker,
+  PenLine,
+  Shapes,
+  FolderPlus,
   ArrowDown,
   ArrowUp,
   Box,
@@ -36,7 +44,10 @@ import { useDialog } from '../../components/DialogHost'
 import { completeShoudun } from './completeShoudun.ts'
 import { category, groups, humanBase, isWire, label } from './catalog'
 import { combine, demonstration } from './cases'
+import { BlueprintDetail } from './BlueprintDetail'
+import { draftNameTaken } from './drafts'
 import { Art } from './Inspector'
+import './libraryCenter.css'
 import { empty, example } from './demo.ts'
 import { bounds, rect } from './geometry.ts'
 import {
@@ -53,6 +64,7 @@ import {
   type QuickAnalysis,
 } from './blueprints'
 
+const RECENT_KEY = 'aic.recent.v1'
 const FAVORITES_KEY = 'aic.favorites.v1'
 
 type ThumbRect = { x: number; y: number; w: number; h: number; fill: string }
@@ -61,7 +73,17 @@ const RECT_RE = /<rect\b([^>]*?)\/?>/gi
 const ATTR_RE = /(x|y|width|height|fill)="([^"]+)"/gi
 const COLOR_RE = /^#[0-9a-fA-F]{3,8}$/
 
-function parseThumbRects(svg?: string): ThumbRect[] {
+function parseThumbRects(svg?: string, layout?: BlueprintIndexEntry['thumbLayout']): ThumbRect[] {
+  if (layout) {
+    const cells: ThumbRect[] = []
+    for (const [fill, values] of Object.entries(layout)) {
+      for (let i = 0; i + 3 < values.length; i += 4) {
+        const [x, y, w, h] = values.slice(i, i + 4)
+        if (w > 0 && h > 0) cells.push({ x, y, w, h, fill })
+      }
+    }
+    if (cells.length) return cells
+  }
   if (!svg || svg.length > 4096) return []
   const lower = svg.toLowerCase()
   if (
@@ -120,9 +142,9 @@ function buildDocThumbRects(c: Catalog, doc: Blueprint): ThumbRect[] {
   const scale = Math.min(112 / w, 72 / h)
   const ox = (120 - w * scale) / 2
   const oy = (80 - h * scale) / 2
-  const step = Math.max(1, Math.ceil(es.length / 40))
+  const step = Math.max(1, Math.ceil(es.length / 1500))
   const rects: ThumbRect[] = []
-  for (let i = 0; i < es.length && rects.length < 40; i += step) {
+  for (let i = 0; i < es.length; i += step) {
     const e = es[i]
     const r = rect(c, e)
     const id = e.definitionId
@@ -140,8 +162,8 @@ function buildDocThumbRects(c: Catalog, doc: Blueprint): ThumbRect[] {
     rects.push({
       x: Math.round((ox + (r.x - b.x) * scale) * 10) / 10,
       y: Math.round((oy + (r.y - b.y) * scale) * 10) / 10,
-      w: Math.max(2, Math.round(r.w * scale * 10) / 10),
-      h: Math.max(2, Math.round(r.h * scale * 10) / 10),
+      w: Math.max(.5, Math.round(r.w * scale * 10) / 10),
+      h: Math.max(.5, Math.round(r.h * scale * 10) / 10),
       fill,
     })
   }
@@ -149,9 +171,19 @@ function buildDocThumbRects(c: Catalog, doc: Blueprint): ThumbRect[] {
 }
 
 function ThumbPreview({ rects, emptyLabel }: { rects: ThumbRect[]; emptyLabel?: string }) {
+  // Keep large diagrams faithful without mounting hundreds of individual SVG elements.
+  const paths = useMemo(() => {
+    const groups = new Map<string, string>()
+    if (rects.length > 8) {
+      for (const { x, y, w, h, fill } of rects.slice(1)) {
+        groups.set(fill, (groups.get(fill) ?? '') + `M${x},${y}h${w}v${h}h-${w}Z`)
+      }
+    }
+    return groups
+  }, [rects])
   return (
     <span
-      className="inline-flex h-[48px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[#2a3947] bg-[#0a1016]"
+      className="bcThumb"
       aria-hidden="true"
     >
       {rects.length > 0 ? (
@@ -159,22 +191,22 @@ function ThumbPreview({ rects, emptyLabel }: { rects: ThumbRect[]; emptyLabel?: 
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 120 80"
           preserveAspectRatio="xMidYMid meet"
-          style={{ width: 72, height: 48, display: 'block' }}
         >
-          {rects.map((r, idx) => (
+          {(paths.size ? rects.slice(0, 1) : rects).map((r, idx) => (
             <rect key={idx} x={r.x} y={r.y} width={r.w} height={r.h} fill={r.fill} />
           ))}
+          {Array.from(paths, ([fill, d]) => <path key={fill} d={d} fill={fill} />)}
         </svg>
       ) : (
-        <span className="text-[11px] text-[#6a7d8d]">{emptyLabel ?? '预览'}</span>
+        <span>{emptyLabel ?? '预览'}</span>
       )}
     </span>
   )
 }
 
-function readFavorites(): string[] {
+function readIds(key: string): string[] {
   try {
-    const raw = JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? '[]')
+    const raw = JSON.parse(localStorage.getItem(key) ?? '[]')
     return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string') : []
   } catch {
     return []
@@ -216,13 +248,14 @@ function Paging({
 }) {
   const maxPage = Math.max(1, Math.ceil(total / size))
   return (
-    <div className="row pages border-t border-[#202d38] px-3 py-1.5 text-[13.5px] text-[#b7c6d1]">
+    <div className="row pages">
       <button type="button" disabled={!page} onClick={() => go(page - 1)} aria-label="上一页">
         <ChevronLeft />
       </button>
-      <span className="tabular-nums">
-        第 {page + 1} / {maxPage} 页 · 共 {total} 项
-      </span>
+      <select aria-label="跳转页码" value={page} onChange={(e) => go(Number(e.target.value))}>
+        {Array.from({ length: maxPage }, (_, i) => <option key={i} value={i}>第 {i + 1} 页</option>)}
+      </select>
+      <span className="tabular-nums">/ {maxPage} 页 · 共 {total} 项</span>
       <button
         type="button"
         disabled={(page + 1) * size >= total}
@@ -310,18 +343,20 @@ export function CatalogPanel({
   )
 }
 
-type LibraryTab = 'all' | ManifestBlueprintCategory | 'drafts' | 'favorites'
+type LibraryTab = 'all' | 'recent' | 'terminal' | ManifestBlueprintCategory | 'drafts' | 'favorites'
 type SortKey = 'default' | 'name' | 'count' | 'power' | 'area'
 
 const CATEGORY_TABS: [LibraryTab, string][] = [
-  ['all', '全部产线'],
+  ['all', '全部蓝图'],
+  ['recent', '最近使用'],
+  ['favorites', '我的收藏'],
+  ['drafts', '本机草稿'],
+  ['terminal', '终端方案'],
   ['complete', '完整产线'],
   ['unit', '标准单元'],
   ['variant', '工程变体'],
   ['mechanism', '机制演示'],
   ['fixture', '回归夹具'],
-  ['drafts', '本机草稿'],
-  ['favorites', '我的收藏'],
 ]
 
 const CATEGORY_LABELS: Record<ManifestBlueprintCategory | 'draft', string> = {
@@ -362,10 +397,23 @@ type RowItem = {
   mainInputs: string[]
   mainOutputs: string[]
   summary: string
+  terminal?: boolean
   thumbRects: ThumbRect[]
   searchText: string
   draftId?: string
   docIndex?: number
+  preset?: Preset
+}
+
+export type LibraryInspection = {
+  stableId: string
+  name: string
+  summary?: string
+  loading?: boolean
+  error?: string
+  stats?: QuickAnalysis
+  ambiguousMachines?: InferredMachineRecipe[]
+  doc?: Blueprint
   preset?: Preset
 }
 
@@ -377,9 +425,13 @@ export type LibraryProps = {
   upload: () => void
   saved: Blueprint[]
   deploy: (doc: Blueprint) => void
-  onDeleteDraft?: (blueprintId: string) => void
-  onRenameDraft?: (blueprintId: string, name: string) => void
-  onDuplicateDraft?: (doc: Blueprint) => void
+  onEdit: (doc: Blueprint, isDraft: boolean) => void
+  onDesign: () => void
+  onCapture: () => void
+  captureCount: number
+  onDeleteDraft?: (blueprintId: string) => Promise<boolean>
+  onRenameDraft?: (blueprintId: string, name: string) => Promise<boolean>
+  onDuplicateDraft?: (doc: Blueprint) => Promise<boolean>
   onExportJson?: (doc: Blueprint) => void
   foldersState?: FoldersState
   onChangeFolders?: (next: FoldersState) => void
@@ -395,6 +447,10 @@ export function Library({
   upload,
   saved,
   deploy,
+  onEdit,
+  onCapture,
+  captureCount,
+  onDesign,
   onDeleteDraft,
   onRenameDraft,
   onDuplicateDraft,
@@ -414,26 +470,22 @@ export function Library({
   const [productFilter, setProductFilter] = useState('*')
   const [sortBy, setSortBy] = useState<SortKey>('default')
   const [sortAsc, setSortAsc] = useState(true)
-  const [areas, select] = useState<number[]>([])
+  const [areas, select] = useState<string[]>([])
   const [folder, setFolder] = useState('*')
   const [localFolders, setLocalFolders] = useState<FoldersState>({ names: [], byId: {} })
-  const [favorites, setFavorites] = useState<string[]>(() => readFavorites())
+  const [favorites, setFavorites] = useState<string[]>(() => readIds(FAVORITES_KEY))
   const [userGroups, setUserGroups] = useState<BlueprintGroup[]>(() => readBlueprintGroups())
   const [presets, setPresets] = useState<{ variant: Preset[]; mechanism: Preset[] }>({
     variant: [],
     mechanism: [],
   })
-  const [inspecting, setInspecting] = useState<{
-    stableId: string
-    name: string
-    summary?: string
-    loading?: boolean
-    error?: string
-    stats?: QuickAnalysis
-    ambiguousMachines?: InferredMachineRecipe[]
-    doc?: Blueprint
-    preset?: Preset
-  }>()
+  const [inspecting, setInspecting] = useState<LibraryInspection>()
+  const [expanded, setExpanded] = useState(false)
+  const [recent] = useState(() => readIds(RECENT_KEY))
+  const [listMode, setListMode] = useState(false)
+  const [creating, setCreating] = useState(false)
+  const inspectingId = useRef<string | undefined>(undefined)
+  const activeIds = areas.filter((id) => saved.some((d) => d.blueprintId === id))
 
   const folders = foldersState ?? localFolders
 
@@ -635,6 +687,32 @@ export function Library({
   }
 
   const allRows: RowItem[] = useMemo(() => {
+    // Index configured items without running a simulation for every saved drawing.
+    const recipes = new Map(c.recipeDefinitions.map((recipe) => [recipe.id, recipe]))
+    function indexDocument(doc: Blueprint) {
+      const items = new Set<string>()
+      const devices = new Set<string>()
+      for (const { config, definitionId } of Object.values(doc.entities)) {
+        devices.add(definitionId)
+        for (const value of Object.values(config)) {
+          if (typeof value === 'string' && Object.hasOwn(c.itemDomains, value)) items.add(value)
+        }
+        const ids = config.channelRecipes
+        if (!ids || typeof ids !== 'object') continue
+        for (const id of Object.values(ids)) {
+          const recipe = recipes.get(id)
+          if (!recipe) continue
+          for (const item of [...recipe.inputs, ...recipe.outputs]) items.add(item.itemId)
+        }
+      }
+      const description = typeof doc.description === 'string' ? doc.description.trim() : ''
+      return {
+        items: [...items],
+        description,
+        keywords: itemText([...items, ...devices]) + ' ' + description,
+      }
+    }
+    const itemText = (items: string[]) => items.map((id) => label(c, id) + ' ' + id).join(' ')
     const draftRows: RowItem[] = saved.map((rawDoc, i) => {
       const doc = ensureBlueprintId(rawDoc)
       const stableId = String(doc.blueprintId)
@@ -653,7 +731,8 @@ export function Library({
       }
       const width = doc.entityOrder.length ? b.w : 0
       const height = doc.entityOrder.length ? b.h : 0
-      const summary = '本机保存草稿'
+      const { items, description, keywords } = indexDocument(doc)
+      const summary = description || '本机保存草稿'
       return {
         stableId,
         url: '#' + i,
@@ -671,11 +750,11 @@ export function Library({
         isDraft: true,
         author: '本机草稿',
         tags: ['本机草稿'],
-        mainInputs: [],
+        mainInputs: items,
         mainOutputs: [],
         summary,
         thumbRects: buildDocThumbRects(c, doc),
-        searchText: `${doc.name} ${humanBase(doc.baseId)} ${doc.baseId} ${summary} 本机草稿`.toLowerCase(),
+        searchText: `${doc.name} ${humanBase(doc.baseId)} ${doc.baseId} 本机草稿 ${keywords}`.toLowerCase(),
         draftId: stableId,
         docIndex: i,
       }
@@ -683,6 +762,7 @@ export function Library({
 
     const sampleRows: RowItem[] = samples.map((s, idx) => {
       const doc = s.doc
+      const { items, keywords } = indexDocument(doc)
       const es = doc.entityOrder.map((id) => doc.entities[id]).filter(Boolean)
       const b = bounds(c, es)
       let powerDemandKw = 0
@@ -711,11 +791,11 @@ export function Library({
         isDraft: false,
         author: s.author,
         tags: s.tags,
-        mainInputs: [],
+        mainInputs: items,
         mainOutputs: [],
         summary: s.desc,
         thumbRects: buildDocThumbRects(c, doc),
-        searchText: `${doc.name} ${humanBase(doc.baseId)} ${doc.baseId} ${s.desc} ${s.author} ${s.tags.join(' ')}`.toLowerCase(),
+        searchText: `${doc.name} ${humanBase(doc.baseId)} ${doc.baseId} ${s.desc} ${s.author} ${s.tags.join(' ')} ${keywords}`.toLowerCase(),
         docIndex: saved.length + idx,
       }
     })
@@ -726,7 +806,9 @@ export function Library({
       const fallbackMeta = describeLibraryEntry(e.name)
       const author = e.author || fallbackMeta.author || ''
       const tags = e.tags ?? []
-      const mainInputs = e.mainInputs ?? []
+      const mainInputs = e.terminal
+        ? [...e.mainInputs, ...Object.keys(e.terminal.pickupsByItem), ...Object.keys(e.terminal.resources)]
+        : e.mainInputs
       const mainOutputs = e.mainOutputs ?? []
       const count = e.entityCount ?? e.count ?? 0
       const width = e.width ?? 0
@@ -734,9 +816,7 @@ export function Library({
       const machineCount = e.machineCount ?? Math.max(0, count - (e.wireCount ?? 0))
       const wireCount = e.wireCount ?? 0
       const powerDemandKw = e.powerDemandKw ?? 0
-      const productText = [...mainInputs, ...mainOutputs]
-        .map((id) => `${label(c, id)} ${id}`)
-        .join(' ')
+      const productText = itemText([...mainInputs, ...mainOutputs])
       const sizeText = width && height ? `${width}×${height}` : ''
       const summaryParts = [
         author,
@@ -765,7 +845,8 @@ export function Library({
         mainInputs,
         mainOutputs,
         summary,
-        thumbRects: parseThumbRects(e.thumbSvg),
+        terminal: Boolean(e.terminal),
+        thumbRects: parseThumbRects(e.thumbSvg, e.thumbLayout),
         searchText: `${e.name} ${humanBase(e.baseId)} ${e.baseId} ${summary} ${author} ${tags.join(' ')} ${productText}`.toLowerCase(),
       }
     })
@@ -835,7 +916,10 @@ export function Library({
       fixture: 4,
     }
 
-    return [...draftRows, ...sampleRows, ...manifestRows, ...presetRows].sort((a, b) => {
+    // Let users see a mix of layouts before the alternate operating cases.
+    const featured = sampleRows.filter((e) => e.stableId === 'sample:shoudun-raw' || e.stableId === 'sample:shoudun-full')
+    const otherCases = sampleRows.filter((e) => !featured.includes(e))
+    return [...draftRows, ...featured, ...manifestRows, ...otherCases, ...presetRows].sort((a, b) => {
       if (a.isDraft !== b.isDraft) return a.isDraft ? -1 : 1
       return orderRank[a.category] - orderRank[b.category]
     })
@@ -858,12 +942,18 @@ export function Library({
     const productOptions = [...productSet].sort((a, b) =>
       label(c, a).localeCompare(label(c, b), 'zh-CN'),
     )
-    return { baseOptions, tagOptions, productOptions }
+    return {
+      baseOptions: baseOptions.map((id) => <option key={id} value={id}>{humanBase(id)}</option>),
+      tagOptions: tagOptions.map((tag) => <option key={tag} value={tag}>{tag}</option>),
+      productOptions: productOptions.map((id) => <option key={id} value={id}>{label(c, id)}</option>),
+    }
   }, [allRows, c])
 
   const tabCounts = useMemo(() => {
     const counts: Record<LibraryTab, number> = {
       all: 0,
+      recent: 0,
+      terminal: 0,
       complete: 0,
       unit: 0,
       variant: 0,
@@ -873,24 +963,28 @@ export function Library({
       favorites: 0,
     }
     for (const r of allRows) {
-      if (r.category !== 'fixture') counts.all++
-      counts[r.category]++
+      counts.all++
+      if (recent.includes(r.stableId)) counts.recent++
+      if (r.terminal) counts.terminal++
+      if (!r.isDraft) counts[r.category]++
       if (r.isDraft) counts.drafts++
       if (favoriteSet.has(r.stableId)) counts.favorites++
     }
     return counts
-  }, [allRows, favoriteSet])
+  }, [allRows, favoriteSet, recent])
 
   const filteredList = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const words = query.trim() ? query.trim().toLowerCase().split(/\s+/) : []
     const filtered = allRows.filter((e) => {
-      if (tab === 'all') {
-        if (e.category === 'fixture') return false
+      if (tab === 'recent') {
+        if (!recent.includes(e.stableId)) return false
+      } else if (tab === 'terminal') {
+        if (!e.terminal) return false
       } else if (tab === 'drafts') {
         if (!e.isDraft) return false
       } else if (tab === 'favorites') {
         if (!favoriteSet.has(e.stableId)) return false
-      } else if (e.category !== tab) {
+      } else if (tab !== 'all' && (e.isDraft || e.category !== tab)) {
         return false
       }
       if (folder !== '*' && (folders.byId[e.stableId] ?? '') !== folder) return false
@@ -903,11 +997,13 @@ export function Library({
       ) {
         return false
       }
-      if (q && !e.searchText.includes(q)) return false
+      if (words.length && !words.every((word) => e.searchText.includes(word))) return false
       return true
     })
 
-    if (sortBy === 'default') return filtered
+    if (sortBy === 'default') return tab === 'recent'
+      ? filtered.sort((a, b) => recent.indexOf(a.stableId) - recent.indexOf(b.stableId))
+      : filtered
     const dir = sortAsc ? 1 : -1
     return [...filtered].sort((a, b) => {
       if (sortBy === 'name') return a.name.localeCompare(b.name, 'zh-CN') * dir
@@ -915,7 +1011,7 @@ export function Library({
       if (sortBy === 'power') return (a.powerDemandKw - b.powerDemandKw) * dir
       return (a.area - b.area) * dir
     })
-  }, [allRows, tab, folder, folders.byId, baseFilter, tagFilter, productFilter, query, favoriteSet, sortBy, sortAsc])
+  }, [allRows, tab, folder, folders.byId, baseFilter, tagFilter, productFilter, query, favoriteSet, recent, sortBy, sortAsc])
 
   async function resolveEntryBlueprint(e: RowItem): Promise<Blueprint> {
     if (e.docIndex !== undefined) return docs[e.docIndex]
@@ -924,14 +1020,20 @@ export function Library({
       return res.blueprint
     }
     const raw = await (await fetch('/' + e.url)).json()
-    const res = await new NormalizeIndustrialBlueprintMessage(raw, 1).send()
+    const res = await (raw.schema === 1
+      ? new ImportLayoutMessage(raw)
+      : new NormalizeIndustrialBlueprintMessage(raw, 1)
+    ).send()
     return res.blueprint
   }
 
   async function inspectEntry(e: RowItem) {
+    if (inspectingId.current === e.stableId && !inspecting?.error) return
+    inspectingId.current = e.stableId
     setInspecting({ stableId: e.stableId, name: e.name, summary: e.summary, loading: true, preset: e.preset })
     try {
       const doc = await resolveEntryBlueprint(e)
+      if (inspectingId.current !== e.stableId) return
       const stats = quickAnalyze(c, doc)
       const inference = inferTopologicalRecipes(c, doc)
       const ambiguousMachines = Object.values(inference.machines)
@@ -947,6 +1049,7 @@ export function Library({
         preset: e.preset,
       })
     } catch (err) {
+      if (inspectingId.current !== e.stableId) return
       setInspecting({
         stableId: e.stableId,
         name: e.name,
@@ -971,22 +1074,8 @@ export function Library({
   async function handleDuplicate(e: RowItem) {
     try {
       const doc = await resolveEntryBlueprint(e)
-      const copy: Blueprint = {
-        ...structuredClone(doc),
-        blueprintId:
-          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-            ? crypto.randomUUID()
-            : `bp-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
-        name: `${doc.name}（副本）`,
-        updatedAt: new Date().toISOString(),
-      }
-      if (onDuplicateDraft) {
-        onDuplicateDraft(copy)
-        dialog.toast(`已复制副本「${copy.name}」`, 'success')
-      } else {
-        open(copy)
-        dialog.toast(`已打开副本「${copy.name}」，可按 Ctrl+S 保存`, 'info')
-      }
+      if (onDuplicateDraft) await onDuplicateDraft(doc)
+      else onEdit(doc, false)
     } catch (err) {
       dialog.toast(`复制副本失败：${(err as Error).message}`, 'error')
     }
@@ -1013,13 +1102,17 @@ export function Library({
       label: '新草稿名称',
       defaultValue: e.name,
       placeholder: '请输入蓝图名称',
+      validate: (v) => draftNameTaken(saved, v, e.draftId) ? '已有同名蓝图，请换个名称' : null,
       confirmText: '保存',
       required: true,
     })
     const trimmed = next?.trim()
     if (!trimmed || trimmed === e.name) return
-    onRenameDraft(e.draftId, trimmed)
-    dialog.toast(`已重命名为「${trimmed}」，文件夹归属已保留`, 'success')
+    if (await onRenameDraft(e.draftId, trimmed)) {
+      setInspecting((prev) => prev?.stableId === e.stableId
+        ? { ...prev, name: trimmed, doc: prev.doc && { ...prev.doc, name: trimmed } }
+        : prev)
+    }
   }
 
   async function handleDeleteDraft(e: RowItem) {
@@ -1031,600 +1124,340 @@ export function Library({
       danger: true,
     })
     if (!ok) return
-    onDeleteDraft(e.draftId)
-    dialog.toast(`已删除草稿「${e.name}」`, 'success')
+    if (await onDeleteDraft(e.draftId)) {
+      select((ids) => ids.filter((id) => id !== e.stableId))
+      if (inspectingId.current === e.stableId) clearPreview()
+    }
   }
 
   const hasSecondaryFilter =
     baseFilter !== '*' || tagFilter !== '*' || productFilter !== '*' || folder !== '*' || Boolean(query.trim())
-
-  const visibleGroups =
-    tab === 'drafts'
-      ? userGroups
-      : tab === 'complete' || tab === 'all'
-        ? [...userGroups, ...builtinGroups]
-        : []
-
-  const pageSize = 20
-  const maxPage = Math.max(0, Math.ceil(filteredList.length / pageSize) - 1)
-  const safePage = Math.min(page, maxPage)
+  const visibleGroups = tab === 'drafts' ? userGroups
+    : tab === 'complete' || tab === 'all' ? [...userGroups, ...builtinGroups] : []
+  const pageSize = 8
+  const results = useRef<HTMLDivElement>(null)
+  const safePage = Math.min(page, Math.max(0, Math.ceil(filteredList.length / pageSize) - 1))
   const pageItems = filteredList.slice(safePage * pageSize, safePage * pageSize + pageSize)
+  const current = pageItems.find((e) => e.stableId === inspecting?.stableId)
+  const [previewEnabled, setPreviewEnabled] = useState(() => window.innerWidth >= 1150)
+  useEffect(() => {
+    results.current?.scrollTo(0, 0)
+  }, [safePage, query, tab, folder, sortBy, sortAsc, baseFilter, tagFilter, productFilter])
+
+  function clearPreview() {
+    inspectingId.current = undefined
+    setExpanded(false)
+    setInspecting(undefined)
+  }
+
+  useEffect(() => {
+    if (!previewEnabled || current || !pageItems.length || window.innerWidth < 1150) return
+    const timer = window.setTimeout(() => void inspectEntry(pageItems[0]), 250)
+    return () => window.clearTimeout(timer)
+  }, [previewEnabled, current, safePage, filteredList])
+
+  useEffect(() => {
+    const back = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
+      if (creating) setCreating(false)
+      else if (expanded) setExpanded(false)
+      else if (current && window.innerWidth < 1150) clearPreview()
+      else return
+      event.stopPropagation()
+    }
+    window.addEventListener('keydown', back, true)
+    return () => window.removeEventListener('keydown', back, true)
+  }, [creating, expanded, current])
+
+  function preview(e: RowItem, fullscreen = false) {
+    setPreviewEnabled(true)
+    setExpanded(fullscreen)
+    void inspectEntry(e)
+  }
+
+  function resetFilters() {
+    search('')
+    setFolder('*')
+    setBaseFilter('*')
+    setTagFilter('*')
+    setProductFilter('*')
+    go(0)
+  }
+
+  function remember(e: RowItem) {
+    const ids = [e.stableId, ...readIds(RECENT_KEY).filter((id) => id !== e.stableId)]
+    try {
+      localStorage.setItem(RECENT_KEY, JSON.stringify(ids.slice(0, 36)))
+    } catch {
+      dialog.toast('本机未能记录最近使用的蓝图', 'warn')
+    }
+  }
+
+  function useEntry(e: RowItem, place = false) {
+    remember(e)
+    if (e.preset) void openPreset(e.preset, place)
+    else if (e.docIndex !== undefined) {
+      if (place) deploy(docs[e.docIndex])
+      else open(docs[e.docIndex])
+    } else load(e.url, place)
+  }
+
+  async function editEntry(e: RowItem) {
+    try {
+      const doc = inspecting?.stableId === e.stableId && inspecting.doc
+        ? inspecting.doc
+        : await resolveEntryBlueprint(e)
+      remember(e)
+      onEdit(doc, e.isDraft)
+    } catch (error) {
+      dialog.toast('无法编辑蓝图 · ' + (error as Error).message, 'error')
+    }
+  }
+
+  function renderTab([key, title]: [LibraryTab, string]) {
+    return (
+      <button key={key} type="button" role="tab" aria-selected={tab === key}
+        onClick={() => { setTab(key); setFolder('*'); go(0) }}>
+        {key === 'recent' ? <Clock3 /> : key === 'favorites' ? <Star /> :
+          key === 'drafts' ? <PenLine /> : key === 'all' ? <Layers /> : null}
+        {title}
+        <span>{tabCounts[key]}</span>
+      </button>
+    )
+  }
+
+  function renderCard(e: RowItem) {
+    const badgeKey = e.isDraft ? 'draft' : e.category
+    const isFav = favoriteSet.has(e.stableId)
+    return (
+      <article key={e.stableId} data-blueprint-id={e.stableId} className={'bcCard' + (current === e ? ' activeRow' : '')}>
+        <div className="bcMedia">
+          <button type="button" aria-label={'预览 ' + e.name} title="快速分析此蓝图"
+            className="bcPreview" onClick={() => preview(e)} onDoubleClick={() => preview(e, true)}>
+            {e.terminal ? <img alt="" loading="lazy" src={'/' + e.url + '.svg'} /> :
+              <ThumbPreview rects={e.thumbRects} emptyLabel={e.preset ? '模块预设' : e.count ? '点击查看布局' : '空图'} />}
+          </button>
+          <span className={'bcBadge ' + CATEGORY_BADGE_CLASS[badgeKey]}>
+            {e.terminal ? '终端方案' : CATEGORY_LABELS[badgeKey]}
+          </span>
+          <button type="button" className="bcStar" title={isFav ? '取消收藏' : '加入收藏'}
+            aria-label={(isFav ? '取消收藏 ' : '收藏 ') + e.name} aria-pressed={isFav}
+            onClick={() => toggleFavorite(e.stableId)}>
+            <Star fill={isFav ? 'currentColor' : 'none'} />
+          </button>
+          <button type="button" className="bcEnlarge" title="查看详情" aria-label={'查看详情 ' + e.name}
+            onClick={() => preview(e, true)}><Maximize2 /></button>
+        </div>
+        <button type="button" className="libraryRow" onClick={() => preview(e)} onDoubleClick={() => preview(e, true)}
+          title={e.name + ' · 双击查看详情\n' + e.summary}>
+          <b>{e.name}</b>
+          <span>{[humanBase(e.baseId), e.area ? e.width + '×' + e.height : '', e.count ? e.count + ' 实体' : e.preset?.footprintText].filter(Boolean).join(' · ')}</span>
+        </button>
+        <div className="bcActions">
+          <button type="button" onClick={() => void editEntry(e)} title={e.isDraft ? '编辑蓝图' : '编辑副本'}>
+            <PenLine />编辑
+          </button>
+          <button type="button" onClick={() => useEntry(e)}><Beaker />独立调试</button>
+          <button type="button" className="primary" onClick={() => useEntry(e, true)}>摆放</button>
+        </div>
+        <div className="bcTools">
+          {e.isDraft && (
+            <input type="checkbox" aria-label={'联调 ' + e.name} title="勾选多张草稿进行多基地联调"
+              checked={activeIds.includes(e.stableId)}
+              onChange={(event) => select(event.target.checked
+                ? [...activeIds, e.stableId] : activeIds.filter((id) => id !== e.stableId))} />
+          )}
+          <select className="moveFolder" aria-label={'移动 ' + e.name} title="移动到文件夹"
+            value={folders.byId[e.stableId] ?? ''}
+            onChange={(event) => persistFolders(setFolderForBlueprint(folders, e.stableId, event.target.value || null))}>
+            <option value="">未分类</option>
+            {folders.names.map((n) => <option key={n}>{n}</option>)}
+          </select>
+          {e.preset && runDemo && (
+            <button type="button" title="补充供电供料 10× 演示"
+              onClick={() => { remember(e); void openPreset(e.preset!, false, true) }}><Sparkles />演示</button>
+          )}
+          {e.draftId && onRenameDraft && <button type="button" title="重命名草稿" aria-label={'重命名 ' + e.name}
+            onClick={() => void handleRenameDraft(e)}><Pencil /></button>}
+          <button type="button" title="复制副本" aria-label={'复制副本 ' + e.name}
+            onClick={() => void handleDuplicate(e)}><Copy /></button>
+          <button type="button" title="导出 JSON" aria-label={'导出 JSON ' + e.name}
+            onClick={() => void handleExport(e)}><Download /></button>
+          {e.draftId && onDeleteDraft && <button type="button" title="删除草稿" aria-label={'删除 ' + e.name}
+            onClick={() => void handleDeleteDraft(e)}><Trash2 /></button>}
+        </div>
+      </article>
+    )
+  }
 
   return (
-    <div className="shade" onClick={close}>
-      <div
-        className="dialog library flex max-h-[calc(100dvh-32px)] w-[min(1660px,96vw)] flex-col gap-2 overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-label="蓝图库与蓝图组"
-      >
-        <div className="head row shrink-0 gap-2">
+    <div className="shade bcShade" onClick={close}>
+      <div className="dialog library bcCenter" onClick={(event) => event.stopPropagation()}
+        role="dialog" aria-label="蓝图库与蓝图组" aria-modal="true">
+        <div className="head row">
           <FolderOpen />
-          <span className="font-semibold">蓝图库与蓝图组</span>
-          <span className="text-[#879ba9]">/ {filteredList.length}</span>
-          <div className="search row librarySearch ml-auto">
+          <strong>蓝图中心</strong>
+          <span>/ {filteredList.length}</span>
+          <div className="search row librarySearch">
             <Search />
-            <input
-              placeholder="搜索产线或基地"
-              value={query}
-              onChange={(e) => {
-                search(e.target.value)
-                go(0)
-              }}
-            />
+            <input type="search" placeholder="搜索产线或基地" aria-label="搜索蓝图、原料、产物或基地"
+              value={query} onChange={(e) => { search(e.target.value); go(0) }} />
           </div>
-          <button type="button" onClick={close} title="关闭" aria-label="关闭蓝图库">
-            <X />
-          </button>
+          <button type="button" onClick={upload}><Upload />导入 JSON</button>
+          <button type="button" onClick={onDesign}><Shapes />蓝图自建</button>
+          <button type="button" className="primary" onClick={() => setCreating(true)}><FilePlus2 />新建蓝图</button>
+          <button type="button" onClick={close} title="关闭" aria-label="关闭蓝图库"><X /></button>
         </div>
 
-        <div className="row libraryToolbar shrink-0 flex-wrap gap-1.5">
-          <div className="row libraryCats flex-wrap gap-1" role="tablist" aria-label="蓝图分类">
-            {CATEGORY_TABS.map(([k, title]) => (
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === k}
-                key={k}
-                className={tab === k ? 'activeChip' : 'chipBtn'}
-                onClick={() => {
-                  setTab(k)
-                  go(0)
-                }}
-              >
-                {title}
-                <span className="ml-1 text-[12px] opacity-75 tabular-nums">{tabCounts[k]}</span>
-              </button>
-            ))}
-          </div>
-          <div className="row ml-auto flex-wrap gap-1.5">
-            <select value={base} aria-label="新建基地" onChange={(e) => setBase(e.target.value)}>
-              {c.baseDefinitions.map((b) => (
-                <option value={b.id} key={b.id}>
-                  {humanBase(b.id)}
-                </option>
-              ))}
-            </select>
-            <button type="button" onClick={() => open(empty('未命名蓝图', base))}>
-              <FilePlus2 />
-              新建
-            </button>
-            <button type="button" onClick={() => open(example())}>
-              三线示例
-            </button>
-            <button type="button" onClick={upload}>
-              <Upload />
-              导入 JSON
-            </button>
-            <select
-              aria-label="文件夹"
-              value={folder}
-              onChange={(e) => {
-                setFolder(e.target.value)
-                go(0)
-              }}
-            >
+        <div className={'libraryBody' + (previewEnabled ? ' hasDetail' : '')}>
+          <nav className="bcNav" aria-label="蓝图导航">
+            <div className="libraryCats" role="tablist" aria-label="蓝图分类" aria-orientation="vertical">
+              {CATEGORY_TABS.slice(0, 4).map(renderTab)}
+              <div className="bcSection">内置蓝图</div>
+              {CATEGORY_TABS.slice(4).map(renderTab)}
+            </div>
+            <div className="bcSection">文件夹</div>
+            <select aria-label="文件夹" value={folder} onChange={(e) => { setFolder(e.target.value); go(0) }}>
               <option value="*">全部文件夹</option>
               <option value="">未分类</option>
-              {folders.names.map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
+              {folders.names.map((n) => <option key={n}>{n}</option>)}
             </select>
-            <button type="button" onClick={() => void manageFolder('add')}>
-              新建文件夹
-            </button>
-            {!!folder && folder !== '*' && (
-              <>
-                <button type="button" onClick={() => void manageFolder('rename')}>
-                  重命名文件夹
-                </button>
-                <button type="button" onClick={() => void manageFolder('remove')}>
-                  删除文件夹
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-
-        <div className="row shrink-0 flex-wrap items-center gap-1.5 rounded-[3px] border border-[#22303c] bg-[#0e151d] px-2.5 py-1.5 text-[13px]">
-          <select
-            aria-label="筛选基地"
-            className="w-[152px] px-2 py-1 text-[13px]"
-            value={baseFilter}
-            onChange={(e) => {
-              setBaseFilter(e.target.value)
-              go(0)
-            }}
-          >
-            <option value="*">全部基地</option>
-            {filterFacets.baseOptions.map((bid) => (
-              <option key={bid} value={bid}>
-                {humanBase(bid)}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="筛选标签"
-            className="w-[136px] px-2 py-1 text-[13px]"
-            value={tagFilter}
-            onChange={(e) => {
-              setTagFilter(e.target.value)
-              go(0)
-            }}
-          >
-            <option value="*">全部标签</option>
-            {filterFacets.tagOptions.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="筛选产物"
-            className="w-[164px] px-2 py-1 text-[13px]"
-            value={productFilter}
-            onChange={(e) => {
-              setProductFilter(e.target.value)
-              go(0)
-            }}
-          >
-            <option value="*">全部物品与产物</option>
-            {filterFacets.productOptions.map((pid) => (
-              <option key={pid} value={pid}>
-                {label(c, pid)}
-              </option>
-            ))}
-          </select>
-          <div className="row ml-auto gap-1.5">
-            <span className="text-[#879ba9]">排序</span>
-            <select
-              aria-label="排序方式"
-              className="w-[132px] px-2 py-1 text-[13px]"
-              value={sortBy}
-              onChange={(e) => {
-                setSortBy(e.target.value as SortKey)
-                go(0)
-              }}
-            >
-              <option value="default">分类默认</option>
-              <option value="name">名称</option>
-              <option value="count">实体数</option>
-              <option value="power">功耗</option>
-              <option value="area">尺寸</option>
-            </select>
-            <button
-              type="button"
-              disabled={sortBy === 'default'}
-              onClick={() => setSortAsc((v) => !v)}
-              title={sortAsc ? '当前升序，点击切换降序' : '当前降序，点击切换升序'}
-              aria-label={sortAsc ? '升序' : '降序'}
-              className="px-2 py-1 text-[13px]"
-            >
-              {sortAsc ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
-              {sortAsc ? '升序' : '降序'}
-            </button>
-            {hasSecondaryFilter && (
-              <button
-                type="button"
-                onClick={() => {
-                  search('')
-                  setFolder('*')
-                  setBaseFilter('*')
-                  setTagFilter('*')
-                  setProductFilter('*')
+            <button type="button" onClick={() => void manageFolder('add')}><FolderPlus />新建文件夹</button>
+            {folder && folder !== '*' && <>
+              <button type="button" onClick={() => void manageFolder('rename')}><Pencil />重命名文件夹</button>
+              <button type="button" onClick={() => void manageFolder('remove')}><Trash2 />删除文件夹</button>
+            </>}
+          </nav>
+          <div className="libraryMaster">
+            <div className="libraryToolbar">
+              <select
+                aria-label="筛选基地"
+                value={baseFilter}
+                onChange={(e) => {
+                  setBaseFilter(e.target.value)
                   go(0)
                 }}
-                className="px-2 py-1 text-[13px]"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                重置筛选
+                <option value="*">全部基地</option>
+                {filterFacets.baseOptions}
+              </select>
+              <select
+                aria-label="筛选标签"
+                value={tagFilter}
+                onChange={(e) => {
+                  setTagFilter(e.target.value)
+                  go(0)
+                }}
+              >
+                <option value="*">全部标签</option>
+                {filterFacets.tagOptions}
+              </select>
+              <select
+                aria-label="筛选产物"
+                value={productFilter}
+                onChange={(e) => {
+                  setProductFilter(e.target.value)
+                  go(0)
+                }}
+              >
+                <option value="*">全部物品与产物</option>
+                {filterFacets.productOptions}
+              </select>
+              <select
+                aria-label="排序方式"
+                value={sortBy}
+                onChange={(e) => {
+                  setSortBy(e.target.value as SortKey)
+                  go(0)
+                }}
+              >
+                <option value="default">分类默认</option>
+                <option value="name">名称</option>
+                <option value="count">实体数</option>
+                <option value="power">功耗</option>
+                <option value="area">尺寸</option>
+              </select>
+              <button
+                type="button"
+                disabled={sortBy === 'default'}
+                onClick={() => setSortAsc((v) => !v)}
+                title={sortAsc ? '当前升序，点击切换降序' : '当前降序，点击切换升序'}
+                aria-label={sortAsc ? '升序' : '降序'}
+              >
+                {sortAsc ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
               </button>
-            )}
-          </div>
-        </div>
-
-        {visibleGroups.length > 0 && !query && folder === '*' && baseFilter === '*' && tagFilter === '*' && productFilter === '*' && safePage === 0 && (
-          <div className="groupStrip shrink-0">
-            {visibleGroups.map((g) => (
-              <div key={g.id} className="groupStripCard row">
-                <Layers />
-                <div className="min-w-0 truncate">
-                  <b>{g.name}</b>
-                  <small> · {g.sources.length} 座基地</small>
-                </div>
-                {openParallelGroup && (
-                  <button
-                    type="button"
-                    className="primary ml-auto shrink-0"
-                    onClick={() => {
-                      close()
-                      openParallelGroup(g)
-                    }}
-                  >
-                    并行分析
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div className={'libraryBody min-h-0 flex-1 ' + (inspecting ? 'hasDetail' : '')}>
-          <div className="libraryMaster min-h-0 min-w-0 flex-1">
-            <div className="scroll min-h-0 flex-1 overflow-y-auto">
-              {pageItems.map((e) => {
-                const badgeKey = e.isDraft ? 'draft' : e.category
-                const isFav = favoriteSet.has(e.stableId)
-                return (
-                  <div
-                    className={
-                      'row flex-wrap items-center gap-1.5 border-b border-[#1e2a35] px-2 py-1 ' +
-                      (inspecting?.stableId === e.stableId ? 'activeRow' : '')
-                    }
-                    key={e.stableId}
-                  >
-                    {e.isDraft && e.docIndex !== undefined && (
-                      <input
-                        type="checkbox"
-                        aria-label={'联调 ' + e.name}
-                        checked={areas.includes(e.docIndex)}
-                        onChange={(ev) => {
-                          const i = e.docIndex!
-                          select(ev.target.checked ? [...areas, i] : areas.filter((k) => k !== i))
-                        }}
-                      />
-                    )}
-                    <button
-                      type="button"
-                      className="libraryRow flex min-w-[260px] flex-1 items-center gap-2.5 text-left"
-                      onClick={() =>
-                        e.preset
-                          ? void openPreset(e.preset, false)
-                          : e.docIndex !== undefined
-                            ? open(docs[e.docIndex])
-                            : load(e.url)
-                      }
-                    >
-                      <ThumbPreview rects={e.thumbRects} emptyLabel={e.preset ? '模块' : '空图'} />
-                      <span
-                        className={`catTag inline-flex shrink-0 items-center justify-center rounded-[3px] px-1.5 py-0.5 text-[12px] font-semibold ${CATEGORY_BADGE_CLASS[badgeKey]}`}
-                      >
-                        {CATEGORY_LABELS[badgeKey]}
-                      </span>
-                      <div className="libMeta min-w-0 flex-1 truncate">
-                        <b className="block truncate text-[14.5px] text-[#eef4f8]">{e.name}</b>
-                        <small className="block truncate text-[12.5px] text-[#879ba9]">
-                          {e.summary || humanBase(e.baseId)}
-                        </small>
-                      </div>
-                      <span className="shrink-0 text-right text-[13px] text-[#c7d6e1] tabular-nums">
-                        {e.count ? `${e.count} 实体` : '模块'}
-                      </span>
-                    </button>
-
-                    <div className="row shrink-0 flex-wrap items-center gap-1">
-                      <button
-                        type="button"
-                        title={isFav ? '取消收藏' : '加入收藏'}
-                        aria-label={isFav ? `取消收藏 ${e.name}` : `收藏 ${e.name}`}
-                        aria-pressed={isFav}
-                        onClick={() => toggleFavorite(e.stableId)}
-                        className={isFav ? 'text-[#ffe43b]' : 'text-[#7f93a3]'}
-                      >
-                        <Star className="h-4 w-4" fill={isFav ? 'currentColor' : 'none'} />
-                      </button>
-                      <button
-                        type="button"
-                        title="快速分析此蓝图"
-                        className={inspecting?.stableId === e.stableId ? 'activeChip' : ''}
-                        onClick={() => void inspectEntry(e)}
-                      >
-                        <Activity />
-                        快速分析
-                      </button>
-                      {e.preset && runDemo && (
-                        <button
-                          type="button"
-                          title="补充供电供料 10× 演示"
-                          onClick={() => void openPreset(e.preset!, false, true)}
-                        >
-                          <Sparkles />
-                          演示
-                        </button>
-                      )}
-                      {e.draftId && onRenameDraft && (
-                        <button
-                          type="button"
-                          title="重命名草稿"
-                          aria-label={`重命名 ${e.name}`}
-                          onClick={() => void handleRenameDraft(e)}
-                        >
-                          <Pencil />
-                        </button>
-                      )}
-                      {e.draftId && onDeleteDraft && (
-                        <button
-                          type="button"
-                          title="删除草稿"
-                          aria-label={`删除 ${e.name}`}
-                          onClick={() => void handleDeleteDraft(e)}
-                        >
-                          <Trash2 />
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        title="复制副本"
-                        aria-label={`复制副本 ${e.name}`}
-                        onClick={() => void handleDuplicate(e)}
-                      >
-                        <Copy className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        title="导出 JSON"
-                        aria-label={`导出 JSON ${e.name}`}
-                        onClick={() => void handleExport(e)}
-                      >
-                        <Download className="h-4 w-4" />
-                      </button>
-                      {!e.preset && (
-                        <select
-                          className="moveFolder"
-                          aria-label={'移动 ' + e.name}
-                          value={folders.byId[e.stableId] ?? ''}
-                          onChange={(ev) =>
-                            persistFolders(
-                              setFolderForBlueprint(folders, e.stableId, ev.target.value || null),
-                            )
-                          }
-                        >
-                          <option value="">未分类</option>
-                          {folders.names.map((n) => (
-                            <option key={n} value={n}>
-                              {n}
-                            </option>
-                          ))}
-                        </select>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() =>
-                          e.preset
-                            ? void openPreset(e.preset, false)
-                            : e.docIndex !== undefined
-                              ? open(docs[e.docIndex])
-                              : load(e.url)
-                        }
-                      >
-                        独立调试
-                      </button>
-                      <button
-                        type="button"
-                        className="primary"
-                        onClick={() =>
-                          e.preset
-                            ? void openPreset(e.preset, true)
-                            : e.docIndex !== undefined
-                              ? deploy(docs[e.docIndex])
-                              : load(e.url, true)
-                        }
-                      >
-                        摆放
-                      </button>
-                    </div>
-                  </div>
-                )
-              })}
-              {!filteredList.length && (
-                <p className="p-4 text-[#8fa2b2]">当前筛选下没有匹配的蓝图</p>
-              )}
+              <button type="button" title={listMode ? '卡片视图' : '列表视图'} onClick={() => setListMode(!listMode)}>
+                {listMode ? <LayoutGrid /> : <List />}
+              </button>
+              {hasSecondaryFilter && <button type="button" title="重置筛选" onClick={resetFilters}>
+                <RotateCcw />
+              </button>}
             </div>
+            <div ref={results} className="scroll">
+              {visibleGroups.length > 0 && !hasSecondaryFilter && safePage === 0 && (
+                <details className="bcGroups">
+                  <summary>蓝图组 · {visibleGroups.length} 组并行分析</summary>
+                  {visibleGroups.map((g) => (
+                    <div key={g.id} className="groupStripCard row">
+                      <Layers />
+                      <div className="min-w-0 truncate">{g.name} · {g.sources.length} 座基地</div>
+                      {openParallelGroup && <button type="button" className="ml-auto"
+                        onClick={() => { close(); openParallelGroup(g) }}>并行分析</button>}
+                    </div>
+                  ))}
+                </details>
+              )}
+              <div className={'bcGrid' + (listMode ? ' bcList' : '')}>{pageItems.map(renderCard)}</div>
+              {!filteredList.length && <div className="bcEmpty">
+                <FolderOpen />
+                {hasSecondaryFilter ? '当前筛选下没有匹配的蓝图' : tab === 'favorites' ? '点击蓝图右上角的星标即可收藏'
+                  : tab === 'recent' ? '编辑、调试或摆放过的蓝图会出现在这里' : '这里还没有蓝图'}
+                {hasSecondaryFilter ? <button type="button" onClick={resetFilters}>重置筛选</button>
+                  : <button type="button" onClick={() => setTab('all')}>浏览全部蓝图</button>}
+              </div>}
+            </div>
+            {activeIds.length > 0 && <div className="bcJoint row">
+              <button type="button" className="primary" disabled={activeIds.length < 2}
+                onClick={() => open(combine(c, activeIds.map((id) => saved.find((d) => d.blueprintId === id)!)))}>
+                多基地联调 · {activeIds.length}
+              </button>
+              <button type="button" onClick={() => select([])}>清空勾选</button>
+            </div>}
             <Paging page={safePage} size={pageSize} total={filteredList.length} go={go} />
           </div>
-
-          {inspecting && (
-            <aside className="libraryDetail min-h-0 overflow-hidden" aria-label="蓝图快速分析">
-              <div className="row libraryDetailHead shrink-0">
-                <Activity />
-                <b className="truncate">{inspecting.name}</b>
-                <button
-                  type="button"
-                  className="ml-auto"
-                  title="关闭快速分析"
-                  aria-label="关闭快速分析"
-                  onClick={() => setInspecting(undefined)}
-                >
-                  <X />
-                </button>
-              </div>
-              {inspecting.summary && (
-                <small className="shrink-0 text-[12.5px] text-[#90a3b2]">{inspecting.summary}</small>
-              )}
-              <div className="scroll min-h-0 flex-1 overflow-y-auto">
-                {inspecting.loading && <p className="text-[#b7c6d1]">正在分析蓝图拓扑与理论产速…</p>}
-                {inspecting.error && <p className="warn">{inspecting.error}</p>}
-                {inspecting.stats && (
-                  <div className="quickStatsGrid">
-                    <div className="quickStatCard">
-                      <small>占地与紧凑度</small>
-                      <b>
-                        {inspecting.stats.width} × {inspecting.stats.height} 格（
-                        {inspecting.stats.compactPct}%）
-                      </b>
-                    </div>
-                    <div className="quickStatCard">
-                      <small>设备规模与功耗</small>
-                      <b>
-                        {inspecting.stats.machineCount} 台 · {inspecting.stats.powerDemandKw} kW
-                      </b>
-                    </div>
-                    <div className="quickStatCard">
-                      <small>物流格数</small>
-                      <b>{inspecting.stats.wireCount} 格</b>
-                    </div>
-                    <div className="quickStatCard">
-                      <small>合规问题数</small>
-                      <b
-                        className={
-                          inspecting.stats.issueCount > 0 ? 'text-[#ffa847]' : 'text-[#5ee0aa]'
-                        }
-                      >
-                        {inspecting.stats.issueCount === 0
-                          ? '0 项（合规）'
-                          : `${inspecting.stats.issueCount} 项存在告警`}
-                      </b>
-                    </div>
-                    <div className="quickStatCard fullSpan">
-                      <small>设备构成</small>
-                      <b>
-                        {inspecting.stats.topMachines.length
-                          ? inspecting.stats.topMachines
-                              .map((m) => `${label(c, m.defId)} ×${m.count}`)
-                              .join(' · ')
-                          : '无生产或仓储设备'}
-                      </b>
-                    </div>
-                    <div className="quickStatCard fullSpan">
-                      <small>主要输入原料</small>
-                      <b>
-                        {inspecting.stats.inputs.length
-                          ? inspecting.stats.inputs.slice(0, 10).map((x) => label(c, x)).join('、')
-                          : '无取货口 / 自循环'}
-                      </b>
-                    </div>
-                    <div className="quickStatCard fullSpan">
-                      <small className="flex flex-wrap items-center gap-1.5">
-                        <span>理论产出 / 分</span>
-                        {inspecting.stats.inferred && (
-                          <span className="rounded-[2px] border border-[#245366] bg-[#15313d] px-1.5 py-0.5 text-[11px] font-medium text-[#6ce3f8]">
-                            拓扑推导理论值
-                          </span>
-                        )}
-                      </small>
-                      <div className="flex flex-col gap-1 text-[14px] font-semibold text-[#eef4f8]">
-                        {inspecting.stats.outputs.length ? (
-                          inspecting.stats.outputs.slice(0, 8).map((o) => (
-                            <div key={o.itemId} className="flex items-center justify-between gap-2">
-                              <span className="truncate">
-                                {label(c, o.itemId)}
-                                {o.inferred && (
-                                  <span className="ml-1.5 text-[11.5px] font-normal text-[#6ce3f8]">
-                                    拓扑推导理论值
-                                  </span>
-                                )}
-                              </span>
-                              <span className="shrink-0 tabular-nums">{o.perMin} / 分</span>
-                            </div>
-                          ))
-                        ) : (
-                          <span>运行时随来料自动匹配</span>
-                        )}
-                      </div>
-                    </div>
-                    {(inspecting.stats.ambiguousCount ?? 0) > 0 && (
-                      <div className="quickStatCard fullSpan border-[#615221] bg-[#211d11]">
-                        <small className="text-[#ffe43b]">
-                          多配方候选设备（{inspecting.stats.ambiguousCount} 台）
-                        </small>
-                        <div className="flex flex-col gap-1 text-[13px] text-[#f3e6b0]">
-                          {(inspecting.ambiguousMachines ?? []).slice(0, 6).map((m) => (
-                            <div key={`${m.entityId}:${m.channelId}`}>
-                              {label(c, m.definitionId)}（{m.entityId}）· 多配方候选（
-                              {m.candidateCount ?? 0} 种）
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-              {inspecting.doc && (
-                <div className="row libraryDetailActions shrink-0 flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      inspecting.preset
-                        ? void openPreset(inspecting.preset, false)
-                        : open(inspecting.doc!)
-                    }
-                  >
-                    打开独立调试
-                  </button>
-                  <button
-                    type="button"
-                    className="primary"
-                    onClick={() =>
-                      inspecting.preset
-                        ? void openPreset(inspecting.preset, true)
-                        : deploy(inspecting.doc!)
-                    }
-                  >
-                    部署到画布
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (onExportJson) onExportJson(inspecting.doc!)
-                      else {
-                        downloadJson(inspecting.doc!)
-                        dialog.toast(`已导出「${inspecting.doc!.name}」JSON`, 'success')
-                      }
-                    }}
-                  >
-                    导出 JSON
-                  </button>
-                </div>
-              )}
-            </aside>
-          )}
+          {previewEnabled && current && inspecting ? (
+            <div className={'bcPanel' + (expanded ? ' bcFull' : '')}>
+              <BlueprintDetail key={current.stableId} c={c} inspecting={inspecting} expanded={expanded}
+                onExpand={setExpanded} onClose={() => { setPreviewEnabled(false); clearPreview() }}
+                actions={inspecting.doc && <>
+                  <button type="button" className="primary" onClick={() => useEntry(current, true)}>部署到画布</button>
+                  <button type="button" onClick={() => void editEntry(current)}>{current.isDraft ? '编辑蓝图' : '编辑副本'}</button>
+                  <button type="button" onClick={() => useEntry(current)}>打开独立调试</button>
+                  <button type="button" onClick={() => void handleExport(current)}>导出 JSON</button>
+                </>} />
+            </div>
+          ) : previewEnabled ? <div className="bcEmpty bcPlaceholder"><Scan />点击缩略图预览蓝图</div> : null}
         </div>
-
-        {saved.length > 0 && (
-          <div className="row shrink-0 flex-wrap gap-2 border-t border-[#22303c] pt-1.5">
-            <button
-              type="button"
-              className="primary"
-              disabled={areas.length < 2}
-              onClick={() =>
-                open(
-                  combine(
-                    c,
-                    areas.map((i) => saved[i]).filter(Boolean),
-                  ),
-                )
-              }
-            >
-              多基地联调 · {areas.length}
+        {creating && <div className="bcVeil" onClick={() => setCreating(false)}>
+          <div className="bcCreate" role="dialog" aria-label="新建蓝图" onClick={(event) => event.stopPropagation()}>
+            <div className="row">
+              <b>新建蓝图</b>
+              <button type="button" className="ml-auto" aria-label="关闭新建蓝图" onClick={() => setCreating(false)}><X /></button>
+            </div>
+            <select value={base} aria-label="新建基地" onChange={(e) => setBase(e.target.value)}>
+              {c.baseDefinitions.map((b) => <option value={b.id} key={b.id}>{humanBase(b.id)}</option>)}
+            </select>
+            <button type="button" className="primary" onClick={() => onEdit(empty('未命名蓝图', base), false)}>
+              <FilePlus2 />新建空白蓝图
             </button>
-            <small className="text-[#879ba9]">
-              勾选本机草稿，在同一时钟共享仓库；或点顶栏「并行压测」自定义库存与外产速。
-            </small>
+            <button type="button" onClick={onCapture}>
+              <Scan />{captureCount ? '保存当前选区 · ' + captureCount + ' 个实体' : '从当前画布框选'}
+            </button>
+            <button type="button" onClick={onDesign}><Shapes />按目标产物设计</button>
+            <button type="button" onClick={() => onEdit(example(), false)}><Sparkles />三线示例</button>
+            <button type="button" onClick={upload}><Upload />导入 JSON</button>
           </div>
-        )}
+        </div>}
       </div>
     </div>
   )

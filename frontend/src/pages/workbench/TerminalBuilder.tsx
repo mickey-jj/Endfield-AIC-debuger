@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Boxes, FlaskConical, MapPin } from 'lucide-react'
+import { Boxes, FlaskConical, MapPin, Pencil } from 'lucide-react'
 import type { BlueprintIndexEntry, Catalog } from '../../api/model'
 import { icon, label } from './catalog'
 
@@ -16,10 +16,12 @@ export function TerminalBuilder({
   c,
   urls,
   load,
+  edit,
 }: {
   c: Catalog
   urls: Set<string>
   load: (url: string, place?: boolean, fullOutput?: string) => void
+  edit: (url: string) => void
 }) {
   const [picked, pick] = useState('')
   const [mode, choose] = useState<Mode>('area')
@@ -100,7 +102,7 @@ export function TerminalBuilder({
           </div>
           <div className="space-y-2 overflow-y-auto">
             <b className="text-cyan-200">
-              {info.mode === 'minimal' ? '单条基础链，允许末机等料' : '末机满速 · ' + info.rate + ' 件/分'}
+              {info.mode === 'minimal' ? '单条基础链，允许末机等料' : '设计产量 · ' + info.rate + ' 件/分'}
             </b>
             <div>取货口　{inputs.join('、')}</div>
             {!!resources.length && <div>气矿合计　{resources.join('、')}</div>}
@@ -126,6 +128,9 @@ export function TerminalBuilder({
               满仓压测 · {info.branch.seconds} 秒
             </button>
           )}
+          <button className="text-[30px]!" onClick={() => edit(current.url)}>
+            <Pencil />编辑副本
+          </button>
           <button className="text-[30px]!" onClick={() => load(current.url, true)}>
             <MapPin />
             摆放

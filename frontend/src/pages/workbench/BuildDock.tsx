@@ -1,4 +1,4 @@
-import { BoxSelect, Cable, Hexagon, PanelTopOpen, Plus, Route } from 'lucide-react'
+import { BoxSelect, Cable, Hexagon, PanelTopOpen, Plus, Route, FolderHeart, SquareDashedMousePointer } from 'lucide-react'
 import type { Catalog } from '../../api/model'
 import { label } from './catalog'
 import { Art } from './Inspector'
@@ -12,6 +12,7 @@ const BUILD_ACTIONS = [
 ] as const
 
 export function BuildDock({
+  onCapture, onQuick, hasSelection,
   c,
   tool,
   hot,
@@ -23,6 +24,9 @@ export function BuildDock({
   tool: string
   hot: string[]
   onOpenCatalog: () => void
+  onCapture: () => void
+  onQuick: () => void
+  hasSelection: boolean
   onChooseTool: (id: string) => void
   onPinSlot: (id: string, slot: number) => void
 }) {
@@ -43,6 +47,12 @@ export function BuildDock({
           <span>{name}</span>
         </button>
       ))}
+      <button type="button" onClick={onCapture} title="框选设备保存为新蓝图">
+        <SquareDashedMousePointer /><span>{hasSelection ? '存选区' : '制蓝图'}</span>
+      </button>
+      <button type="button" onClick={onQuick} title="从收藏和最近使用中直接摆放">
+        <FolderHeart /><span>常用图</span>
+      </button>
       {hot.map((id, i) => (
         <button
           type="button"

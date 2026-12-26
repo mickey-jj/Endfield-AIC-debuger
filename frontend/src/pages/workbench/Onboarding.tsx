@@ -485,6 +485,7 @@ const SHORTCUT_GROUPS: { title: string; items: [string, string][] }[] = [
     items: [
       ['F10 / F1 / F9', '产线概览分析 / 蓝图库 / 实验室'],
       ['Ctrl + S', '保存完整草稿（有选区时保存局部模块）'],
+      ['Ctrl + Shift + S', '另存整张蓝图，保留原稿'],
       ['Ctrl + Z / Ctrl + Y', '撤销 / 重做（最多 50 步）'],
       ['Alt + 单击气泵', '穿透选中泵下方的气矿以修改气种'],
       ['F11 / Esc', '切换全屏 / 关闭弹窗或退出工具'],

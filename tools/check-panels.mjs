@@ -11,7 +11,7 @@ const file = '.local/inspectors-check.mjs'
 await build({
   stdin: {
     contents:
-      "export {Inspector} from './frontend/src/pages/workbench/Inspector';export {Interior} from './frontend/src/pages/workbench/Interior'",
+      "export {Inspector} from './frontend/src/pages/workbench/Inspector';export {Interior} from './frontend/src/pages/workbench/Interior';export {DialogProvider} from './frontend/src/components/DialogHost'",
     resolveDir: process.cwd(),
   },
   bundle: true,
@@ -21,7 +21,9 @@ await build({
   packages: 'external',
   outfile: file,
 })
-const { Inspector, Interior } = await import(pathToFileURL(resolve(file)))
+const { Inspector, Interior, DialogProvider } = await import(pathToFileURL(resolve(file)))
+const renderPanel = (component, props) =>
+  renderToStaticMarkup(createElement(DialogProvider, null, createElement(component, props)))
 const c = catalogSchema.parse(
   await (await fetch((process.env.AIC_URL ?? 'http://127.0.0.1:18790') + '/api/getdensecatalog')).json(),
 )
@@ -33,8 +35,8 @@ for (const d of c.definitions) {
   for (const angle of [0, 90, 180, 270]) {
     const e = device('target', d.id, 0, 0, {}, angle)
     const props = { c, e, es: [e], links: [] }
-    const config = renderToStaticMarkup(createElement(Inspector, props))
-    const interior = renderToStaticMarkup(createElement(Interior, props))
+    const config = renderPanel(Inspector, props)
+    const interior = renderPanel(Interior, props)
     assert.match(interior, /设备内部/, d.id)
     const count = d.portGroups.reduce((sum, g) => sum + g.ports.length, 0)
     assert.equal((config.match(/aria-label="优先级 /g) ?? []).length, count, d.id)
@@ -65,7 +67,7 @@ for (const d of c.definitions) {
           },
         },
       }
-      const live = renderToStaticMarkup(createElement(Interior, { ...props, frame }))
+      const live = renderPanel(Interior, { ...props, frame })
       assert.equal((live.match(/data-slot=/g) ?? []).length, 2)
     }
     n++

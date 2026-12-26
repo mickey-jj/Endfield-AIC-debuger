@@ -12,11 +12,14 @@ import {
   Play,
   RotateCcw,
   Save,
+  SaveAll,
+  TestTubeDiagonal,
   Square,
   Trash2,
 } from 'lucide-react'
 import type { Blueprint, Catalog } from '../../api/model'
 import { humanBase } from './catalog'
+import { BlueprintProperties } from './BlueprintProperties'
 
 export function TopBar({
   c,
@@ -32,7 +35,11 @@ export function TopBar({
   seconds,
   fileInputRef,
   onChangeName,
+  onEdit,
   onSave,
+  onSaveAs,
+  onTestCopy,
+  editing,
   onDownload,
   onSwitchBase,
   onRenameBase,
@@ -64,7 +71,11 @@ export function TopBar({
   seconds: number
   fileInputRef: RefObject<HTMLInputElement | null>
   onChangeName: (name: string) => void
+  onEdit: (doc: Blueprint) => void
   onSave: () => void
+  onSaveAs: () => void
+  onTestCopy: () => void
+  editing: boolean
   onDownload: () => void
   onSwitchBase: (id: string) => void
   onRenameBase: () => void
@@ -101,10 +112,10 @@ export function TopBar({
     <header className="topbar">
       {/* 左锚点：Logo + 基地/工程切换菜单 + 蓝图名 + 保存状态点 */}
       <div className="topbarLeft row">
-        <div className="brand row">
+        {editing ? <BlueprintProperties c={c} doc={doc} apply={onEdit} /> : <div className="brand row">
           <Hexagon />
-          <b>AIC</b>
-        </div>
+          <b>{base ? 'AIC' : '测试'}</b>
+        </div>}
 
         {base ? (
           <div ref={menuWrapRef} className="relative flex shrink-0 items-center gap-1">
@@ -203,7 +214,7 @@ export function TopBar({
         ) : (
           <div className="flex shrink-0 items-center gap-1">
             <button type="button" className="stackBackBtn" onClick={() => onResumeLayer(false)}>
-              返回上层 · {stackDepth}/8
+              {editing ? '返回蓝图库' : '返回上层'} · {stackDepth}/8
             </button>
             <button type="button" className="ghostBtn !px-2 !py-1 text-[13px]" onClick={() => onResumeLayer(true)}>
               摆放到上层
@@ -221,6 +232,9 @@ export function TopBar({
         </div>
         <button type="button" className="iconGhostBtn" title="保存草稿 Ctrl+S" onClick={onSave}>
           <Save />
+        </button>
+        <button type="button" className="iconGhostBtn" title="另存为蓝图 Ctrl+Shift+S" onClick={onSaveAs}>
+          <SaveAll />
         </button>
         <button type="button" className="iconGhostBtn" title="导出蓝图" onClick={onDownload}>
           <Download />
@@ -267,6 +281,9 @@ export function TopBar({
           />
           <span>秒</span>
         </div>
+        {editing && <button type="button" className="ghostBtn" title="在独立副本中运行，返回时恢复编辑现场" disabled={busy} onClick={onTestCopy}>
+          <TestTubeDiagonal />测试副本
+        </button>}
         <button type="button" className="primary" onClick={onRunOrStop}>
           {busy ? (
             <>
@@ -284,6 +301,7 @@ export function TopBar({
           type="button"
           className="ghostBtn"
           onClick={onOpenLibrary}
+          aria-label="蓝图库"
           title="蓝图库与蓝图组 F1"
         >
           <FolderOpen />
@@ -293,6 +311,7 @@ export function TopBar({
           type="button"
           className="ghostBtn"
           onClick={onOpenParallel}
+          aria-label="并行压测"
           title="多基地并行仿真与仓储余量分析"
         >
           <Layers />
@@ -302,6 +321,7 @@ export function TopBar({
           type="button"
           className="ghostBtn"
           onClick={onOpenLabs}
+          aria-label="实验室"
           title="基地与实验室 F9"
         >
           <FlaskConical className="topbarLabIcon" />

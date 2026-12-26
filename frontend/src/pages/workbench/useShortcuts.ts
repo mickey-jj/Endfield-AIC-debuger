@@ -127,7 +127,7 @@ export function useShortcuts({
   choose: (id: string) => void
   pick: (ids: string[]) => void
   centerAll: () => void
-  save: (part?: boolean) => void
+  save: (part?: boolean, saveAs?: boolean) => void
   undo: () => void
   redo: () => void
   copy: () => void
@@ -206,7 +206,7 @@ export function useShortcuts({
     if (ev.ctrlKey || ev.metaKey) {
       if (!['s', 'z', 'y', 'c', 'v', 'a', 'r'].includes(key)) return
       ev.preventDefault()
-      if (key === 's') save(Boolean(selected.length))
+      if (key === 's') save(!ev.shiftKey && Boolean(selected.length), ev.shiftKey)
       if (key === 'r') setYaw((yaw + 1) % 4)
       if (key === 'z') {
         if (ev.shiftKey) redo()

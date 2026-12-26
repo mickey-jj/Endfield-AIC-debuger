@@ -60,7 +60,10 @@ export function useSimulation({
   const [seconds, setSeconds] = useState(30)
   const [run, setRun] = useState<Run>({ kind: 'idle' })
   const [index, seek] = useState(0)
-  const [playing, play] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const play = useCallback((v: boolean) => {
+    setPlaying(v)
+  }, [])
   const [speed, setSpeed] = useState(5)
   const [watch, setWatch] = useState(false)
   const [rate, setRate] = useState(120)
@@ -237,6 +240,7 @@ export function useSimulation({
 
     const enabledBps = breakpoints.filter((b) => b.enabled)
     let streamPausedOnBp = false
+    let autoPlayStarted = false
 
     const handleWorkerBp = (workerHit: WorkerBreakpointHit) => {
       if (streamPausedOnBp || controller.signal.aborted) return
@@ -279,7 +283,8 @@ export function useSimulation({
           }
           prevStreamFrameRef.current = partial.latest
         }
-        if (partial.latest?.tickNumber === 0 && !streamPausedOnBp) {
+        if (partial.latest && !autoPlayStarted && !streamPausedOnBp && !follow.current) {
+          autoPlayStarted = true
           play(true)
         }
         if (follow.current && !streamPausedOnBp && partial.latest) {

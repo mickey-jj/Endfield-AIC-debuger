@@ -27,7 +27,7 @@ Windows x64 下双击根目录 [AICDebugger.exe](AICDebugger.exe)。独立窗口
 3. 左上角下拉菜单切换或创建基地，基地自动保存在本机。每个基地保留一个协议核心，允许移动和旋转。选中核心可进入「基地统计」。蓝图库可选区域新建独立蓝图。可从 JSON 导入 Schema 6、7。Schema 1 经 Scala 尝试转换，缺少映射时保留当前工程并给出错误。转换不会把旧图供电时间表直接移植到新图。
 4. Z 打开制造目录，四个分类共用搜索和滚动条。选择设备后点击放置。用传送带或管道工具从输出口所在格拖到输入口所在格。使用对应工具单击已有线路可原地反向，拖过已有同类线路可改线，保留原格 ID。画布上的黄色标记为传送带，蓝色为管道。点击闪电查看供电范围。
 5. 点击「产线概览」查看物理连接、运输次数、需求功率、供电和首次输出等待拍号。点击条目定位。仓库近一分钟产耗在统计窗口就绪后显示。
-6. 点顶部保存按钮保存整个草稿。Ctrl+S 在有选区时保存局部模块。F1 打开蓝图库，支持新建、改名、移除文件夹和移动蓝图。删除文件夹保留内容。每行都有「摆放」和「独立调试」，在调试层点「摆放到上层」可部署调试后的副本。
+6. F1 打开蓝图中心。点顶部保存按钮保存整张图。Ctrl+S 有选区时创建局部蓝图，无选区时保存整图。Ctrl+Shift+S 始终另存整图。点底部「制蓝图」可直接拖框命名，点「常用图」从收藏和最近使用中取图摆放。
 
 | 快捷键 | 操作 |
 | --- | --- |
@@ -41,6 +41,14 @@ Windows x64 下双击根目录 [AICDebugger.exe](AICDebugger.exe)。独立窗口
 | 空格、, / .、Esc、右键短按 | 播放暂停、逐拍后退/前进、关闭或退出、取消放置 |
 
 ![独立桌面程序接收帧并播放](docs/studio-dense.png)
+
+### 蓝图中心与编辑器
+
+- **查找**　F1 打开蓝图中心。当前版本在预设服务可用时显示 620 个内置条目，包括清单 601 张、首墩四种工况、三线示例、跑马灯和 13 个模块预设。本机草稿另外计数。终端方案是清单中的 156 张，可按产物集中查看。搜索支持空格组合关键词，配合地区、标签、物料和文件夹筛选。支持列表、卡片和页码跳转。
+- **查看**　单击标题或缩略图查看概览、物料与设备，双击展开详情。滚轮缩放，拖动平移。点设备类型高亮分布。理论产出来自配方分析，含中间产品。实际产量请运行仿真。独立图可缺少外部存取线，部署后按目标基地检查端口背面与基段连通。
+- **编辑**　「新建蓝图」可打开空白画布、框选、选择终端方案、使用三线示例或导入 JSON。编辑内置图创建独立副本，编辑本机稿按原 ID 更新。左上角「编辑」修改名称和说明，应用后还要保存。未保存的内容可撤销、重做。另存创建新 ID，保留原稿。文件夹与收藏按稳定 ID 关联，移除文件夹保留内容。
+- **验证与摆放**　「独立调试」打开测试副本。编辑器点「测试副本」按当前时长直接运行，返回上层恢复父文档、历史与已完成回放。编辑器返回蓝图库可继续选图。「摆放」将布局复制到来源画布，R 旋转、Shift 连放、右键取消。摆放到基地保留其核心与库存，已部署设备不会随蓝图修改。
+- **本机数据**　草稿写入当前用户的 IndexedDB，保存成功后显示提示。同名保护与写入冲突检查减少误覆盖。编辑中的草稿请先退出画布再从列表改名或删除。删除前可先导出 JSON。
 
 ### 终端蓝图自建
 
@@ -66,7 +74,8 @@ Schema 7 用 `aic_gas_vent` 实体保存矿点。旧 GasVent 转换时随布局�
 - **仓库数据**　Schema 7 顶层扩展 aicWarehouse.stock 和 rates 随工程保存，ReplayIndustrialMessage 交给 DenseNativeRunAssembly 处理。显式库存覆盖首墩满仓预设。外部矿按累计应产整数逐拍投放，满仓时超额不补发。多基地联调副本逐项相加，分别按库存和产量上限截断。未配置的旧图保持原行为。
 - **选区**　X 框选后点「自动分析」查看紧凑度、需求功率、指定配方的理论净产耗和跨界连接。隔离调试使用独立副本，保留覆盖选中设备的供电设施，给可推断的输入补调试源，给输出补回收口。「选区调试」中的「合成供料」按每分钟一批设置 0 至 120 件，0 关闭输入，混带、未知物料和端点冲突可能保留空口。退出隔离可恢复先前的全图结果。
 - **全程分析**　F10 查看每种物品的实际产量和每条配方的理论值、通道活动时间占比、缺料、等待输出和断电。故障按首发拍排序，可点设备或同拍上下游节点回看。物流按实际吞吐与额定能力之比排序，达到 95% 标出瓶颈候选。仓库预测按至少一分钟的净库存变化外推。曲线单独展示游标附近区间。
-- **实录对比**　完整运行结束后选择设备或框选，展开右侧底部「选区调试」并点击「实录对比」。也可 F10 选择「全图对比」。B 层只展示待改部分，保留外部装置并以相同初始条件、供电计划和时长重新运行。更改方向、配方或布局后再点「运行仿真」。对比产量、利用率、堵塞台秒、额定用电量及实际跨界物流。展开「逐拍边界」可查看当拍物料、数量、方向、供电和相邻满格，点击首个变化回看。反馈会随改图而变化，无通过记录不能证明外部拒收。返回上层恢复 A 的历史和回放。
+- **断点、监视与热续跑**　点击画布工具栏「断点」打开条件断点面板，支持输出受阻、设备断电、槽位已满、槽位为空、物品经过与仓库阈值六类规则，按 `F8` 继续运行至下一命中拍。设备详情或工具栏可「钉入监视」，在浮动「设备监视面板」中实时同步库存、预留、供电与通道进度。停止仿真会保留已收到的 `0..N` 帧与统计结果（点击播放器「清空回放」可重置）。回放暂停时点击「从当前拍继续推演」可通过 `forkFromTick` 派生携带该拍设备与仓库库存的热续跑子层。选区调试支持逐端口独立限速（0–480 件/分）及单格冲突避让，并支持 `.aic-debug.json` 调试现场导入导出。
+- **调试流程与实录对比**　完整运行结束后选择设备或框选，展开右侧底部「选区调试」并点击「实录对比」。也可 F10 选择「全图对比」。B 层支持「严格拓扑模式」与「自由参数模式」，提供幽灵差分叠层、4 列 `Δ (%)` 对比表、双曲线叠加与跨蓝图 Worker 语义差分。对比产量、利用率、堵塞台秒、额定用电量及实际跨界物流。展开「逐拍边界」可查看当拍物料、数量、方向、供电和相邻满格，点击首个变化回看。返回上层恢复 A 的历史和回放。
 - **多基地联调**　在左上角基地菜单选择「全部联调」，也可在蓝图库勾选至少两个本机草稿。副本之间留出间距，用独立实体 ID 和同一 dense 时钟仿真，保留仓库槽位绑定。左下角可跳转基地。联调副本不会反写各草稿，忽略库存的取货口不受共享库存限制。
 - **地区报告**　F9 查看预设的武陵七基地。可改期初库存，按基地顺序结转共享仓。每基地可选 2 至 536870911 秒。共享仓曲线为累计结转时间，基地回看为该基地局部时间。产耗统计按末段一分钟汇总。点击瓶颈跳到所在基地的最近采样时刻。默认地区接口和旧首墩分组试算是一次性响应。
 - **案例**　F9 → 模块与赤石科技，可阅读 6 套配平模块、7 套赤石科技案例的原理、观察要点和用途。10× 与 100× 演示在副本中补充设备间连接、供电设施、供料和案例中的断电计划。打开原图、部署原图保留转换结果。旧版配平指标未逐一复核。
@@ -89,7 +98,7 @@ Schema 7 用 `aic_gas_vent` 实体保存矿点。旧 GasVent 转换时随布局�
 - 协议储存箱默认有 6 个独立的 50 容量格。初态和回放都逐格展示。转仓是独立开关。储液罐与储气罐分别过滤液体和气体，取货口可指定物品、共享仓绑定与调试用忽略库存。存货口通过入带收货。
 - 暗管出口可指定入口或断开。混合池按输出端口过滤，重建供料口三个入口分别设置准入和限速。净水节点可按进水或手动输出。明晦炉按实际投影通道选明域或晦域，内部消耗配方不出现在投影选择中。运行状态查看当拍有效优先组、运输物料、限流计数、消耗槽读数和生长进度。
 - 主画布按 IndustrialPlanner 的 factorio-dense 标准每秒 4 拍推进，逐拍保留 0 到终拍。通用引擎的 20 拍/秒使用另一套时钟。输入拍号可精确跳转，播放器倍率只改变播放速度。断电与恢复时刻随蓝图保存。
-- 支持 1 至 536870911 秒，保证总拍号小于 Int.MaxValue。十天对应 3456000 拍。Web Worker 校验并分块压缩逐拍差量，界面只保留当前和预读区间。简报曲线与峰值按当前区间显示，首次等待在整段流上记录。点击停止仿真会中止请求并清除部分结果。耗时与压缩存储随图大小和拍数增长，输入上限不代表本机可存储同样长的完整回放。
+- 支持 1 至 536870911 秒，保证总拍号小于 Int.MaxValue。十天对应 3456000 拍。Web Worker 校验并分块压缩逐拍差量，界面只保留当前和预读区间。点击「停止仿真」会中止请求并保留已接收的 `0..N` 帧与统计数据，点击播放器「清空回放」可重置回放。耗时与压缩存储随图大小和拍数增长，输入上限不代表本机可存储同样长的完整回放。
 - 这套工具围绕 dense 仿真调试。没有覆盖全部游戏地形、基地边界、建设解锁与吸附限制。目录和历史资料见 [工业教学存档](docs/warfarin-wiki/index.md)、[设备存档](docs/warfarin-wiki/facilities/facilities-index.md)、[工业教程](docs/end-wiki/工业教程.md)。既有 [仿真重构记录](docs/工业仿真重构.md) 的旧入口描述仅供追溯。
 
 ## 工程结构
@@ -121,22 +130,28 @@ tools/                             构建和验证
 runtime/                           运行包与依赖
 ```
 
-所有页面区域由根路由 `/` 承载。数据在内存中计算，无数据库表。前端业务请求类与 Scala Message 同名，由公共层去掉 Message 后缀并小写生成 `/api/` 路径。
+所有页面区域由根路由 `/` 承载。运行时数据在浏览器 IndexedDB `aic-workbench-db` 与内存中管理，无外部数据库表。前端业务请求类与 Scala Message 同名，由公共层去掉 Message 后缀并小写生成 `/api/` 路径。请求体超过 2 MiB（或显式启用压缩）时由前端使用 `CompressionStream` 发送 `Content-Encoding: gzip`，后端通过 fs2 `gunzip` 解压并限制解压上限 32 MiB（原始 JSON 上限仍为 4 MiB）。
 
-| 页面区域 | 请求类与同名 Scala 消息 | 方法 | 计算或数据 |
-| --- | --- | --- | --- |
-| 启动、目录、详情 | GetDenseCatalogMessage | GET | DenseSimulation.catalog |
-| 蓝图库、TerminalBuilder 自建蓝图 | NormalizeIndustrialBlueprintMessage | POST | DenseTopologyCompiler.decodeBlueprint |
-| 自建满仓压测 | ReplayIndustrialMessage | POST | 在独立副本设置成品库存与压测时长，按蓝图中的物流优先级触发分支 |
-| 旧图和案例导入 | ImportLayoutMessage | POST | DenseCanvasDocument.convert |
-| 仓库与矿产、基地联调副本、首墩蓝图、画布、选区、设备回放、全程分析与实录对比 | ReplayIndustrialMessage | POST | DenseNativeRunAssembly → DenseSimulation.fold |
-| 实验室案例 | GetPresetsMessage | GET | BuiltInPresets |
-| 默认基地 | GetWorkspaceDefaultsMessage | GET | WorkspaceDefaults |
-| 地区诊断 | DiagnoseWorkspaceMessage | POST | WorkspaceSimulation.diagnose |
-| 多基地运行 | SimulateWorkspaceMessage | POST | WorkspaceSimulation.simulate |
-| 首墩旧版分组试算 | SimulateShoudunMessage | POST | ShoudunSimulation |
+| 页面区域 / 模块 | 前端入口与核心组件 | 请求类与同名 Scala 消息 | 方法 | 计算或数据 |
+| --- | --- | --- | --- | --- |
+| 启动、目录、详情 | `TopBar.tsx` / `CatalogPanel` | GetDenseCatalogMessage | GET | DenseSimulation.catalog |
+| 蓝图中心、详情、常用图、终端方案 | `Library.tsx` / `BlueprintDetail.tsx` / `BlueprintTools.tsx` / `TerminalBuilder.tsx` | GetPresetsMessage、ImportLayoutMessage、NormalizeIndustrialBlueprintMessage | GET / POST | 加载预设、转换旧布局、DenseTopologyCompiler.decodeBlueprint。清单由 Vite 生成，缩略图用数值矩形及安全 SVG，预览不运行仿真 |
+| 蓝图编辑与本机保存 | `Workbench.tsx` / `BlueprintProperties.tsx` / `useBlueprintActions.ts` / `useDebugStack.ts` | `api/storage.ts` | 本地 | 共用 Board 与 useHistory，按 blueprintId 事务写入 IndexedDB，编辑与测试分别进入工作层 |
+| 自建满仓压测 | `TerminalBuilder.tsx` | ReplayIndustrialMessage | POST | 在独立副本设置成品库存与压测时长，按蓝图中的物流优先级触发分支 |
+| 旧图和案例导入 | `Library.tsx` / `useHistory.ts` | ImportLayoutMessage | POST | DenseCanvasDocument.convert |
+| 仓库与矿产、基地联调、首墩、画布、选区、回放、断点/监视/热续跑 | `Board.tsx` / `Inspector.tsx` / `Breakpoints.tsx` / `WatchPanel.tsx` / `useSimulation.ts` | ReplayIndustrialMessage | POST | DenseNativeRunAssembly → DenseSimulation.fold（支持 `summaryOnly` 摘要流、`traceEntityIds` 单拍仲裁轨迹、`forkFromTick` 热续跑、`.aic-debug.json` 现场导入导出） |
+| 全程分析、物料平衡、方案对比与幽灵差分 | `Analysis.tsx` / `Comparison.tsx` / `TimeSeriesChart.tsx` | ReplayIndustrialMessage（Worker 差分） | POST | 逐拍 `classifyDeviceTick` 计量、干线压缩、OLS 仓储预测、`Δ (%)` 与双模式对比、幽灵差分图层 |
+| 并行压测、参数扫描与混沌回归 | `ParallelStudio.tsx` | ReplayIndustrialMessage（`summaryOnly`） | POST | 按 `doc.aicAreas` 分区聚合、参数扫描临界点检测、4 类混沌模板（TTR/损失/死锁检测） |
+| 统一弹窗与通知 | `DialogHost.tsx` | — | 本地 | 替代浏览器原生 `alert`/`confirm`/`prompt`，支持队列、校验与 Toast |
+| 实验室案例 | `Experiments.tsx` | GetPresetsMessage | GET | BuiltInPresets |
+| 默认基地 | `useDebugStack.ts` | GetWorkspaceDefaultsMessage | GET | WorkspaceDefaults |
+| 地区诊断 | `RegionalReport.tsx` | DiagnoseWorkspaceMessage | POST | WorkspaceSimulation.diagnose |
+| 多基地运行 | `RegionalReport.tsx` | SimulateWorkspaceMessage | POST | WorkspaceSimulation.simulate |
+| 首墩旧版分组试算 | `RegionalReport.tsx` | SimulateShoudunMessage | POST | ShoudunSimulation |
 
-主画布响应为 `application/x-ndjson`。默认顺序为 `prepared → frame … → complete`，客户端传 `compact: true` 时从第二帧开始发送 `delta`，只有 devices 省略未变设备，失败为 `rejected` 或 HTTP/传输错误。只有帧序、版本、末拍与累计运输数一致的完成记录才能结束仿真。基地传 strictBase，调试记录传 diagnostics 请求真实产耗提交和编译后的优先级。大图开启 intern，在同一帧里用 aliases 引用相同快照，客户端先还原引用再应用设备差量。每个压缩块保留独立首帧，取消时终止读取和解压。请求体上限 4 MiB。旧客户端的 LocalMain 与文件进度协议不参与 Web 启动。
+主画布响应为 `application/x-ndjson`。默认顺序为 `prepared → frame … → complete`，客户端传 `compact: true` 时从第二帧开始发送 `delta`（devices 省略未变设备）；传 `summaryOnly: true` 时只发 `prepared → progress … → complete`（附带后端 `BackendSummary`），带宽可降低约 99%；传 `traceEntityIds` 时仅记录指定设备的单拍仲裁轨迹（`traces`）。失败为 `rejected` 或 HTTP/传输错误。只有帧序、版本、末拍与累计运输数一致的完成记录才能结束仿真。基地传 strictBase，调试记录传 diagnostics 请求真实产耗提交和编译后的优先级。大图开启 intern，在同一帧里用 aliases 引用相同快照，客户端先还原引用再应用设备差量。每个压缩块保留独立首帧，取消时终止读取和解压。停止仿真保留已接收的 `0..N` 帧与统计数据，「清空回放」才会重置为空闲。原始 JSON 请求体上限 4 MiB，`Content-Encoding: gzip` 解压后上限 32 MiB。旧客户端的 LocalMain 与文件进度协议不参与 Web 启动。
+
+内置蓝图清单 `dist/manifest.json` 共 **601** 项：19 张公开产线（`blueprints`）、386 张自动生成单元与变体（`generated`）、156 个终端自建方案（`terminal`，39 种产物 × 4 档模式）、40 张回归夹具（`fixtures`）。本机草稿、基地、文件夹（按 `blueprintId` 关联）、蓝图组、最多 5 份对比快照与调试栈均持久化在 IndexedDB `aic-workbench-db` 中（基地同时镜像至 `aic.bases.v1` 兼容旧读取）。
 
 ## 构建和验证
 
@@ -159,6 +174,8 @@ npm run test:shoudun
 npm run test:bases
 npm run test:ui
 npm run test:library
+npm run test:blueprints
+npm run test:terminal:ui
 npm run test:terminal
 npm run test:terminal:ui
 npm run test:resources
@@ -168,7 +185,14 @@ npm run test:special
 npm run test:full
 npm run test:long
 npm run test:large
+node --experimental-strip-types --test tools/diagnosis.test.mjs
+node --experimental-strip-types tools/debugger.test.mjs
+node tools/verify-layout.mjs
+node tools/stress-backend.mjs
+node tools/verify-generated-blueprints.mjs
 ```
+
+新增 `tools/debugger.test.mjs` 验证条件断点首拍 0 误差命中、6 设备监视面板同步、停止保留半途帧与清空回放、`forkFromTick` 热续跑库存一致、三端口 `30/60/120` 独立限速与 `.aic-debug.json` 往返；`tools/verify-layout.mjs` 验证源码静态规范（0 原生弹窗/0 `zoom:`/0 `--scale`/0 禁用简称）、行高预算、三分辨率无溢出/无叠盖/画布 0 px 跳变、蓝图库筛选排序 `< 30 ms`、重命名保留文件夹及 IndexedDB ≥ 50 MiB 往返；`tools/stress-backend.mjs` 验证 gzip 上传、98.99% 摘要流压缩、并发取消与 5,032 实体长时压测。
 
 `npm run search:terminal` 用固定配方目录枚举布局并更新 `tools/terminal/plans.json`。调整产线模块后先搜索，再构建。普通 `npm run build` 直接复现入选参数，生成独立的 Schema 7 文件和预览图。`test:terminal` 验收 196 个真实 HTTP 工况，含 39 项满仓转产及 1 项连续回放中取货恢复，`test:terminal:ui` 用 Chromium 核验搜索、切档、满仓压测及返回。
 

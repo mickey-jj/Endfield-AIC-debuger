@@ -56,6 +56,27 @@ function entityBounds(e) {
 
 const MAX_SVG_BYTES = 1536
 
+// The legacy SVG budget only holds about 22 rectangles. Large plans also
+// carry numeric footprints so the card can draw every belt and machine.
+function thumbLayout(doc) {
+  const entities = Object.values(doc.entities || {})
+  if (entities.length <= 20) return undefined
+  const boxes = entities.map(e => ({ ...entityBounds(e), color: classifyEntityColor(e.definitionId) ?? '#7793aa' }))
+  const left = Math.min(...boxes.map(b => b.x))
+  const top = Math.min(...boxes.map(b => b.y))
+  const width = Math.max(...boxes.map(b => b.x + b.w)) - left
+  const height = Math.max(...boxes.map(b => b.y + b.h)) - top
+  const scale = Math.min(112 / width, 72 / height)
+  const round = n => Math.round(n * 10) / 10
+  const groups = {}
+  for (const { x, y, w, h, color } of boxes) {
+    const cells = groups[color] ??= []
+    cells.push(round(60 + (x - left - width / 2) * scale), round(40 + (y - top - height / 2) * scale),
+      round(w * scale), round(h * scale))
+  }
+  return groups
+}
+
 function buildThumbSvg(doc) {
   const ents = Object.values(doc.entities || {})
   if (ents.length === 0) {
@@ -301,6 +322,7 @@ export default defineConfig({
               mainInputs: stats.mainInputs,
               mainOutputs: stats.mainOutputs,
               thumbSvg,
+              thumbLayout: thumbLayout(doc),
             })
             emit(url, JSON.stringify(doc))
           }

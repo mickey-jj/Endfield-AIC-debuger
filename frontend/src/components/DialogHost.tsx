@@ -179,8 +179,10 @@ function ModalDialog({
   const titleId = useId()
   const descId = useId()
   const inputId = useId()
+  const dialogRef = useRef<HTMLDialogElement | null>(null)
   const confirmBtnRef = useRef<HTMLButtonElement | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
+  const settledRef = useRef(false)
 
   const [value, setValue] = useState(
     request.kind === 'prompt' ? (request.options.defaultValue ?? '') : '',
@@ -188,6 +190,26 @@ function ModalDialog({
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open && dialog.isConnected) dialog.showModal()
+    } else {
+      dialog.style.position = 'fixed'
+      dialog.style.inset = '0'
+      dialog.style.zIndex = '1300'
+      dialog.setAttribute('open', '')
+    }
+    return () => {
+      if (dialog.open) {
+        if (typeof dialog.close === 'function') dialog.close()
+        else dialog.removeAttribute('open')
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    settledRef.current = false
     setValue(request.kind === 'prompt' ? (request.options.defaultValue ?? '') : '')
     setError(null)
     const frame = window.requestAnimationFrame(() => {
@@ -211,17 +233,22 @@ function ModalDialog({
   )
 
   const handleCancel = useCallback(() => {
+    if (settledRef.current) return
+    settledRef.current = true
     if (request.kind === 'confirm') onResolveConfirm(false)
     else if (request.kind === 'prompt') onResolvePrompt(null)
     else onResolveAlert()
   }, [request, onResolveAlert, onResolveConfirm, onResolvePrompt])
 
   const handleConfirm = useCallback(() => {
+    if (settledRef.current) return
     if (request.kind === 'confirm') {
+      settledRef.current = true
       onResolveConfirm(true)
       return
     }
     if (request.kind === 'alert') {
+      settledRef.current = true
       onResolveAlert()
       return
     }
@@ -231,6 +258,7 @@ function ModalDialog({
       inputRef.current?.focus()
       return
     }
+    settledRef.current = true
     onResolvePrompt(value)
   }, [onResolveAlert, onResolveConfirm, onResolvePrompt, request, validatePrompt, value])
 
@@ -269,18 +297,24 @@ function ModalDialog({
     request.kind === 'alert' ? null : (request.options.cancelText ?? '取消')
 
   return (
-    <div
-      className="fixed inset-0 z-[1300] flex items-center justify-center bg-[#0d1319]/75 p-4 backdrop-blur-[2px]"
+    <dialog
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      aria-describedby={request.options.message ? descId : undefined}
+      onCancel={(event) => {
+        event.preventDefault()
+        handleCancel()
+      }}
+      onKeyDown={(event) => event.stopPropagation()}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) handleCancel()
       }}
+      className="m-auto w-[calc(100vw-2rem)] max-w-[460px] overflow-visible border-0 bg-transparent p-0 text-[#edf3f7] outline-none backdrop:bg-black/60 backdrop:backdrop-blur-[2px] open:block"
     >
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={request.options.message ? descId : undefined}
-        className="w-full max-w-[460px] overflow-hidden rounded-sm border border-[#2a3744] bg-[#111821] text-[#edf3f7] shadow-[0_24px_64px_#000000a0]"
+        className="w-full overflow-hidden rounded-sm border border-[#2a3744] bg-[#111821] text-[#edf3f7] shadow-[0_24px_64px_#000000a0]"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[#2a3744] bg-[#17212b] px-4 py-3">
@@ -325,6 +359,7 @@ function ModalDialog({
                 ref={inputRef}
                 id={inputId}
                 type="text"
+                aria-label={request.options.label ?? '输入内容'}
                 value={value}
                 placeholder={request.options.placeholder}
                 onChange={(event) => {
@@ -371,7 +406,7 @@ function ModalDialog({
           </div>
         </form>
       </div>
-    </div>
+    </dialog>
   )
 }
 
@@ -502,6 +537,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
       {children}
       {activeModal && (
         <ModalDialog
+          key={activeModal.id}
           request={activeModal}
           onResolveConfirm={handleResolveConfirm}
           onResolvePrompt={handleResolvePrompt}

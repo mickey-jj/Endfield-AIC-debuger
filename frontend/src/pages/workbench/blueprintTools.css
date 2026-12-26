@@ -1,0 +1,47 @@
+.bpTools, .bpQuickShade {
+  position: fixed; inset: 0; z-index: 180; display: flex; gap: 16px;
+  background: #080f16; padding: 24px; flex-direction: column;
+}
+.topbar button.brand { padding: 0; color: var(--accent); }
+.topbar button.brand svg { transform: none; }
+.bpProperties {
+  margin: auto; width: min(94vw, 820px); max-height: 94dvh; overflow: auto; padding: 1em;
+  font-size: clamp(18px, 1.5625vw, 30px); background: #111b26; color: #edf3f7;
+  border: 1px solid #415569; border-top: 4px solid var(--accent);
+}
+.bpProperties::backdrop { background: #02060bdd; }
+.studio .bpProperties :is(button, input, textarea) { font-size: inherit; padding: .32em .55em; }
+.bpProperties textarea { background: #080f16; border: 1px solid var(--line-strong); resize: vertical; }
+.bpTools, .bpQuickShade, .bpDesignHead button, .bpDesignHead input, .bpQuickList button { font-size: 30px; }
+.bpDesignHead { display: flex; align-items: center; gap: 20px; }
+.bpDesignHead b { flex: 1; white-space: nowrap; }
+.bpDesignHead label { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--mute); }
+.bpDesignHead input { width: min(32vw, 600px); padding: 8px 14px; background: #111e29; }
+.bpDesignHead button, .bpQuickList button { border: 1px solid var(--line-strong); padding: 10px 16px; }
+.bpDesignHead button:hover, .bpQuickList button:hover { color: var(--accent); }
+.bpTools button svg, .bpQuick svg { width: 30px; height: 30px; }
+.bpQuickShade { background: #03080ead; justify-content: center; align-items: center; }
+.bpQuick { display: flex; flex-direction: column; width: min(880px, 92vw); max-height: 80vh; padding: 26px;
+  background: #101a24; border: 1px solid #364855; border-top: 4px solid var(--accent); gap: 22px; }
+.bpQuickList { overflow: auto; display: grid; gap: 8px; }
+.bpQuickList button { gap: 16px; justify-content: start; min-width: 0; }
+.bpQuickList button span { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bpQuickList svg:last-child { color: var(--cyan); }
+.studio :is(.bpTools, .bpQuickShade) :is(button, input, section) { font-size: clamp(17px, 1.5625vw, 30px) !important; }
+.bpTools .bpDesignHead b { font-size: clamp(17px, 1.5625vw, 30px); }
+.bpTools .bpDesignHead input { min-height: 2em; }
+.bpTools button svg, .bpQuick svg { width: 1em; height: 1em; }
+@media (max-width: 1500px) {
+  .bpTools { padding: 12px; gap: 10px; }
+  .bpTools .bpDesignHead { gap: 10px; }
+  .bpTools .bpDesignHead button { padding: 6px 10px; }
+  .bpTools section > div { gap: 8px; }
+}
+@media (max-width: 1450px) {
+  .studio[data-workspace="editor"] .topbarRight .ghostBtn span { display: none; }
+  .studio .topbarRight .topbarLabIcon { display: block; }
+}
+@media (max-width: 1250px) {
+  .studio .topbarRight .ghostBtn span { display: none; }
+  .studio .topbarLeft .brand svg { display: none; }
+}
