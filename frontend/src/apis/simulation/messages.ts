@@ -10,6 +10,92 @@ import {
   type Frame,
   type Catalog,
 } from '../../api/model.ts'
+import { normalizeRunSummary, type RunSummary } from './analysis.ts'
+
+export type WorkerBreakpointKind =
+  | 'device-blocked'
+  | 'device-power-loss'
+  | 'slot-full'
+  | 'slot-empty'
+  | 'item-passes'
+  | 'warehouse-threshold'
+
+export type WorkerBreakpointRule = {
+  id: string
+  enabled: boolean
+  kind: WorkerBreakpointKind
+  entityId?: string
+  itemId?: string
+  op?: '<' | '<=' | '>=' | '>'
+  threshold?: number
+  label?: string
+}
+
+export type WorkerBreakpointHit = {
+  rule: WorkerBreakpointRule
+  tick: number
+  entityId?: string
+  message: string
+}
+
+export type ReplayOptions = {
+  summaryOnly?: boolean
+  traceEntityIds?: string[]
+  compress?: boolean
+  breakpoints?: WorkerBreakpointRule[]
+  onBreakpoint?: (hit: WorkerBreakpointHit) => void
+}
+
+export type WorkerSemanticFrameDiff = {
+  tick: number
+  classification: 'throughput-gain' | 'throughput-loss' | 'state-change' | 'same'
+  inflowA: Record<string, number>
+  inflowB: Record<string, number>
+  outflowA: Record<string, number>
+  outflowB: Record<string, number>
+  offAdded: string[]
+  offRemoved: string[]
+  waitingAdded: string[]
+  waitingRemoved: string[]
+}
+
+export type WorkerCompareSummarySide = {
+  input: Record<string, number>
+  output: Record<string, number>
+  events: number
+  off: number
+  waiting: number
+  full: number
+  unknown: number
+  first?: number
+}
+
+export type WorkerCompareResult = {
+  A: WorkerCompareSummarySide
+  B: WorkerCompareSummarySide
+  changes: number
+  gainTicks: number
+  lossTicks: number
+  stateChangeTicks: number
+  first?: number
+  end: number
+  diffs: WorkerSemanticFrameDiff[]
+  summaryA?: RunSummary
+  summaryB?: RunSummary
+}
+
+export type WorkerCompareRequest = {
+  catalog: Catalog
+  docA: Blueprint
+  docB: Blueprint
+  membersA?: string[]
+  membersB?: string[]
+  secondsA: number
+  secondsB?: number
+  strictBase?: boolean
+  onProgress?: (pct: number, tick: number, totalTicks: number) => void
+  signal?: AbortSignal
+}
 
 export class GetDenseCatalogMessage {
   async send() {
@@ -20,19 +106,47 @@ export class GetDenseCatalogMessage {
     return { ...data, ...art, defs: Object.fromEntries(data.definitions.map((d) => [d.id, d])) }
   }
 }
+
 export class ReplayIndustrialMessage {
+  readonly blueprint: Blueprint
+  readonly seconds: number
+  readonly revision: number
+  readonly strictBase: boolean
+  readonly catalog?: Catalog
+  readonly summaryOnly: boolean
+  readonly traceEntityIds?: string[]
+  readonly compress?: boolean
+  readonly breakpoints?: WorkerBreakpointRule[]
+  readonly onBreakpoint?: (hit: WorkerBreakpointHit) => void
+
   constructor(
-    readonly blueprint: Blueprint,
-    readonly seconds: number,
-    readonly revision: number,
-    readonly strictBase = false,
-    readonly catalog?: Catalog,
-  ) {}
+    blueprint: Blueprint,
+    seconds: number,
+    revision: number,
+    strictBase = false,
+    catalog?: Catalog,
+    options?: ReplayOptions,
+  ) {
+    this.blueprint = blueprint
+    this.seconds = seconds
+    this.revision = revision
+    this.strictBase = strictBase
+    this.catalog = catalog
+    this.summaryOnly = options?.summaryOnly ?? false
+    const cleanTraces = options?.traceEntityIds?.filter(Boolean)
+    this.traceEntityIds = cleanTraces && cleanTraces.length > 0 ? cleanTraces : undefined
+    this.compress = options?.compress
+    this.breakpoints = options?.breakpoints
+    this.onBreakpoint = options?.onBreakpoint
+  }
+
   async *records(signal?: AbortSignal, compact = false) {
     const { blueprint, seconds, revision } = this
     let meta: Extract<z.infer<typeof streamSchema>, { type: 'prepared' }> | undefined
     let count = 0,
-      total = 0
+      total = 0,
+      sawProgress = false,
+      lastProgressTick = -1
     const powerChanges = blueprint.entityOrder
       .flatMap((device) => {
         const { aicPowerOffAt: off, aicRestoreAt: on } = blueprint.entities[device].config
@@ -50,20 +164,25 @@ export class ReplayIndustrialMessage {
         ]
       })
       .filter((t) => t.atMs <= seconds * 1000)
-    for await (const raw of stream(
-      'ReplayIndustrialMessage',
-      {
-        blueprint,
-        seconds,
-        revision,
-        powerChanges,
-        compact,
-        diagnostics: !!this.catalog,
-        intern: compact && !!this.catalog && blueprint.entityOrder.length >= 96,
-        strictBase: this.strictBase,
-      },
-      signal,
-    )) {
+
+    const payload: Record<string, unknown> = {
+      blueprint,
+      seconds,
+      revision,
+      powerChanges,
+      compact,
+      diagnostics: !!this.catalog,
+      intern: compact && !!this.catalog && blueprint.entityOrder.length >= 96,
+      strictBase: this.strictBase,
+    }
+    if (this.summaryOnly) payload.summaryOnly = true
+    if (this.traceEntityIds && this.traceEntityIds.length > 0) {
+      payload.traceEntityIds = this.traceEntityIds
+    }
+
+    for await (const raw of stream('ReplayIndustrialMessage', payload, signal, {
+      compress: this.compress,
+    })) {
       const record = streamSchema.parse(raw)
       if (record.revision !== revision) throw Error('回放版本不匹配')
       if (record.type === 'rejected') {
@@ -78,6 +197,15 @@ export class ReplayIndustrialMessage {
         continue
       }
       if (!meta) throw Error('回放缺少准备记录')
+      if (record.type === 'progress') {
+        if (record.tickNumber < lastProgressTick || record.tickNumber > meta.lastTick)
+          throw Error('回放进度顺序错误')
+        sawProgress = true
+        lastProgressTick = record.tickNumber
+        total = record.transfers
+        yield record
+        continue
+      }
       if (record.type !== 'complete') {
         const frame = record.frame
         if (frame.aliases) {
@@ -106,6 +234,12 @@ export class ReplayIndustrialMessage {
         count++
         yield record
       } else {
+        if (this.summaryOnly || (sawProgress && count === 0)) {
+          if (lastProgressTick !== meta.lastTick || total !== record.transfers)
+            throw Error('回放缺少终帧或传输总数不一致')
+          yield record
+          return
+        }
         if (count !== meta.lastTick + 1 || total !== record.transfers)
           throw Error('回放缺少终帧或传输总数不一致')
         yield record
@@ -114,7 +248,33 @@ export class ReplayIndustrialMessage {
     }
     throw Error('仿真流在完成前断开')
   }
+
   async send(signal?: AbortSignal, publish?: (replay: Replay) => void) {
+    if (this.summaryOnly) {
+      let meta: Extract<z.infer<typeof streamSchema>, { type: 'prepared' }> | undefined
+      for await (const r of this.records(signal, false)) {
+        if (r.type === 'rejected') return r
+        if (r.type === 'prepared') meta = r
+        else if (r.type === 'progress') {
+          publish?.({
+            ...meta!,
+            frames: [],
+            transfers: r.transfers,
+            progressTick: r.tickNumber,
+          })
+        } else if (r.type === 'complete') {
+          const summary = r.summary ? normalizeRunSummary(r.summary) : undefined
+          return {
+            ...meta!,
+            frames: [],
+            transfers: r.transfers,
+            summary,
+            progressTick: meta!.lastTick,
+          }
+        }
+      }
+      throw Error('缺少终帧')
+    }
     if (typeof Worker !== 'undefined') return this.background(signal, publish)
     // Headless clients can consume records() directly for long comparisons.
     let meta: Extract<z.infer<typeof streamSchema>, { type: 'prepared' }> | undefined
@@ -122,14 +282,17 @@ export class ReplayIndustrialMessage {
     for await (const r of this.records(signal)) {
       if (r.type === 'rejected') return r
       if (r.type === 'prepared') meta = r
-      else if (r.type === 'complete') return { ...meta!, frames, transfers: r.transfers }
-      else {
+      else if (r.type === 'complete') {
+        const summary = r.summary ? normalizeRunSummary(r.summary) : undefined
+        return { ...meta!, frames, transfers: r.transfers, ...(summary ? { summary } : {}) }
+      } else if (r.type === 'frame' || r.type === 'delta') {
         frames.push(r.frame)
         if (publish) publish({ ...meta!, frames: frames.slice(), transfers: r.frame.totalTransfers })
       }
     }
     throw Error('缺少终帧')
   }
+
   private background(signal?: AbortSignal, publish?: (replay: Replay) => void) {
     type Reject = Extract<z.infer<typeof streamSchema>, { type: 'rejected' }>
     return new Promise<Replay | Reject>((resolve, reject) => {
@@ -138,6 +301,7 @@ export class ReplayIndustrialMessage {
       let seq = 0
       let links: Replay['links'] = []
       let priorities: Replay['priorities']
+      let lastSummary: RunSummary | undefined
       // Playback, prefetch and A/B comparison can request the same sealed page concurrently.
       const loading = new Map<number, Promise<Frame[]>>()
       let size = 1,
@@ -173,6 +337,10 @@ export class ReplayIndustrialMessage {
         reject(Error(e.message))
       }
       worker.onmessage = ({ data: r }) => {
+        if (r.type === 'breakpoint-hit') {
+          this.onBreakpoint?.(r.hit as WorkerBreakpointHit)
+          return
+        }
         if (r.id) {
           pending.get(r.id)?.(r.frames)
           pending.delete(r.id)
@@ -192,7 +360,14 @@ export class ReplayIndustrialMessage {
         latest = r.latest.tickNumber
         if (r.links) links = r.links
         if (r.priorities) priorities = r.priorities
-        const result: Replay = { ...r, links, priorities, read }
+        if (r.summary) lastSummary = r.summary
+        const result: Replay = {
+          ...r,
+          summary: r.summary ?? lastSummary,
+          links,
+          priorities,
+          read,
+        }
         if (r.done) resolve(result)
         else publish?.(result)
       }
@@ -202,16 +377,71 @@ export class ReplayIndustrialMessage {
         revision: this.revision,
         strictBase: this.strictBase,
         catalog: this.catalog,
+        traceEntityIds: this.traceEntityIds,
+        compress: this.compress,
+        breakpoints: this.breakpoints,
       })
     })
   }
 }
+
+export function compareBlueprintsInWorker(req: WorkerCompareRequest): Promise<WorkerCompareResult> {
+  if (typeof Worker === 'undefined') {
+    throw Error('当前运行环境不支持 Web Worker 语义比对')
+  }
+  return new Promise<WorkerCompareResult>((resolve, reject) => {
+    const worker = new Worker(new URL('./replay.worker.ts', import.meta.url), { type: 'module' })
+    const jobId = 'cmp-' + Date.now()
+    const close = () => worker.terminate()
+    const abort = () => {
+      close()
+      reject(new DOMException('已停止', 'AbortError'))
+    }
+    if (req.signal?.aborted) return abort()
+    req.signal?.addEventListener('abort', abort, { once: true })
+    worker.onerror = (e) => {
+      close()
+      reject(Error(e.message))
+    }
+    worker.onmessage = ({ data: r }) => {
+      if (r.type === 'compare-progress' && r.id === jobId) {
+        req.onProgress?.(r.pct, r.tick, r.totalTicks)
+        return
+      }
+      if (r.type === 'compare-done' && r.id === jobId) {
+        close()
+        resolve(r.result as WorkerCompareResult)
+        return
+      }
+      if (r.error) {
+        close()
+        reject(Error(r.error))
+      }
+    }
+    worker.postMessage({
+      type: 'compare',
+      id: jobId,
+      catalog: req.catalog,
+      docA: req.docA,
+      docB: req.docB,
+      membersA: req.membersA,
+      membersB: req.membersB,
+      secondsA: req.secondsA,
+      secondsB: req.secondsB ?? req.secondsA,
+      strictBase: req.strictBase ?? false,
+    })
+  })
+}
+
 const imported = z.object({ blueprint: blueprintSchema, warnings: z.array(z.string()).default([]) })
+
 export class NormalizeIndustrialBlueprintMessage {
-  constructor(
-    readonly blueprint: unknown,
-    readonly revision: number,
-  ) {}
+  readonly blueprint: unknown
+  readonly revision: number
+  constructor(blueprint: unknown, revision: number) {
+    this.blueprint = blueprint
+    this.revision = revision
+  }
   send() {
     return request('NormalizeIndustrialBlueprintMessage', imported, {
       revision: this.revision,
@@ -219,8 +449,12 @@ export class NormalizeIndustrialBlueprintMessage {
     })
   }
 }
+
 export class ImportLayoutMessage {
-  constructor(readonly layout: unknown) {}
+  readonly layout: unknown
+  constructor(layout: unknown) {
+    this.layout = layout
+  }
   send() {
     return request('ImportLayoutMessage', imported, this.layout)
   }
