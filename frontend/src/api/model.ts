@@ -215,6 +215,22 @@ export const blueprintIndexEntrySchema = z
     mainInputs: z.array(str).default([]),
     mainOutputs: z.array(str).default([]),
     thumbSvg: str.default(''),
+    terminal: z.object({
+      mode: z.enum(['minimal', 'area', 'ports', 'buffer']),
+      summary: str,
+      area: num.positive(),
+      pickups: z.int().nonnegative(),
+      rate: num.positive(),
+      branch: z.object({
+        itemId: str,
+        producerId: str,
+        splitterId: str,
+        sinkId: str,
+        seconds: z.int().positive(),
+      }).optional(),
+      pickupsByItem: z.record(str, z.int().positive()),
+      resources: z.record(str, num.positive()),
+    }).optional(),
   })
   .transform((e) => {
     const category: BlueprintCategory = e.category ?? inferFallbackCategory(e.name, e.fixture)

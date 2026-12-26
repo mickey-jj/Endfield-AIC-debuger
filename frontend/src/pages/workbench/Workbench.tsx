@@ -444,7 +444,8 @@ export function Workbench({ c }: { c: Catalog }) {
     return true
   }
   function resetDoc(next: Blueprint) {
-    if (next.aicRunSeconds === 630 || next.aicRunSeconds === 150) duration(next.aicRunSeconds)
+    if (typeof next.aicRunSeconds === 'number' && [150, 240, 360, 630].includes(next.aicRunSeconds))
+      duration(next.aicRunSeconds)
     showChecks(false)
     apply(next, [])
     undoStack([])
@@ -480,7 +481,7 @@ export function Workbench({ c }: { c: Catalog }) {
       void simulate()
     }
   }, [pending])
-  async function load(source: File | string, placeIt = false) {
+  async function load(source: File | string, placeIt = false, fullOutput?: string) {
     const version = revision.current
     try {
       const data =
@@ -493,7 +494,22 @@ export function Workbench({ c }: { c: Catalog }) {
           : new NormalizeIndustrialBlueprintMessage(data, version)
       ).send()
       if (version === revision.current) {
-        if (placeIt) deploy(reply.blueprint)
+        if (fullOutput) {
+          const branch = c.library.find((e) => e.url === source && e.mainOutputs[0] === fullOutput)?.terminal?.branch
+          if (!branch) throw Error('蓝图缺少满仓转产配置')
+          const copy = reply.blueprint
+          const { stock, rates } = copy.aicWarehouse ?? { stock: {}, rates: {} }
+          const opened = open({
+            ...copy,
+            name: copy.name + ' · 满仓转产' + label(c, branch.itemId),
+            aicRunSeconds: branch.seconds,
+            aicWarehouse: { ...copy.aicWarehouse, rates, stock: { ...stock, [fullOutput]: 90000 } },
+          }, reply.warnings)
+          if (opened) {
+            duration(branch.seconds)
+            setPending(true)
+          }
+        } else if (placeIt) deploy(reply.blueprint)
         else open(reply.blueprint, reply.warnings, typeof source === 'string')
       }
     } catch (err) {

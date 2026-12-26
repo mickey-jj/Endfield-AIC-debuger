@@ -6,7 +6,7 @@ import { covered, pump } from './resources.ts'
 import { diagnose } from './bases.ts'
 
 export type ManifestBlueprintCategory = 'complete' | 'unit' | 'variant' | 'mechanism' | 'fixture'
-export type BlueprintCategory = 'mine' | 'graduation' | 'official' | 'advanced' | 'redstone' | 'fixtures'
+export type BlueprintCategory = 'mine' | 'terminal' | 'graduation' | 'official' | 'advanced' | 'redstone' | 'fixtures'
 
 export type BlueprintGroup = {
   id: string
@@ -86,7 +86,9 @@ export function classifyLibraryEntry(entry: {
   name: string
   fixture: boolean
   category?: string
+  terminal?: unknown
 }): BlueprintCategory {
+  if (entry.terminal) return 'terminal'
   const cat = resolveEntryCategory(entry)
   if (cat === 'fixture') return 'fixtures'
   const n = entry.name

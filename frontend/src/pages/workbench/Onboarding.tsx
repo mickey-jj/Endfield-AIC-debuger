@@ -91,7 +91,7 @@ const STEPS: Step[] = [
     id: 'visualized',
     tag: '05/06 · 物流',
     title: '供电覆盖与透视',
-    body: '点上方 ⚡ 查供电范围、👁 切产物透视、F2 切传送带/管道分层。',
+    body: '点上方供电按钮查范围、透视按钮切产物图标、F2 切传送带/管道分层。',
     keys: ['E', 'Q', 'Alt', 'F2'],
     selector: '.studio .utility',
     preferPlace: 'bottom',
@@ -101,8 +101,8 @@ const STEPS: Step[] = [
   {
     id: 'analyzed',
     tag: '06/06 · 进阶',
-    title: '诊断分析与并行',
-    body: '点「分析」看产线瓶颈与大事；顶栏「并行」可做多基地仓储余量压测。',
+    title: '诊断分析与并行压测',
+    body: '点「分析」看产线瓶颈与物料总表；顶栏「并行压测」可做多基地参数扫描与混沌压测。',
     keys: ['F10', 'F1', '?'],
     selector: '.modeBar',
     preferPlace: 'bottom',
@@ -132,24 +132,14 @@ export function writeGuideMode(mode: GuideMode | 'done') {
 
 type RectBox = { left: number; top: number; width: number; height: number }
 
-function readScale() {
-  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale')) || 1
-}
-
 function measureTarget(selector: string, fallbackSelector?: string): RectBox | null {
-  const scale = readScale()
   for (const sel of [selector, fallbackSelector]) {
     if (!sel || sel === '.board canvas') continue
     const el = document.querySelector<HTMLElement>(sel)
     if (!el) continue
     const r = el.getBoundingClientRect()
     if (r.width >= 2 && r.height >= 2) {
-      return {
-        left: r.left / scale,
-        top: r.top / scale,
-        width: r.width / scale,
-        height: r.height / scale,
-      }
+      return { left: r.left, top: r.top, width: r.width, height: r.height }
     }
   }
   return null
@@ -161,16 +151,15 @@ function computeAnchor(
   cardW: number,
   cardH: number,
 ): { left: number; top: number; place: 'bottom' | 'top' | 'none'; arrowX: number } {
-  const scale = readScale()
-  const rootW = window.innerWidth / scale
-  const rootH = window.innerHeight / scale
+  const rootW = window.innerWidth
+  const rootH = window.innerHeight
   const margin = 14
-  const gap = 14
+  const gap = 12
   const stage = document.querySelector<HTMLElement>('.stage')
   const sr = stage?.getBoundingClientRect()
-  const minX = sr ? sr.left / scale + margin : margin
-  const maxX = sr ? Math.max(minX, sr.right / scale - cardW - margin) : rootW - cardW - margin
-  const stageTop = sr ? sr.top / scale : 72
+  const minX = sr ? sr.left + margin : margin
+  const maxX = sr ? Math.max(minX, sr.right - cardW - margin) : rootW - cardW - margin
+  const stageTop = sr ? sr.top : 56
 
   if (preferPlace === 'canvas-top' || !target) {
     const left = maxX
@@ -217,7 +206,7 @@ export function GuidePanel({
   const [celebrating, setCelebrating] = useState(false)
   const [targetBox, setTargetBox] = useState<RectBox | null>(null)
   const cardRef = useRef<HTMLElement>(null)
-  const [cardSize, setCardSize] = useState({ w: 318, h: 162 })
+  const [cardSize, setCardSize] = useState({ w: 308, h: 154 })
 
   const finished = step >= STEPS.length
   const current = STEPS[Math.min(step, STEPS.length - 1)]
@@ -262,7 +251,7 @@ export function GuidePanel({
   useLayoutEffect(() => {
     const el = cardRef.current
     if (!el) return
-    setCardSize({ w: el.offsetWidth || 318, h: el.offsetHeight || 162 })
+    setCardSize({ w: el.offsetWidth || 308, h: el.offsetHeight || 154 })
   }, [mode, step, finished, celebrating])
 
   if (mode === 'dismissed') return null
@@ -271,6 +260,7 @@ export function GuidePanel({
     return (
       <div className="guidePill row" aria-label="新手引导进度">
         <button
+          type="button"
           className="guidePillMain"
           title="展开新手引导"
           onClick={() => {
@@ -284,8 +274,9 @@ export function GuidePanel({
           </span>
         </button>
         <button
+          type="button"
           className="guidePillClose"
-          title="关闭引导（可从顶栏 ? 重新打开）"
+          title="关闭引导（可从顶栏帮助重新打开）"
           onClick={() => {
             setMode('dismissed')
             writeGuideMode('dismissed')
@@ -305,7 +296,7 @@ export function GuidePanel({
     cardSize.w,
     cardSize.h,
   )
-  const pad = 5
+  const pad = 4
 
   return (
     <>
@@ -352,6 +343,7 @@ export function GuidePanel({
             ))}
           </div>
           <button
+            type="button"
             className="guideIconBtn ml-auto"
             title="收起为角标"
             onClick={() => {
@@ -362,8 +354,9 @@ export function GuidePanel({
             <Minimize2 />
           </button>
           <button
+            type="button"
             className="guideIconBtn"
-            title="跳过引导（可随时从顶栏 ? 重开）"
+            title="跳过引导（可随时从顶栏帮助重开）"
             onClick={() => {
               setMode('dismissed')
               writeGuideMode('dismissed')
@@ -381,11 +374,12 @@ export function GuidePanel({
             </div>
             <p>你已熟悉仿真回放、设备内部与产线诊断，现在可以自由改造武陵核心或在蓝图库挑战首墩完整产线。</p>
             <div className="coachFooter row">
-              <button className="guideTryBtn" onClick={openHelp}>
+              <button type="button" className="guideTryBtn" onClick={openHelp}>
                 <Keyboard />
                 快捷键
               </button>
               <button
+                type="button"
                 className="guideNextBtn ml-auto"
                 onClick={() => {
                   setMode('dismissed')
@@ -417,6 +411,7 @@ export function GuidePanel({
             )}
             <div className="coachFooter row">
               <button
+                type="button"
                 className="guideNavBtn"
                 disabled={step === 0}
                 title="上一步"
@@ -425,12 +420,13 @@ export function GuidePanel({
                 <ChevronLeft />
               </button>
               {current.action && current.actionLabel && (
-                <button className="guideTryBtn" onClick={() => current.action!(actions)}>
+                <button type="button" className="guideTryBtn" onClick={() => current.action!(actions)}>
                   <Play />
                   {current.actionLabel}
                 </button>
               )}
               <button
+                type="button"
                 className="guideNextBtn ml-auto"
                 onClick={() => {
                   const next = step + 1
@@ -470,24 +466,24 @@ const SHORTCUT_GROUPS: { title: string; items: [string, string][] }[] = [
       ['E / Q', '铺设传送带 / 管道（单击已有线路原地反向）'],
       ['R / Tab', '旋转设备或切换转弯方向 / 切换液气工作模式'],
       ['Ctrl + 左拖 / M', '拖动移动设备 / 选区整体移动'],
-      ['Ctrl + C / Ctrl + V', '复制选中模块并放置 / 再次粘贴'],
+      ['Ctrl + C / Ctrl + V', '复制选区（同步系统剪贴板）并放置 / 粘贴蓝图 JSON'],
       ['F / Delete / 右键', '收纳删除 / 短按右键取消当前工具'],
     ],
   },
   {
-    title: '回放与视觉透视',
+    title: '回放、断点与视觉透视',
     items: [
       ['空格', '播放或暂停仿真回放'],
       [', / .', '逐拍后退 / 逐拍前进（每拍 0.25 秒）'],
+      ['F8', '从当前断点继续运行至下一个命中断点'],
       ['Alt（短按）', '开关画布信息透视（配方产物与物品图标）'],
       ['F2', '切换物流分层（全部 / 仅传送带 / 仅管道）'],
-      ['⚡ 供电覆盖', '显示或隐藏供电桩与作用范围'],
     ],
   },
   {
     title: '诊断与工程管理',
     items: [
-      ['F10 / F1 / F9', '产线概览分析 / 蓝图库 / 赤石实验室'],
+      ['F10 / F1 / F9', '产线概览分析 / 蓝图库 / 实验室'],
       ['Ctrl + S', '保存完整草稿（有选区时保存局部模块）'],
       ['Ctrl + Z / Ctrl + Y', '撤销 / 重做（最多 50 步）'],
       ['Alt + 单击气泵', '穿透选中泵下方的气矿以修改气种'],
@@ -516,6 +512,7 @@ export function ShortcutHelp({
           <Keyboard />
           <b>操作指南与快捷键</b>
           <button
+            type="button"
             className="primary"
             onClick={() => {
               close()
@@ -525,7 +522,7 @@ export function ShortcutHelp({
             <RotateCcw />
             重新开始新手引导
           </button>
-          <button title="关闭" onClick={close}>
+          <button type="button" title="关闭" onClick={close}>
             <X />
           </button>
         </div>

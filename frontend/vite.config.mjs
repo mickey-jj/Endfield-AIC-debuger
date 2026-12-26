@@ -1,3 +1,4 @@
+import { terminalLibrary } from '../tools/terminal/generate.mjs'
 import registry from '../vendor/IndustrialPlanner/src/shared/i18n/zh-cn/registry.ts'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -282,6 +283,7 @@ export default defineConfig({
             const thumbSvg = buildThumbSvg(doc)
             library.push({
               id,
+              source: dir,
               name: doc.name,
               url,
               baseId: doc.baseId,
@@ -302,6 +304,35 @@ export default defineConfig({
             })
             emit(url, JSON.stringify(doc))
           }
+        }
+        // Stable URLs keep all existing library and folder references intact.
+        for (const doc of terminalLibrary(read('tools/terminal/plans.json'))) {
+          const url = 'library/' + doc.blueprintId + '.json'
+          const stats = extractBlueprintStats(doc)
+          const { terminal, author, tags } = doc.aicMeta
+          const pickups = {}
+          const resources = {}
+          for (const e of Object.values(doc.entities)) {
+            if (e.definitionId === 'unloader_1') {
+              const key = e.config['storageSlotGroups[0].slots[0].lock']
+              pickups[key] = (pickups[key] ?? 0) + 1
+            }
+            if (e.definitionId === 'aic_gas_vent') {
+              resources[e.config.itemId] = (resources[e.config.itemId] ?? 0) + e.config.ratePerMin
+            }
+          }
+          library.push({ ...stats, count: stats.entityCount, name: doc.name, baseId: doc.baseId, id: doc.blueprintId, url,
+            source: 'terminal', category: 'complete', author, tags, terminal: { ...terminal, pickupsByItem: pickups, resources } })
+          emit(url, JSON.stringify(doc))
+          const cells = Object.values(doc.entities).map(e => {
+            const { x, y, w, h } = entityBounds(e)
+            const branch = terminal.branch
+            const color = e.id === terminal.finalId ? '#ffec5c' : e.id === terminal.sinkId ? '#55e2ae'
+              : branch && [branch.splitterId, branch.producerId, branch.sinkId].includes(e.id) ? '#ff89c5'
+              : e.definitionId === 'power_diffuser_1' ? '#bbb1e9' : classifyEntityColor(e.definitionId) ?? '#627082'
+            return `<rect x="${x + 0.06}" y="${y + 0.06}" width="${w - 0.12}" height="${h - 0.12}" rx=".13" fill="${color}"/>`
+          })
+          emit(url + '.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${stats.width} ${stats.height}">${cells.join('')}</svg>`)
         }
         emit('manifest.json', JSON.stringify({ names, art, library, tracks }))
       },

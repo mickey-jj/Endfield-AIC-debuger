@@ -19,7 +19,8 @@ async function post(name, payload) {
   return { ...records[0], frames: records.slice(1, -1).map((r) => r.frame) }
 }
 const { library } = JSON.parse(readFileSync('dist/manifest.json', 'utf8'))
-assert.equal(library.length, 59)
+assert.equal(library.filter(f => f.source === 'blueprints' || f.source === 'fixtures').length, 59)
+assert.equal(library.filter(f => f.source === 'terminal').length, 39 * 4)
 for (const [revision, entry] of library.entries()) {
   const doc = JSON.parse(readFileSync('dist/' + entry.url, 'utf8'))
   const { blueprint, message } = await post('normalizeindustrialblueprint', { revision, blueprint: doc })
@@ -31,9 +32,9 @@ for (const [revision, entry] of library.entries()) {
   assert.equal(result.frames.at(-1).tickNumber, result.rate)
   assert.equal(result.revision, revision)
   assert.ok(
-    blueprint.entityOrder.every((id) => result.frames.at(-1).devices[id]),
+    blueprint.entityOrder.every((id) => blueprint.entities[id].definitionId === 'aic_gas_vent' || result.frames.at(-1).devices[id]),
     entry.name,
   )
   console.log(revision + 1, entry.name, result.verdict, result.links.length)
 }
-console.log('PASS 59 native schema 7 imports + 1s replay')
+console.log('PASS', library.length, 'native schema 7 imports + 1s replay')

@@ -39,6 +39,9 @@
     "test:bases": "node tools/verify-bases.mjs",
     "test:ui": "node --experimental-strip-types tools/verify-web.mjs",
     "test:storage": "node --experimental-strip-types --test tools/storage-backend.test.mjs",
+    "search:terminal": "node --experimental-strip-types tools/terminal/search.mjs",
+    "test:terminal": "node --experimental-strip-types tools/terminal.test.mjs",
+    "test:terminal:ui": "node tools/verify-terminal.mjs",
     "test:library": "node tools/verify-web-library.mjs"
   },
   "devDependencies": {

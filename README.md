@@ -1,6 +1,6 @@
 # AIC 工业调试台
 
-用 TypeScript、React 和 PixiJS 编辑《明日方舟：终末地》的工业蓝图，由本机 Scala 3 + Cats Effect 服务调用 dense 编译器和仿真内核。主画布使用 Schema 7，内置 19 张公开产线、40 张物流测试图、四种首墩完整产线工况和一张可直接运行的三线示例。
+用 TypeScript、React 和 PixiJS 编辑《明日方舟：终末地》的工业蓝图，由本机 Scala 3 + Cats Effect 服务调用 dense 编译器和仿真内核。主画布使用 Schema 7，内置 19 张公开产线、40 张物流测试图、386 张单元与变体、39 种终端产物的 156 个自建方案、四种首墩完整产线工况和一张可直接运行的三线示例。
 
 ## 启动
 
@@ -41,6 +41,14 @@ Windows x64 下双击根目录 [AICDebugger.exe](AICDebugger.exe)。独立窗口
 | 空格、, / .、Esc、右键短按 | 播放暂停、逐拍后退/前进、关闭或退出、取消放置 |
 
 ![独立桌面程序接收帧并播放](docs/studio-dense.png)
+
+### 终端蓝图自建
+
+F1 → 蓝图自建。按产物、原料或物品 ID 搜索，在四档方案之间切换，比较实际外接矩形、取货口数、功耗和物流布局。亮黄色标出末机，绿色标出主产物出口，粉色标出转产设备、分流点和分支出口。点击「独立调试」打开副本，再运行仿真。防爆版点「满仓压测」后，在成品库存 90,000 件的独立副本中启动回放。等积压传回分流器后，查看分支产物库存或储液罐。返回上层恢复原工程。
+
+- 最小实现保留能从空机启动并实际入仓的基础链，允许末机等料。满速省地先比较面积，满速省口先比较取货口数。满速防爆让主线优先吃料。当主产物满仓且末机缓存和线路堵满后，分流器才把前置品送入仓库，或把原料送进另一台机器加工。主线恢复进料时优先供给主线。分支也满时会再次回堵。各档按候选排序，有些产物会选中同一布局。
+- 单种进料初始库存 90,000 件，取货口按槽位绑定共享仓。38 种只取矿、植物、息壤及农牧原料。高容武陵电池另从一个口取一次转化所得的衡息壤。水、沉积酸由泵提供，气泵配独立气矿。
+- 用「摆放」部署时沿用目标工程库存，需接好存取线、调整外圈泵和矿点，并检查基地边界与上限。独立蓝图不含协议核心、存取线和基地地形，面积只计图内实体。详见[各产物蓝图、验证范围与限制](docs/终端蓝图.md)。
 
 ### 气矿与外圈
 
@@ -109,6 +117,7 @@ backend/src/main/
     shoudun/                       首墩专用场景
 godot/                             旧工作台、随附图像、中文名称和样例
 tools/                             构建和验证
+  terminal/                        原料产线模块、布线、布局搜索与候选参数
 runtime/                           运行包与依赖
 ```
 
@@ -117,7 +126,8 @@ runtime/                           运行包与依赖
 | 页面区域 | 请求类与同名 Scala 消息 | 方法 | 计算或数据 |
 | --- | --- | --- | --- |
 | 启动、目录、详情 | GetDenseCatalogMessage | GET | DenseSimulation.catalog |
-| 蓝图库 | NormalizeIndustrialBlueprintMessage | POST | DenseTopologyCompiler.decodeBlueprint |
+| 蓝图库、TerminalBuilder 自建蓝图 | NormalizeIndustrialBlueprintMessage | POST | DenseTopologyCompiler.decodeBlueprint |
+| 自建满仓压测 | ReplayIndustrialMessage | POST | 在独立副本设置成品库存与压测时长，按蓝图中的物流优先级触发分支 |
 | 旧图和案例导入 | ImportLayoutMessage | POST | DenseCanvasDocument.convert |
 | 仓库与矿产、基地联调副本、首墩蓝图、画布、选区、设备回放、全程分析与实录对比 | ReplayIndustrialMessage | POST | DenseNativeRunAssembly → DenseSimulation.fold |
 | 实验室案例 | GetPresetsMessage | GET | BuiltInPresets |
@@ -149,6 +159,8 @@ npm run test:shoudun
 npm run test:bases
 npm run test:ui
 npm run test:library
+npm run test:terminal
+npm run test:terminal:ui
 npm run test:resources
 npm run test:analysis
 npm run test:experiment
@@ -157,6 +169,8 @@ npm run test:full
 npm run test:long
 npm run test:large
 ```
+
+`npm run search:terminal` 用固定配方目录枚举布局并更新 `tools/terminal/plans.json`。调整产线模块后先搜索，再构建。普通 `npm run build` 直接复现入选参数，生成独立的 Schema 7 文件和预览图。`test:terminal` 验收 196 个真实 HTTP 工况，含 39 项满仓转产及 1 项连续回放中取货恢复，`test:terminal:ui` 用 Chromium 核验搜索、切档、满仓压测及返回。
 
 `test:shoudun` 在本地从 vendor 构建 IndustrialPlanner 对照，逐拍核对完整产线四种工况共 6,244 帧。另保留旧汇流器夹具与专用分组场景的回归。`test:bases` 验证核心、合规、联调、文件夹、调试栈和实际摆放。`node tools/measure-replay.mjs` 观察首墩计算期间的动画回调与播放进度。另可执行 `npm run test:long` 通过 HTTP 对单个供电桩逐条验收十天的流。
 

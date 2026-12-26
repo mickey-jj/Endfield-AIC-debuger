@@ -7,10 +7,34 @@ import { Storage, Inventory } from './Storage'
 import { Interior } from './Interior'
 import { capabilities, slotName } from './capabilities.ts'
 import { useEffect, useState, useMemo } from 'react'
-import { Maximize2, Bolt, ChevronDown, CircleAlert, Focus, RotateCw, Trash2, Unplug, Zap } from 'lucide-react'
-import type { Blueprint, Catalog, Entity, Frame, Replay } from '../../api/model'
+import {
+  Activity,
+  AlertTriangle,
+  Bolt,
+  ChevronDown,
+  CircleAlert,
+  Focus,
+  Maximize2,
+  Pin,
+  RotateCw,
+  Trash2,
+  Unplug,
+  Zap,
+} from 'lucide-react'
+import type { Blueprint, Catalog, Entity, Frame, Replay, TraceEvent } from '../../api/model'
+import { classifyDeviceTick } from '../../apis/simulation/deviceState'
+import { useDialog } from '../../components/DialogHost'
+import { analyzeBoundaryPorts, type PortIsolationOverrides } from './debug'
+import type { HighlightChain } from './advisor'
 import { baseId, icon, label } from './catalog'
 import { ports, rect } from './geometry.ts'
+
+export type WatchPinTarget = {
+  entityId: string
+  storageGroupId?: string
+  slotId?: string
+  label?: string
+}
 
 export function Art({ c, id }: { c: Catalog; id: string }) {
   const url = icon(c, id)
@@ -32,7 +56,29 @@ type Props = {
   setLinks: (links: Blueprint['slotLinks']) => void
   openInteriorSeq?: number
   onOpenInterior?: () => void
+  onPinWatch?: (target: WatchPinTarget) => void
+  tracedEntityIds?: string[]
+  onToggleTraceEntity?: (entityId: string) => void
 }
+
+const TRACE_KIND_META: Record<TraceEvent['kind'], { label: string; badgeClass: string }> = {
+  'port-accept': { label: '端口接收', badgeClass: 'border-cyan-400/50 bg-cyan-500/15 text-cyan-200' },
+  'port-reject': { label: '端口拒绝', badgeClass: 'border-red-400/50 bg-red-500/15 text-red-200' },
+  'priority-hit': { label: '优先级仲裁', badgeClass: 'border-amber-300/50 bg-amber-400/15 text-amber-100' },
+  'recipe-start': { label: '配方启动', badgeClass: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200' },
+  'recipe-starved': { label: '配方缺料', badgeClass: 'border-amber-400/50 bg-amber-500/15 text-amber-200' },
+  'output-blocked': { label: '输出受阻', badgeClass: 'border-orange-400/50 bg-orange-500/15 text-orange-200' },
+}
+
+const STATE_KIND_META = {
+  power: { text: '超出供电范围', tone: 'border-red-400/55 bg-red-500/15 text-red-200' },
+  blocked: { text: '输出受阻', tone: 'border-orange-400/55 bg-orange-500/15 text-orange-200' },
+  starved: { text: '输入缺料', tone: 'border-amber-400/55 bg-amber-500/15 text-amber-200' },
+  full: { text: '容器已满', tone: 'border-orange-300/55 bg-orange-500/15 text-orange-100' },
+  active: { text: '运行中', tone: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200' },
+  idle: { text: '待机', tone: 'border-slate-500/50 bg-slate-700/35 text-slate-300' },
+} as const
+
 function record(x: unknown): Record<string, unknown> {
   return x && typeof x === 'object' ? (x as Record<string, unknown>) : {}
 }
@@ -41,16 +87,45 @@ function Runtime({
   e,
   frame,
   priority,
+  onPinWatch,
+  tracedEntityIds,
+  onToggleTraceEntity,
 }: {
   c: Catalog
   e: Entity
   frame: Frame
   priority?: Record<string, number>
+  onPinWatch?: (target: WatchPinTarget) => void
+  tracedEntityIds?: string[]
+  onToggleTraceEntity?: (entityId: string) => void
 }) {
   const d = frame.devices[e.id]
   if (!d) return <p>本次仿真未包含该实体</p>
+  const def = c.defs[e.definitionId]
+  const tickState = classifyDeviceTick(def, d, c, frame.tickNumber, e.config)
+  const stateMeta = STATE_KIND_META[tickState.kind]
+  const traces = frame.traces?.[e.id] ?? []
+  const isTraced = Boolean(tracedEntityIds?.includes(e.id))
+  const recipeNameById = new Map(c.recipeDefinitions.map((r) => [r.id, r]))
+
   return (
     <>
+      <div className={`mb-2 rounded-md border px-2.5 py-1.5 text-sm ${stateMeta.tone}`}>
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-semibold">{stateMeta.text}</span>
+          <span className="text-xs opacity-80">第 {frame.tickNumber} 拍</span>
+        </div>
+        {tickState.kind === 'starved' && tickState.missingItemIds.length > 0 && (
+          <div className="mt-1 text-xs opacity-95">
+            缺少原料：{tickState.missingItemIds.map((id) => label(c, id)).join('、')}
+          </div>
+        )}
+        {tickState.kind === 'full' && (
+          <div className="mt-1 text-xs opacity-95">
+            槽位填充率：{Math.round(tickState.fillRatio * 100)}%
+          </div>
+        )}
+      </div>
       <h3>
         供电状态 <span>{frame.elapsedSimulationSeconds} s</span>
       </h3>
@@ -62,10 +137,45 @@ function Runtime({
         }[d.powerStatus] ?? '未知'}
       </p>
       <Inventory c={c} e={e} frame={frame} />
-      {capabilities(c.defs[e.definitionId]).producer && (
+      {onPinWatch && d.slotItems.length > 0 && (
+        <details className="mt-2">
+          <summary>
+            槽位监视 <ChevronDown />
+          </summary>
+          <div className="mt-1.5 flex flex-col gap-1">
+            {d.slotItems.map((sl, idx) => (
+              <div
+                key={`${sl.storageGroupId}:${sl.slotId}:${idx}`}
+                className="flex items-center justify-between gap-2 rounded border border-slate-700/70 bg-slate-900/60 px-2 py-1 text-xs"
+              >
+                <span className="truncate text-slate-200">
+                  {slotName(sl.storageGroupId)} · {sl.slotId} · {sl.itemType ? label(c, sl.itemType) : '空槽'} × {sl.count}
+                </span>
+                <button
+                  type="button"
+                  className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-600/80 bg-slate-800/80 px-1.5 py-0.5 text-xs text-amber-200 hover:bg-slate-700"
+                  title={`钉入监视槽位 ${slotName(sl.storageGroupId)} ${sl.slotId}`}
+                  onClick={() =>
+                    onPinWatch({
+                      entityId: e.id,
+                      storageGroupId: sl.storageGroupId,
+                      slotId: sl.slotId,
+                      label: `${label(c, e.definitionId)} · ${slotName(sl.storageGroupId)} ${sl.slotId}`,
+                    })
+                  }
+                >
+                  <Pin className="h-3 w-3" />
+                  钉入监视
+                </button>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+      {capabilities(def).producer && (
         <>
           <h3>当前加工</h3>
-          {c.defs[e.definitionId].recipeChannels.map(({ id, type }, i) => {
+          {def.recipeChannels.map(({ id, type }, i) => {
             const ch = d.channelRecipes[id]
             const r = c.recipeDefinitions.find((r) => r.id === ch?.recipeId)
             const statusText =
@@ -83,7 +193,7 @@ function Runtime({
             return (
               <div key={id} className="blockrow">
                 <div className="row justify-between">
-                  <b>{type === 'consumption-channel' ? `消耗通道 ${i + 1}` : c.defs[e.definitionId].recipeChannels.length > 1 ? `加工线 ${i + 1}` : '自动配方'}</b>
+                  <b>{type === 'consumption-channel' ? `消耗通道 ${i + 1}` : def.recipeChannels.length > 1 ? `加工线 ${i + 1}` : '自动配方'}</b>
                   <span className={ch?.state === 'waiting-output' ? 'warn' : ch?.isProgressing ? 'good' : 'muted'}>
                     {statusText}
                   </span>
@@ -111,10 +221,74 @@ function Runtime({
         <p>转仓 · {d.channelRecipes.warehouse_submit?.isProgressing ? '进行中' : '未在转仓'}</p>
       )}
       <SpecialRuntime c={c} e={e} frame={frame} priority={priority} />
+      {(onToggleTraceEntity || traces.length > 0) && (
+        <section className="mt-3 rounded-md border border-slate-700/80 bg-slate-900/55 p-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-100">
+              <Activity className="h-4 w-4 text-cyan-300" />
+              <span>单拍仲裁轨迹</span>
+            </div>
+            {onToggleTraceEntity && (
+              <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-200">
+                <input
+                  type="checkbox"
+                  checked={isTraced}
+                  onChange={() => onToggleTraceEntity(e.id)}
+                />
+                <span>{isTraced ? '已启用追踪' : '追踪本设备'}</span>
+              </label>
+            )}
+          </div>
+          {traces.length > 0 ? (
+            <ol className="mt-2 flex flex-col gap-1.5 border-l-2 border-cyan-500/40 pl-3">
+              {traces.map((ev, idx) => {
+                const meta = TRACE_KIND_META[ev.kind]
+                const rec = ev.recipeId ? recipeNameById.get(ev.recipeId) : undefined
+                return (
+                  <li key={`${ev.kind}:${ev.portId ?? ''}:${idx}`} className="rounded border border-slate-700/70 bg-slate-950/60 px-2 py-1.5 text-xs">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className={`rounded border px-1.5 py-0.5 font-medium ${meta.badgeClass}`}>
+                        {meta.label}
+                      </span>
+                      {ev.portId && <span className="text-slate-300">端口 {ev.portId}</span>}
+                      {ev.channelId && <span className="text-slate-300">通道 {ev.channelId}</span>}
+                      {typeof ev.priorityGroup === 'number' && (
+                        <span className="text-amber-200">优先组 {ev.priorityGroup}</span>
+                      )}
+                    </div>
+                    {(ev.itemId || ev.recipeId || typeof ev.amount === 'number') && (
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-slate-200">
+                        {ev.itemId && (
+                          <span>
+                            {label(c, ev.itemId)}
+                            {typeof ev.amount === 'number' ? ` × ${ev.amount}` : ''}
+                          </span>
+                        )}
+                        {!ev.itemId && typeof ev.amount === 'number' && <span>数量 {ev.amount}</span>}
+                        {ev.recipeId && (
+                          <span className="text-cyan-200">
+                            配方：{rec?.outputs.map((o) => label(c, o.itemId)).join(' + ') || ev.recipeId}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <div className="mt-0.5 text-slate-400">{ev.reason}</div>
+                  </li>
+                )
+              })}
+            </ol>
+          ) : (
+            <p className="mt-1.5 text-xs text-slate-400">
+              {isTraced ? '本拍无仲裁事件记录（重新运行仿真后捕获最新轨迹）。' : '勾选后重新运行仿真，仅记录本设备单拍仲裁事件，避免全局开销。'}
+            </p>
+          )}
+        </section>
+      )}
     </>
   )
 }
 function Mode({ c, e, update }: Pick<Props, 'c' | 'e' | 'update'>) {
+  const dialog = useDialog()
   const cfg = e.config
   const variants = c.definitions.filter((d) => baseId(d.id) === baseId(e.definitionId))
   return (
@@ -125,9 +299,18 @@ function Mode({ c, e, update }: Pick<Props, 'c' | 'e' | 'update'>) {
           工作模式
           <select
             value={e.definitionId}
-            onChange={(ev) => {
+            onChange={async (ev) => {
               const definitionId = ev.target.value
-              if (Object.keys(cfg).length && !confirm('切换模式将重置本设备配置，是否继续？')) return
+              if (Object.keys(cfg).length) {
+                const ok = await dialog.confirm({
+                  title: '切换工作模式',
+                  message: '切换模式将重置本设备配置，是否继续？',
+                  confirmText: '切换并重置',
+                  cancelText: '取消',
+                  danger: true,
+                })
+                if (!ok) return
+              }
               update({ ...e, definitionId, config: {} })
             }}
           >
@@ -451,6 +634,16 @@ export function Inspector(props: Props) {
     <>
       <div className="row head">
         <b>设备详情</b>
+        {props.onPinWatch && (
+          <button
+            title="钉入监视"
+            className="inline-flex items-center gap-1"
+            onClick={() => props.onPinWatch?.({ entityId: e.id, label: label(c, e.definitionId) })}
+          >
+            <Pin className="h-3.5 w-3.5" />
+            <span>钉入监视</span>
+          </button>
+        )}
         <button
           title="查看设备内部"
           className="inspectOpen"
@@ -497,7 +690,15 @@ export function Inspector(props: Props) {
           settings={<Config {...props} inside />}
           runtime={
             frame ? (
-              <Runtime priority={props.priority} e={e} c={c} frame={frame} />
+              <Runtime
+                priority={props.priority}
+                e={e}
+                c={c}
+                frame={frame}
+                onPinWatch={props.onPinWatch}
+                tracedEntityIds={props.tracedEntityIds}
+                onToggleTraceEntity={props.onToggleTraceEntity}
+              />
             ) : (
               <p>运行仿真后可查看设备状态。</p>
             )
@@ -523,7 +724,15 @@ export function Inspector(props: Props) {
           </button>
         )}
         {frame && tab === 'run' ? (
-          <Runtime priority={props.priority} e={e} c={c} frame={frame} />
+          <Runtime
+            priority={props.priority}
+            e={e}
+            c={c}
+            frame={frame}
+            onPinWatch={props.onPinWatch}
+            tracedEntityIds={props.tracedEntityIds}
+            onToggleTraceEntity={props.onToggleTraceEntity}
+          />
         ) : (
           <Config {...props} />
         )}
@@ -537,12 +746,16 @@ export function Report({
   frame,
   locate,
   doc,
+  onHighlightChain,
+  onHighlightSegment,
 }: {
   c: Catalog
   replay: Replay
   frame: Frame
   locate: (k: string, n?: number) => void
   doc: Record<string, Entity>
+  onHighlightChain?: (chain: HighlightChain | null) => void
+  onHighlightSegment?: (seg: { id: string; cells: string[]; bottleneckCellId?: string } | null) => void
 }) {
   const faults = useMemo(() => {
     return new Map(Object.entries(replay.faults ?? {}))
@@ -575,14 +788,24 @@ export function Report({
   return (
     <>
       <h3>
-        产线诊断 <span>{replay.verdict === 'Accepted' ? '通过' : '待核'}</span>
+        产线诊断 <span>{replay.verdict === 'Accepted' ? '通过' : '存在告警'}</span>
       </h3>
       {replay.issues.map((s, i) => (
         <p className="warn" key={i}>
           {s}
         </p>
       ))}
-      {replay.summary && <Analysis c={c} doc={doc} summary={replay.summary} locate={locate} />}
+      {replay.summary && (
+        <Analysis
+          c={c}
+          doc={doc}
+          summary={replay.summary}
+          locate={locate}
+          links={replay.links}
+          onHighlightChain={onHighlightChain}
+          onHighlightSegment={onHighlightSegment}
+        />
+      )}
       <select aria-label="工业简报曲线" value={metric} onChange={(ev) => setMetric(ev.target.value)}>
         <option value="">累计运输次数</option>
         {history.keys.map((id) => (
@@ -651,5 +874,172 @@ export function Report({
           </div>
         ))}
     </>
+  )
+}
+
+export type SelectionPortIsolationProps = {
+  c: Catalog
+  doc: Blueprint
+  selectedIds: string[]
+  defaultRate: number
+  overrides: PortIsolationOverrides
+  onChange: (next: PortIsolationOverrides) => void
+  onLocate?: (id: string) => void
+}
+
+export function SelectionPortIsolation({
+  c,
+  doc,
+  selectedIds,
+  defaultRate,
+  overrides,
+  onChange,
+  onLocate,
+}: SelectionPortIsolationProps) {
+  const portsInfo = useMemo(
+    () => analyzeBoundaryPorts(c, doc, selectedIds, defaultRate),
+    [c, doc, selectedIds, defaultRate],
+  )
+  const allItems = useMemo(() => Object.keys(c.itemDomains), [c])
+  const hasOverrides = Object.keys(overrides).length > 0
+
+  if (portsInfo.length === 0) {
+    return <p className="px-3 py-1 text-xs text-slate-400">当前选区无跨界连接端口。</p>
+  }
+
+  return (
+    <div className="flex flex-col gap-2 px-3 pb-2">
+      <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
+        <span>跨界端口逐口隔离 · {portsInfo.length} 口</span>
+        {hasOverrides && (
+          <button
+            type="button"
+            className="rounded border border-slate-600/80 bg-slate-800/80 px-2 py-0.5 text-xs text-slate-200 hover:bg-slate-700"
+            onClick={() => onChange({})}
+          >
+            重置为全局供料
+          </button>
+        )}
+      </div>
+      {portsInfo.map((port) => {
+        const ov = overrides[port.portKey]
+        const currentItem = ov?.itemId ?? port.itemId ?? ''
+        const currentRate = ov ? ov.ratePerMin : port.direction === 'input' ? defaultRate : 0
+        const offsetActive = Boolean(ov?.offsetConflict)
+        const owner = doc.entities[port.entityId]
+        const domainItems = allItems.filter((id) =>
+          port.medium === 'pipe' ? c.itemDomains[id] !== 1 : c.itemDomains[id] === 1,
+        )
+        const candidateSet = new Set(port.candidateItems)
+        const otherItems = domainItems.filter((id) => !candidateSet.has(id))
+        const updatePort = (patch: Partial<{ itemId?: string; ratePerMin: number; offsetConflict?: boolean }>) => {
+          onChange({
+            ...overrides,
+            [port.portKey]: {
+              itemId: currentItem || undefined,
+              ratePerMin: currentRate,
+              offsetConflict: offsetActive,
+              ...patch,
+            },
+          })
+        }
+
+        return (
+          <div
+            key={port.portKey}
+            className={`rounded-md border p-2 text-xs ${
+              port.conflict
+                ? 'border-amber-400/55 bg-amber-950/20'
+                : 'border-slate-700/80 bg-slate-900/55'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                className="truncate text-left font-medium text-slate-100 hover:text-amber-200"
+                onClick={() => onLocate?.(port.entityId)}
+              >
+                {port.medium === 'pipe' ? '管' : '带'}
+                {port.direction === 'input' ? '输入' : '输出'} ·{' '}
+                {owner ? `${label(c, owner.definitionId)} (${owner.position.x}, ${owner.position.y})` : port.entityId}
+              </button>
+              <span className="shrink-0 text-slate-400">{port.portId}</span>
+            </div>
+            {port.conflict && (
+              <div className="mt-1 flex items-center justify-between gap-2 text-amber-200">
+                <span className="inline-flex items-center gap-1">
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                  {port.conflictReason ?? '边界冲突'}
+                </span>
+                <button
+                  type="button"
+                  className={`rounded border px-1.5 py-0.5 text-xs ${
+                    offsetActive
+                      ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
+                      : 'border-amber-400/60 bg-amber-500/15 text-amber-100 hover:bg-amber-500/25'
+                  }`}
+                  onClick={() => updatePort({ offsetConflict: !offsetActive })}
+                >
+                  {offsetActive ? '已偏移 1 格' : '偏移 1 格避让'}
+                </button>
+              </div>
+            )}
+            {port.direction === 'input' && (
+              <div className="mt-1.5 flex flex-col gap-1.5">
+                <label className="flex flex-col gap-1 text-slate-300">
+                  <span>供料物品</span>
+                  <select
+                    aria-label={`端口物品 ${port.portKey}`}
+                    value={currentItem}
+                    onChange={(ev) => updatePort({ itemId: ev.target.value || undefined })}
+                  >
+                    <option value="">自动推断（{port.itemId ? label(c, port.itemId) : '未定'}）</option>
+                    {port.candidateItems.length > 0 && (
+                      <optgroup label="拓扑推断候选">
+                        {port.candidateItems.map((id) => (
+                          <option key={id} value={id}>
+                            {label(c, id)}
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                    <optgroup label="全部匹配介质物品">
+                      {otherItems.map((id) => (
+                        <option key={id} value={id}>
+                          {label(c, id)}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </select>
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    aria-label={`端口速度 ${port.portKey}`}
+                    className="min-w-0 flex-1"
+                    type="range"
+                    min={0}
+                    max={480}
+                    value={currentRate}
+                    onChange={(ev) => updatePort({ ratePerMin: Math.max(0, Math.min(480, Math.round(+ev.target.value))) })}
+                  />
+                  <input
+                    aria-label={`端口速率数值 ${port.portKey}`}
+                    className="w-16 rounded border border-slate-600/80 bg-slate-950/70 px-1.5 py-0.5 text-right text-slate-100"
+                    type="number"
+                    min={0}
+                    max={480}
+                    value={currentRate}
+                    onChange={(ev) =>
+                      updatePort({ ratePerMin: Math.max(0, Math.min(480, Math.round(Number(ev.target.value) || 0))) })
+                    }
+                  />
+                  <span className="shrink-0 text-slate-400">/分</span>
+                </div>
+              </div>
+            )}
+          </div>
+        )
+      })}
+    </div>
   )
 }

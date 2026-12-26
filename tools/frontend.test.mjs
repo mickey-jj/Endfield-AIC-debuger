@@ -60,11 +60,23 @@ test('Placement policies drive snapping and permitted overlaps', () => {
   const port = snap(c, occupancy(c, [bus]), create('unloader_1', p))
   assert.equal(port.rotation, 90)
 })
-test('All 59 library documents and demo satisfy the editor contract', () => {
+test('All 59 reference layouts, generated lines and demo satisfy the editor contract', () => {
   const files = read('dist/manifest.json').library
-  assert.equal(files.length, 59)
+  assert.equal(files.filter(f => f.source === 'blueprints' || f.source === 'fixtures').length, 59)
+  assert.equal(files.filter(f => f.source === 'terminal').length, 39 * 4)
+  assert.equal(new Set(files.map(f => f.url)).size, files.length)
   for (const file of files) {
     const d = blueprintSchema.parse(read('dist/' + file.url))
+    if (file.source === 'terminal') {
+      const { branch, mode, summary } = file.terminal
+      assert.equal(Boolean(branch), mode === 'buffer')
+      assert.ok(!summary.includes('undefined'))
+      if (branch) {
+        assert.ok(d.entities[branch.producerId] && d.entities[branch.sinkId])
+        assert.ok(d.entities[branch.splitterId].config.customPortPriorityGroups)
+        assert.notEqual(branch.itemId, file.mainOutputs[0])
+      }
+    }
     assert.equal(file.count, d.entityOrder.length)
     assert.ok(d.entityOrder.every((id) => Object.hasOwn(c.defs, d.entities[id].definitionId)))
   }

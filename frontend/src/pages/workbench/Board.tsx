@@ -20,6 +20,11 @@ import {
 } from './geometry.ts'
 import { label, icon, isWire } from './catalog'
 import { capabilities } from './capabilities.ts'
+import { classifyDeviceTick } from '../../apis/simulation/deviceState'
+import type { EntityDiff } from './experiment'
+
+export type HighlightChain = { rootId: string; nodeIds: string[]; tick: number }
+export type HighlightSegment = { cells: string[]; bottleneckCellId?: string }
 
 type Props = {
   c: Catalog
@@ -47,6 +52,9 @@ type Props = {
   warnings: { id?: string; message: string }[]
   playing: boolean
   speed: number
+  highlightChain?: HighlightChain | null
+  highlightSegment?: HighlightSegment | null
+  ghostDiff?: EntityDiff | null
 }
 type Camera = { x: number; y: number; z: number }
 type Gesture = {
@@ -65,7 +73,9 @@ const accent = 0xffe13b,
   aqua = 0x51dcf1,
   gold = 0xffc467,
   danger = 0xff5e52,
-  blockedTint = 0xff823a
+  blockedTint = 0xff823a,
+  addedTint = 0x22c55e,
+  chainTint = 0xffa847
 
 const turnPoint = (p: Point, angle: number) =>
   [p, { x: -p.y, y: p.x }, { x: -p.x, y: -p.y }, { x: p.y, y: -p.x }][(angle + 4) % 4]
@@ -179,7 +189,7 @@ function drawExclamationGlyph(g: Graphics, cx: number, cy: number, r: number) {
   g.circle(cx, cy + r * 0.38, r * 0.17).fill(0xffffff)
 }
 
-function drawDashedArc(g: Graphics, from: Point, to: Point, color: number) {
+function drawDashedArc(g: Graphics, from: Point, to: Point, color: number, alpha = 0.88, width = 0.085) {
   const dx = to.x - from.x,
     dy = to.y - from.y
   const dist = Math.hypot(dx, dy)
@@ -195,12 +205,12 @@ function drawDashedArc(g: Graphics, from: Point, to: Point, color: number) {
   for (let i = 0; i < stepsCount; i += 2) {
     const a = pt(i / stepsCount)
     const b = pt(Math.min(1, (i + 1.15) / stepsCount))
-    g.moveTo(a.x, a.y).lineTo(b.x, b.y).stroke({ width: 0.085, color, alpha: 0.88 })
+    g.moveTo(a.x, a.y).lineTo(b.x, b.y).stroke({ width, color, alpha })
   }
   const mid = pt(0.5)
   const ahead = pt(0.54)
   const angle = Math.atan2(ahead.y - mid.y, ahead.x - mid.x)
-  const sz = 0.28
+  const sz = Math.max(0.28, width * 3.1)
   g.poly([
     mid.x + Math.cos(angle) * sz,
     mid.y + Math.sin(angle) * sz,
@@ -208,9 +218,15 @@ function drawDashedArc(g: Graphics, from: Point, to: Point, color: number) {
     mid.y + Math.sin(angle + 2.4) * sz * 0.85,
     mid.x + Math.cos(angle - 2.4) * sz * 0.85,
     mid.y + Math.sin(angle - 2.4) * sz * 0.85,
-  ]).fill(color)
-  g.circle(from.x, from.y, 0.2).fill(color)
-  g.circle(to.x, to.y, 0.2).fill(color)
+  ]).fill({ color, alpha })
+  g.circle(from.x, from.y, 0.2).fill({ color, alpha })
+  g.circle(to.x, to.y, 0.2).fill({ color, alpha })
+}
+
+function parseCellCoord(raw: string): Point | undefined {
+  const m = /^(-?\d+)[,:](-?\d+)$/.exec(raw.trim())
+  if (!m) return undefined
+  return { x: Number(m[1]), y: Number(m[2]) }
 }
 
 function spriteFlip(url: string | undefined, definitionId: string) {
@@ -266,12 +282,30 @@ function mount(
     devices = new Container(),
     badgeLayer = new Container(),
     linkLayer = new Graphics(),
+    diffLayer = new Graphics(),
+    diffSprites = new Container(),
+    segmentLayer = new Graphics(),
+    chainLayer = new Graphics(),
     overlay = new Container(),
     cargoLayer = new Container(),
     hoverSprites = new Container(),
     hover = new Graphics()
 
-  world.addChild(regionLayer, rangeLayer, devices, badgeLayer, linkLayer, overlay, cargoLayer, hoverSprites, hover)
+  world.addChild(
+    regionLayer,
+    rangeLayer,
+    devices,
+    badgeLayer,
+    linkLayer,
+    diffSprites,
+    diffLayer,
+    segmentLayer,
+    chainLayer,
+    overlay,
+    cargoLayer,
+    hoverSprites,
+    hover,
+  )
   app.stage.addChild(grid, world)
 
   let cam = { x: 0, y: 0, z: 1 },
@@ -626,7 +660,206 @@ function mount(
   const cargoById = new Map<string, { node: Container; item: string; inlet: Point; loaded: boolean }>()
   const g = overlay.addChild(new Graphics())
   let animation = 0
+  let pulseAnim = 0
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+
+  function paintDiff() {
+    diffLayer.clear()
+    clear(diffSprites)
+    const { c, ghostDiff } = props()
+    if (!ghostDiff) return
+
+    for (const e of ghostDiff.added) {
+      if (!c.defs[e.definitionId]) continue
+      const r = rect(c, e)
+      diffLayer
+        .roundRect(r.x - 0.04, r.y - 0.04, r.w + 0.08, r.h + 0.08, 0.14)
+        .fill({ color: addedTint, alpha: 0.18 })
+        .stroke({ color: addedTint, width: 0.09, alpha: 0.92 })
+      for (const cx of [r.x, r.x + r.w]) {
+        for (const cy of [r.y, r.y + r.h]) {
+          diffLayer.rect(cx - 0.08, cy - 0.08, 0.16, 0.16).fill({ color: addedTint, alpha: 0.95 })
+        }
+      }
+    }
+
+    for (const e of ghostDiff.deleted) {
+      if (!c.defs[e.definitionId]) continue
+      const r = rect(c, e)
+      if (!isWire(e.definitionId) && e.definitionId !== vent) {
+        const url = icon(c, e.definitionId, 'sprites')
+        sprite(
+          diffSprites,
+          url,
+          r.x + 0.06,
+          r.y + 0.06,
+          r.w - 0.12,
+          r.h - 0.12,
+          e.rotation + spriteFlip(url, e.definitionId),
+          0.32,
+          0xff8a80,
+        )
+      }
+      diffLayer
+        .roundRect(r.x + 0.02, r.y + 0.02, r.w - 0.04, r.h - 0.04, 0.14)
+        .fill({ color: danger, alpha: 0.2 })
+        .stroke({ color: danger, width: 0.08, alpha: 0.88 })
+      diffLayer
+        .moveTo(r.x + 0.12, r.y + 0.12)
+        .lineTo(r.x + r.w - 0.12, r.y + r.h - 0.12)
+        .moveTo(r.x + r.w - 0.12, r.y + 0.12)
+        .lineTo(r.x + 0.12, r.y + r.h - 0.12)
+        .stroke({ color: danger, width: 0.06, alpha: 0.72 })
+    }
+
+    for (const m of ghostDiff.moved) {
+      if (!c.defs[m.definitionId]) continue
+      const ra = rect(c, m.entityA)
+      const rb = rect(c, m.entityB)
+      if (!isWire(m.entityA.definitionId) && m.entityA.definitionId !== vent) {
+        const url = icon(c, m.entityA.definitionId, 'sprites')
+        sprite(
+          diffSprites,
+          url,
+          ra.x + 0.06,
+          ra.y + 0.06,
+          ra.w - 0.12,
+          ra.h - 0.12,
+          m.fromRotation + spriteFlip(url, m.entityA.definitionId),
+          0.3,
+          0xffd180,
+        )
+      }
+      diffLayer
+        .roundRect(ra.x + 0.02, ra.y + 0.02, ra.w - 0.04, ra.h - 0.04, 0.14)
+        .fill({ color: gold, alpha: 0.1 })
+        .stroke({ color: gold, width: 0.065, alpha: 0.72 })
+      diffLayer
+        .roundRect(rb.x - 0.03, rb.y - 0.03, rb.w + 0.06, rb.h + 0.06, 0.14)
+        .stroke({ color: aqua, width: 0.08, alpha: 0.92 })
+      const from = { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 }
+      const to = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 }
+      if (Math.hypot(to.x - from.x, to.y - from.y) > 0.08) {
+        drawDashedArc(diffLayer, from, to, gold, 0.92, 0.09)
+      } else if (m.rotationChanged) {
+        diffLayer.circle(to.x, to.y, Math.min(rb.w, rb.h) * 0.42).stroke({ color: gold, width: 0.07, alpha: 0.9 })
+      }
+    }
+
+    for (const mod of ghostDiff.modified) {
+      if (!c.defs[mod.definitionId]) continue
+      const r = rect(c, mod.entityB)
+      diffLayer
+        .roundRect(r.x - 0.02, r.y - 0.02, r.w + 0.04, r.h + 0.04, 0.14)
+        .fill({ color: gold, alpha: 0.09 })
+        .stroke({ color: gold, width: 0.085, alpha: 0.9 })
+    }
+  }
+
+  function paintSegment(pulse = 1) {
+    segmentLayer.clear()
+    const { c, es, highlightSegment } = props()
+    if (!highlightSegment?.cells.length) return
+    const byId = new Map(es.map((e) => [e.id, e]))
+    const bottleneck = highlightSegment.bottleneckCellId
+    for (const cellRef of highlightSegment.cells) {
+      const entity = byId.get(cellRef)
+      const r = entity
+        ? rect(c, entity)
+        : (() => {
+            const pt = parseCellCoord(cellRef)
+            return pt ? { x: pt.x, y: pt.y, w: 1, h: 1 } : undefined
+          })()
+      if (!r) continue
+      const isBottleneck = cellRef === bottleneck
+      if (isBottleneck) {
+        segmentLayer
+          .roundRect(r.x - 0.08, r.y - 0.08, r.w + 0.16, r.h + 0.16, 0.18)
+          .fill({ color: danger, alpha: 0.22 * pulse })
+          .stroke({ color: danger, width: 0.11, alpha: 0.95 })
+        segmentLayer
+          .circle(r.x + r.w / 2, r.y + r.h / 2, Math.max(r.w, r.h) * (0.62 + 0.14 * pulse))
+          .stroke({ color: blockedTint, width: 0.06, alpha: 0.78 * pulse })
+      } else {
+        segmentLayer
+          .roundRect(r.x + 0.03, r.y + 0.03, r.w - 0.06, r.h - 0.06, 0.12)
+          .fill({ color: aqua, alpha: 0.18 + 0.08 * pulse })
+          .stroke({ color: aqua, width: 0.075, alpha: 0.88 })
+      }
+    }
+  }
+
+  function paintChain(pulse = 1) {
+    chainLayer.clear()
+    const { c, es, highlightChain } = props()
+    if (!highlightChain) return
+    const byId = new Map(es.map((e) => [e.id, e]))
+    const orderedIds = highlightChain.nodeIds.length ? highlightChain.nodeIds : [highlightChain.rootId]
+    const nodes = orderedIds
+      .map((id) => ({ id, entity: byId.get(id) }))
+      .filter((x): x is { id: string; entity: Entity } => Boolean(x.entity && c.defs[x.entity.definitionId]))
+
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const ra = rect(c, nodes[i].entity)
+      const rb = rect(c, nodes[i + 1].entity)
+      const from = { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 }
+      const to = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 }
+      chainLayer
+        .moveTo(from.x, from.y)
+        .lineTo(to.x, to.y)
+        .stroke({ color: danger, width: 0.22, alpha: 0.22 * pulse, cap: 'round' })
+      drawDashedArc(chainLayer, from, to, danger, 0.65 + 0.35 * pulse, 0.095)
+    }
+
+    for (const { id, entity } of nodes) {
+      const r = rect(c, entity)
+      const isRoot = id === highlightChain.rootId
+      const cx = r.x + r.w / 2
+      const cy = r.y + r.h / 2
+      if (isRoot) {
+        const ringPad = 0.14 + 0.1 * pulse
+        chainLayer
+          .roundRect(r.x - ringPad, r.y - ringPad, r.w + ringPad * 2, r.h + ringPad * 2, 0.22)
+          .fill({ color: danger, alpha: 0.16 * pulse })
+          .stroke({ color: danger, width: 0.11, alpha: 0.96 })
+        chainLayer
+          .circle(cx, cy, Math.max(r.w, r.h) * 0.56 + 0.18 * pulse)
+          .stroke({ color: danger, width: 0.06, alpha: 0.72 * pulse })
+        chainLayer.circle(cx, r.y - 0.22, 0.18).fill(danger).stroke({ color: 0x0d151d, width: 0.045 })
+      } else {
+        chainLayer
+          .roundRect(r.x - 0.06, r.y - 0.06, r.w + 0.12, r.h + 0.12, 0.16)
+          .fill({ color: chainTint, alpha: 0.12 * pulse })
+          .stroke({ color: chainTint, width: 0.085, alpha: 0.72 + 0.22 * pulse })
+      }
+    }
+  }
+
+  function syncPulseLoop() {
+    cancelAnimationFrame(pulseAnim)
+    pulseAnim = 0
+    const p = props()
+    const needsPulse = Boolean(
+      p.highlightChain || (p.highlightSegment?.cells.length && p.highlightSegment.bottleneckCellId),
+    )
+    if (!needsPulse) return
+    if (reduced.matches) {
+      paintSegment(1)
+      paintChain(1)
+      draw()
+      return
+    }
+    const start = performance.now()
+    const tickPulse = (now: number) => {
+      if (destroyed) return
+      const pulse = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(((now - start) / 650) * Math.PI))
+      paintSegment(pulse)
+      paintChain(pulse)
+      draw()
+      pulseAnim = requestAnimationFrame(tickPulse)
+    }
+    pulseAnim = requestAnimationFrame(tickPulse)
+  }
 
   function highlight() {
     cancelAnimationFrame(animation)
@@ -639,6 +872,8 @@ function mount(
     const ids = new Set(selected)
 
     for (const e of es) {
+      const def = c.defs[e.definitionId]
+      if (!def) continue
       const r = rect(c, e),
         d = frame?.devices[e.id]
       if (ids.has(e.id)) {
@@ -677,35 +912,31 @@ function mount(
         }
       } else {
         const channels = Object.values(d.channelRecipes)
-        const noPower = d.powerStatus === 'out-of-power-range'
-        const isBlocked = channels.some((ch) => ch?.state === 'waiting-output')
-        const isRunning = channels.some((ch) => ch?.isProgressing)
-        const isProducer = capabilities(c.defs[e.definitionId]).producer
-        const isStarved =
-          isProducer &&
-          !noPower &&
-          !isBlocked &&
-          !isRunning &&
-          (frame?.tickNumber ?? 0) > 0 &&
-          d.slotItems.every((s) => s.viewRole === 'output-view' || s.count === 0)
+        const state = classifyDeviceTick(def, d, c, frame?.tickNumber ?? 0, e.config)
 
-        if (noPower && !errors.has(e.id)) {
+        if (state.kind === 'power' && !errors.has(e.id)) {
           g.roundRect(r.x + 0.02, r.y + 0.02, r.w - 0.04, r.h - 0.04, 0.13).stroke({
             color: danger,
             width: 0.065,
             alpha: 0.86,
           })
-        } else if (isBlocked && !errors.has(e.id)) {
+        } else if (state.kind === 'blocked' && !errors.has(e.id)) {
           g.roundRect(r.x + 0.02, r.y + 0.02, r.w - 0.04, r.h - 0.04, 0.13).stroke({
             color: blockedTint,
             width: 0.065,
             alpha: 0.9,
           })
-        } else if (isStarved && !errors.has(e.id)) {
+        } else if (state.kind === 'starved' && !errors.has(e.id)) {
           g.roundRect(r.x + 0.02, r.y + 0.02, r.w - 0.04, r.h - 0.04, 0.13).stroke({
             color: gold,
             width: 0.048,
             alpha: 0.72,
+          })
+        } else if (state.kind === 'full' && !errors.has(e.id)) {
+          g.roundRect(r.x + 0.02, r.y + 0.02, r.w - 0.04, r.h - 0.04, 0.13).stroke({
+            color: blockedTint,
+            width: 0.056,
+            alpha: 0.82,
           })
         }
 
@@ -722,20 +953,20 @@ function mount(
 
         const bx = r.x + r.w - 0.26,
           by = r.y + 0.26
-        if (noPower) {
+        if (state.kind === 'power') {
           const rad = Math.min(0.24, Math.min(r.w, r.h) * 0.22)
           g.circle(bx, by, rad).fill(danger).stroke({ color: 0x10171d, width: 0.05 })
           drawBoltGlyph(g, bx, by, rad)
-        } else if (isBlocked) {
+        } else if (state.kind === 'blocked' || state.kind === 'full') {
           const rad = Math.min(0.24, Math.min(r.w, r.h) * 0.22)
           g.circle(bx, by, rad).fill(blockedTint).stroke({ color: 0x10171d, width: 0.05 })
           drawExclamationGlyph(g, bx, by, rad)
-        } else if (isStarved) {
+        } else if (state.kind === 'starved') {
           const rad = Math.min(0.21, Math.min(r.w, r.h) * 0.19)
           g.circle(bx, by, rad).fill(gold).stroke({ color: 0x10171d, width: 0.045 })
           drawExclamationGlyph(g, bx, by, rad)
         } else {
-          const dotColor = isRunning ? accent : 0x738896
+          const dotColor = state.kind === 'active' ? accent : 0x738896
           g.circle(bx, by, 0.145).fill(dotColor).stroke({ color: 0x10171d, width: 0.045 })
         }
       }
@@ -780,6 +1011,7 @@ function mount(
       if (destroyed) return
       if (full) paint()
       if (forBadges || full) paintBadges()
+      if (full) paintDiff()
       highlight()
       preview()
       draw()
@@ -871,6 +1103,31 @@ function mount(
     ) {
       paintRanges()
       paintLinks()
+    }
+    if (last?.ghostDiff !== p.ghostDiff) {
+      if (p.ghostDiff) {
+        preload(
+          [...p.ghostDiff.deleted, ...p.ghostDiff.moved.map((m) => m.entityA)].map((e) =>
+            icon(p.c, e.definitionId, 'sprites'),
+          ),
+          false,
+        )
+      }
+      paintDiff()
+      draw()
+    } else if (esChanged && p.ghostDiff) {
+      paintDiff()
+      draw()
+    }
+    if (
+      last?.highlightSegment !== p.highlightSegment ||
+      last?.highlightChain !== p.highlightChain ||
+      esChanged
+    ) {
+      paintSegment(1)
+      paintChain(1)
+      syncPulseLoop()
+      draw()
     }
     if (last?.focus !== p.focus || last?.yaw !== p.yaw) fit(p.focus.id)
     if (
@@ -1014,8 +1271,8 @@ function mount(
   const screen = (e: MouseEvent) => {
     const r = node.getBoundingClientRect()
     return {
-      x: ((e.clientX - r.left) * app.screen.width) / r.width,
-      y: ((e.clientY - r.top) * app.screen.height) / r.height,
+      x: ((e.clientX - r.left) * app.screen.width) / (r.width || 1),
+      y: ((e.clientY - r.top) * app.screen.height) / (r.height || 1),
     }
   }
 
@@ -1230,6 +1487,7 @@ function mount(
     destroy() {
       destroyed = true
       cancelAnimationFrame(animation)
+      cancelAnimationFrame(pulseAnim)
       cancelAnimationFrame(pendingDraw)
       resize.disconnect()
       tracks.forEach((t) => t.destroy(false))
@@ -1300,26 +1558,27 @@ export function Board(p: Props) {
       diagHint = warnMsg
     } else if (snap) {
       const channels = Object.values(snap.channelRecipes)
-      const isProducer = capabilities(def).producer
-      const isStarved =
-        isProducer &&
-        snap.powerStatus !== 'out-of-power-range' &&
-        !channels.some((ch) => ch?.state === 'waiting-output' || ch?.isProgressing) &&
-        (p.frame?.tickNumber ?? 0) > 0 &&
-        snap.slotItems.every((s) => s.viewRole === 'output-view' || s.count === 0)
-      if (snap.powerStatus === 'out-of-power-range') {
+      const state = classifyDeviceTick(def, snap, p.c, p.frame?.tickNumber ?? 0, e.config)
+      if (state.kind === 'power') {
         stateText = '⚡ 超出供电范围'
         stateTone = 'warn'
         diagHint = '点击左上角 ⚡ 检查范围，在附近补放供电桩'
-      } else if (channels.some((ch) => ch?.state === 'waiting-output')) {
+      } else if (state.kind === 'blocked') {
         stateText = '⛔ 输出堵塞'
         stateTone = 'amber'
         diagHint = '下游出口已满或未连通，建议检查存货口或增设缓冲箱'
-      } else if (isStarved) {
+      } else if (state.kind === 'starved') {
         stateText = '⚠ 输入缺料'
         stateTone = 'amber'
-        diagHint = '输入槽空置，请检查上游供料或取货口绑定'
-      } else if (channels.some((ch) => ch?.isProgressing)) {
+        const missingNames = state.missingItemIds.slice(0, 4).map((id) => label(p.c, id)).join('、')
+        diagHint = missingNames
+          ? `缺少原料：${missingNames}，请检查上游供料或取货口绑定`
+          : '输入槽空置，请检查上游供料或取货口绑定'
+      } else if (state.kind === 'full') {
+        stateText = '● 容器已满'
+        stateTone = 'amber'
+        diagHint = `储物槽位已满（${Math.round(state.fillRatio * 100)}%），请检查下游输出或扩充仓储`
+      } else if (state.kind === 'active') {
         const ch = channels.find((x) => x?.isProgressing)
         stateText = ch?.desiredSeconds ? `● 运行中 ${ch.progressSeconds}/${ch.desiredSeconds}s` : '● 运行中'
         stateTone = 'good'
