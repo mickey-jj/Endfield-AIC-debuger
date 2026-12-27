@@ -139,12 +139,32 @@ test('Unpowered auto-submit holds stock, belts can still receive and dispatch to
   assert.equal(count(ship.end, 'box'), 0)
   assert.equal(ship.end.totalTransfers, 8)
 })
+test('Restoring a disconnected box cannot create grid coverage or transfer its stock', async () => {
+  const r = await run(scene(box([[iron, 4]], true)), 14, [
+    { device: 'box', atMs: 1000, powered: false },
+    { device: 'box', atMs: 2000, powered: true },
+  ])
+  for (const f of r.frames) {
+    assert.equal(f.devices.box.powerStatus, 'out-of-power-range')
+    assert.equal(f.totalPowerDemand, 0)
+    assert.equal(stock(f), 0)
+    assert.equal(count(f, 'box'), 4)
+  }
+})
 test('Live power cut freezes submission and restores the remaining cycle', async () => {
   const r = await run(scene(box([[iron, 4]], true), pylon), 24, [
     { device: 'box', atMs: 4000, powered: false },
     { device: 'box', atMs: 13000, powered: true },
   ])
   const progress = (t) => at(r, t).devices.box.channelRecipes.warehouse_submit.progressSeconds
+  assert.ok(r.start.totalPowerDemand > 0)
+  for (const t of [3.75, 4, 4.25, 12.75, 13, 13.25]) {
+    const f = at(r, t)
+    const on = t < 4 || t >= 13
+    assert.equal(f.devices.box.channelRecipes.warehouse_submit.isProgressing, on)
+    assert.equal(f.totalPowerDemand, on ? r.start.totalPowerDemand : 0)
+  }
+  assert.equal(progress(4), progress(13))
   assert.ok(progress(4) > 0)
   assert.equal(progress(4), progress(12))
   assert.equal(at(r, 12).devices.box.powerStatus, 'out-of-power-range')
@@ -204,4 +224,51 @@ test('Invalid phase and overflowing initial inventory reject with zero frames', 
     assert.equal(r.frames.length, 0)
     assert.ok(r.header.issues.length)
   }
+})
+
+const gridScene = (stored, autoBackup, ...extra) => ({
+  ...scene(box([[iron, 4]], true), pylon, ...extra),
+  aicGrid: { enabled: true, stored, baseKw: 0, autoBackup },
+})
+test('A consumed battery powers 40 seconds, then stored energy drains before a stable outage', async () => {
+  const gen = device('generator', 'power_sta_1', 0, 4, slot(0, 'item_proc_battery_1', 1))
+  const r = await run(gridScene(5, false, gen), 1763)
+  assert.equal(count(r.frames[1], 'generator'), 0)
+  assert.equal(r.frames[1].grid.supply, 220)
+  assert.equal(at(r, 40).grid.supply, 220)
+  assert.equal(at(r, 40.25).grid.supply, 0)
+  assert.equal(at(r, 40.25).grid.stored, 8603.75)
+  assert.equal(at(r, 1760.75).grid.blackout, false)
+  for (const f of r.frames.slice(1761 * 4)) {
+    assert.equal(f.grid.stored, 0)
+    assert.equal(f.grid.load, 5)
+    assert.equal(f.devices.box.gridBlackout, true)
+    assert.equal(f.devices.generator.powerStatus, 'no-power-needed')
+    assert.equal(f.totalPowerDemand, 0)
+  }
+})
+test('Online backup bridges depletion for 30 minutes, then locks out for 12 hours', async () => {
+  const r = await run(gridScene(5, true), 1802)
+  assert.equal(at(r, 1).grid.backupSeconds, 1800)
+  assert.equal(at(r, 1800.75).grid.blackout, false)
+  assert.equal(at(r, 1801).grid.rechargeSeconds, 43200)
+  assert.equal(r.end.grid.blackout, true)
+  assert.equal(r.end.grid.rechargeSeconds, 43199)
+})
+test('An outage freezes real submissions. Fuel can restart the grid without bypassing a scheduled cut', async () => {
+  const cold = await run(gridScene(5, false), 14)
+  assert.equal(stock(cold.end), 0)
+  assert.equal(count(cold.end, 'box'), 4)
+  assert.equal(cold.end.devices.box.channelRecipes.warehouse_submit.isProgressing, false)
+  const gen = device('generator', 'power_sta_1', 0, 4, slot(0, 'item_originium_ore', 1))
+  const hot = await run(gridScene(0, false, gen), 16, [
+    { device: 'box', atMs: 1000, powered: false },
+    { device: 'box', atMs: 3000, powered: true },
+  ])
+  assert.equal(hot.start.grid.blackout, true)
+  assert.equal(hot.frames[1].grid.supply, 50)
+  assert.equal(hot.frames[1].grid.blackout, false)
+  assert.equal(at(hot, 1).devices.box.scheduledPowerCut, true)
+  assert.equal(at(hot, 3).devices.box.powerStatus, 'in-power-range')
+  assert.equal(stock(hot.end), 4)
 })

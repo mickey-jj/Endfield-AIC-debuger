@@ -1400,7 +1400,7 @@ export function Library({
                   {visibleGroups.map((g) => (
                     <div key={g.id} className="groupStripCard row">
                       <Layers />
-                      <div className="min-w-0 truncate">{g.name} · {g.sources.length} 座基地</div>
+                      <div className="min-w-0 truncate">{g.name} · {g.sources.length} 张图</div>
                       {openParallelGroup && <button type="button" className="ml-auto"
                         onClick={() => { close(); openParallelGroup(g) }}>并行分析</button>}
                     </div>

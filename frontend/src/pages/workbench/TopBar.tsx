@@ -17,11 +17,13 @@ import {
   Square,
   Trash2,
 } from 'lucide-react'
-import type { Blueprint, Catalog } from '../../api/model'
+import { GridControl } from './GridControl'
+import type { Blueprint, Catalog, Frame } from '../../api/model'
 import { humanBase } from './catalog'
 import { BlueprintProperties } from './BlueprintProperties'
 
 export function TopBar({
+  frame,
   c,
   doc,
   base,
@@ -58,6 +60,7 @@ export function TopBar({
   onOpenHelp,
   onFileSelected,
 }: {
+  frame?: Frame
   c: Catalog
   doc: Blueprint
   base: boolean
@@ -260,7 +263,7 @@ export function TopBar({
         <button
           type="button"
           className={report ? 'on' : ''}
-          title="工业简报 F10"
+          title="分析工作台 F10"
           onClick={onToggleReportMode}
         >
           分析
@@ -269,6 +272,7 @@ export function TopBar({
 
       {/* 右锚点：时长输入 + 运行/停止主按钮 + 快捷入口（蓝图库 / 并行压测 / 实验室 / 帮助） */}
       <div className="topbarRight row">
+        <GridControl doc={doc} base={base} frame={frame} locked={busy || trialLocked} apply={onEdit} />
         <div className="duration row">
           <input
             aria-label="仿真秒数"

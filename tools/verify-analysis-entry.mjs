@@ -1,0 +1,32 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+const p=await b.newPage({viewport:{width:1440,height:900}})
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message))
+p.setDefaultTimeout(12000)
+try {
+  await p.goto(process.env.AIC_URL??'http://127.0.0.1:18790')
+  await p.locator('canvas').waitFor()
+  await p.getByLabel('仿真秒数').fill('600')
+  const w=p.getByRole('dialog',{name:'分析工作台'})
+  await p.keyboard.press('F10')
+  await w.getByText('运行前分析').waitFor()
+  assert.ok(await w.locator('tbody tr').count()>0)
+  await w.getByText('设备组成',{exact:true}).click()
+  await w.locator('details').first().click()
+  await p.keyboard.press('F10')
+  await w.waitFor({state:'hidden'})
+  await p.getByTitle('分析工作台 F10').click()
+  await w.getByText('运行前分析').waitFor()
+  await w.getByText('运行仿真 · 600 秒').click()
+  await w.getByText('实时统计').waitFor()
+  await w.getByText(/累计产耗统计至第 [1-9]/).waitFor()
+  await w.locator('.aw-nav button').filter({hasText:'运行总览'}).waitFor({timeout:60000})
+  await p.keyboard.press('F10')
+  await w.waitFor({state:'hidden'})
+  await p.getByTitle('产线概览',{exact:true}).click()
+  await p.locator('.right').waitFor()
+  assert.deepEqual(errors,[])
+  console.log('PASS F10, top analysis, static balances, live stats, automatic transition, overview')
+} catch(e){console.log((await p.locator('body').innerText()).slice(-500),errors);throw e}finally{await b.close()}

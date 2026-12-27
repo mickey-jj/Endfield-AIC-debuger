@@ -11,7 +11,7 @@ const r = p.locator('.right')
 try {
   await p.goto(process.env.AIC_URL ?? 'http://127.0.0.1:18790')
   await p.locator('canvas').waitFor()
-  await p.keyboard.press('F10')
+  await p.getByTitle('产线概览',{exact:true}).click()
   await r
     .getByText(/精炼炉 · furnace0/)
     .first()

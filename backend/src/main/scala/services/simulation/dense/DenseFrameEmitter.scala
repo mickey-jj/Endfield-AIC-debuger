@@ -75,6 +75,11 @@ private[dense] final class DenseFrameEmitter(
       .groupMap { case (port, _) => port.deviceId }
       { case (port, index) => (index, port) }
 
+  private val indexes = assembly.runtime.deviceOrder.zipWithIndex.toMap
+  private val loads = assembly.powerByDevice.toVector.collect {
+    case (id, power) if power.status == DensePower.InPowerRange => indexes(id) -> power.demand
+  }
+
   private val devices: Vector[DeviceFrame] =
     assembly.topology.deviceOrder
       .flatMap(assembly.topology.devices.get)
@@ -248,12 +253,15 @@ private[dense] final class DenseFrameEmitter(
       tickNumber: Int,
       state: DenseKernelState,
       snapshots: Vector[Option[DenseRecipeSnapshot]],
-      counters: Vector[DenseAdmissionCounter]
+      counters: Vector[DenseAdmissionCounter], cuts: Set[Int]
   ): Json =
     val storage = state.transport.storage
     val channelStates = state.recipeTickInput.state.channelStates
+    val supply = assembly.powerByDevice.get(device.deviceId)
+    val cut = supply.exists(_.status == DensePower.InPowerRange) &&
+      !state.recipeTickInput.signals.devices(indexes(device.deviceId)).hasPower
 
-    Json.obj(
+    val snapshot = Json.obj(
       "slotItems" -> Json.fromValues(
         slotItems(device, storage).map(slotItemJson)
       ),
@@ -263,11 +271,12 @@ private[dense] final class DenseFrameEmitter(
         tickNumber,
         counters
       ),
-      "powerStatus" -> assembly
-        .powerByDevice
-        .get(device.deviceId)
-        .fold(Json.Null)(power => Json.fromString(power.status))
+      "powerStatus" -> supply.fold(Json.Null)(power =>
+        Json.fromString(if cut then DensePower.OutOfPowerRange else power.status))
     )
+    if cut then snapshot.mapObject(_.add(
+      if cuts(indexes(device.deviceId)) then "scheduledPowerCut" else "gridBlackout", Json.True))
+    else snapshot
 
   private def transferJson(movement: DenseMovement): Json =
     Json.obj(
@@ -322,7 +331,7 @@ private[dense] final class DenseFrameEmitter(
       snapshots: Vector[Option[DenseRecipeSnapshot]],
       stats: DenseWarehouseStats,
       counters: Vector[DenseAdmissionCounter],
-      plots: DenseCultivation.Plots = Vector.empty
+      plots: DenseCultivation.Plots = Vector.empty, cuts: Set[Int] = Set.empty
   ): Json =
     val extra = plots.map(p => p.device.id -> p.fields).toMap
     Json.obj(
@@ -331,7 +340,9 @@ private[dense] final class DenseFrameEmitter(
       "status" -> Json.fromString(
         if tickNumber == 0 then "initial" else "running"
       ),
-      "totalPowerDemand" -> number(assembly.totalPowerDemand),
+      "totalPowerDemand" -> number(loads.foldLeft(0.0) { case (sum, (index, demand)) =>
+        if state.recipeTickInput.signals.devices(index).hasPower then sum + demand else sum
+      }),
       "transferCount" -> Json.fromInt(moves.size),
       "diagnosticCount" -> Json.fromInt(0),
       "transfers" -> Json.fromValues(moves.map(transferJson)),
@@ -339,8 +350,8 @@ private[dense] final class DenseFrameEmitter(
       "devices" -> Json.fromFields(
         devices.map(device =>
           device.entityId ->
-            extra.get(device.deviceId).fold(deviceJson(device, tickNumber, state, snapshots, counters)) { fields =>
-              deviceJson(device, tickNumber, state, snapshots, counters).mapObject(obj =>
+            extra.get(device.deviceId).fold(deviceJson(device, tickNumber, state, snapshots, counters, cuts)) { fields =>
+              deviceJson(device, tickNumber, state, snapshots, counters, cuts).mapObject(obj =>
                 fields.foldLeft(obj) { case (current, (key, value)) => current.add(key, value) })
             }
         )

@@ -56,6 +56,7 @@ export function useShortcuts({
   catalog,
   showCatalog,
   report,
+  openAnalysis,
   showReport,
   showChecks,
   outside,
@@ -111,6 +112,7 @@ export function useShortcuts({
   catalog: boolean
   showCatalog: (v: boolean) => void
   report: boolean
+  openAnalysis: () => void
   showReport: (v: boolean) => void
   showChecks: (v: boolean) => void
   outside?: OutsideState
@@ -146,7 +148,7 @@ export function useShortcuts({
   const altUpHandler = useRef<(ev: KeyboardEvent) => void>(() => {})
 
   keyHandler.current = (ev: KeyboardEvent) => {
-    if (document.querySelector('[role="dialog"][aria-modal="true"]') && !warehouseOpen && !helpOpen && !library && !parallelOpen) {
+    if (document.querySelector('[role="dialog"][aria-modal="true"]:not(dialog:not([open]))') && !warehouseOpen && !helpOpen && !library && !parallelOpen) {
       return
     }
     if (ev.key === 'Alt' && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) {
@@ -184,6 +186,11 @@ export function useShortcuts({
       }
       choose('select')
       pick([])
+      return
+    }
+    if (!labs && !library && ev.key === 'F10') {
+      ev.preventDefault()
+      if (!ev.repeat) openAnalysis()
       return
     }
     if (
@@ -250,11 +257,6 @@ export function useShortcuts({
     if (key === 'f9') {
       markGuide('analyzed')
       showLabs(true)
-    }
-    if (key === 'f10') {
-      showChecks(false)
-      if (!report) markGuide('analyzed')
-      showReport(!report)
     }
     if (key === 'f11') {
       const desktop = getDesktopBridge()

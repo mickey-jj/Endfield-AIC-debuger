@@ -236,7 +236,7 @@ export function useSimulation({
     onCloseCatalog()
     onMarkSimulated()
     if (scope?.warnings.length) tell(scope.warnings.join(' · '))
-    setRun({ kind: 'busy', isolated, seconds })
+    setRun({ kind: 'busy', isolated, seconds, simulatedDoc: blueprint })
 
     const enabledBps = breakpoints.filter((b) => b.enabled)
     let streamPausedOnBp = false
@@ -268,7 +268,7 @@ export function useSimulation({
         },
       ).send(controller.signal, (partial) => {
         if (controller.signal.aborted) return
-        setRun({ kind: 'busy', result: partial, isolated, seconds })
+        setRun({ kind: 'busy', result: partial, isolated, seconds, simulatedDoc: blueprint })
         if (partial.latest) {
           frameCacheRef.current.set(partial.latest.tickNumber, partial.latest)
           if (enabledBps.length && !streamPausedOnBp) {
@@ -298,7 +298,7 @@ export function useSimulation({
         setRun({ kind: 'error', issues: res.issues })
         return
       }
-      setRun({ kind: 'ready', result: res, isolated })
+      setRun({ kind: 'ready', result: res, isolated, simulatedDoc: blueprint })
       if (trial && !isolated) onOpenReport()
       if (follow.current && !streamPausedOnBp && res.latest) seek(res.latest.tickNumber)
       if (res.issues.length) tell('存在告警项，请查看产线概览')

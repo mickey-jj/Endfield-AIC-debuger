@@ -1,3 +1,4 @@
+import { wulingCodes, mrNovember, mrDecember } from './wulingCodes.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity,
@@ -1099,6 +1100,18 @@ export function ParallelStudio({
                       </button>
                     </div>
                     <small>{g.description}</small>
+                    {(g.id === 'builtin-bio-wuling'
+                      ? [['一图流 · 1.7 国服分享码与独立模块', wulingCodes]] as const
+                      : [['12 月 2 日优化版 · 游戏分享码', mrDecember],
+                         ['11 月 26 日版（含防爆仓修订）· 独立五基地分享码', mrNovember]] as const
+                    ).map(([title, codes]) => (
+                      <details key={title}>
+                        <summary>{title}</summary>
+                        {codes.map(([label, code]) => (
+                          <div key={code}>{label} <code className="select-all">{code}</code></div>
+                        ))}
+                      </details>
+                    ))}
                   </div>
                 ))}
                 {groups.map((g) => (

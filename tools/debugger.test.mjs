@@ -404,8 +404,8 @@ test('Watch panel pins 6 devices and syncs stock/reserved/power/channel values 1
     await page.goto(url)
     await page.locator('canvas').waitFor()
 
-    // Pin 6 distinct devices via F10 entity list -> Inspector "钉入监视"
-    await page.keyboard.press('F10')
+    // Pin 6 distinct devices via the overview entity list.
+    await page.getByTitle('产线概览',{exact:true}).click()
     const right = page.locator('.right')
     const deviceBtns = right.locator('button').filter({ hasText: /· [a-z0-9_]+$/i })
     const available = await deviceBtns.count()
@@ -413,9 +413,9 @@ test('Watch panel pins 6 devices and syncs stock/reserved/power/channel values 1
 
     const pinnedLabels = []
     for (let i = 0; i < 6; i++) {
-      // Re-open F10 report list if Inspector is currently showing
+      // Re-open the overview if Inspector is currently showing
       if (!(await right.getByText(/· furnace1/).isVisible())) {
-        await page.keyboard.press('F10')
+        await page.getByTitle('产线概览',{exact:true}).click()
       }
       const btn = right.locator('button').filter({ hasText: /· [a-z0-9_]+$/i }).nth(i)
       const txt = (await btn.innerText()).trim()

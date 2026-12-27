@@ -52,6 +52,7 @@ type Props = {
   warnings: { id?: string; message: string }[]
   playing: boolean
   speed: number
+  heat?: ReadonlyMap<string, number>
   highlightChain?: HighlightChain | null
   highlightSegment?: HighlightSegment | null
   ghostDiff?: EntityDiff | null
@@ -284,6 +285,7 @@ function mount(
     linkLayer = new Graphics(),
     diffLayer = new Graphics(),
     diffSprites = new Container(),
+    heatLayer = new Graphics(),
     segmentLayer = new Graphics(),
     chainLayer = new Graphics(),
     overlay = new Container(),
@@ -299,6 +301,7 @@ function mount(
     linkLayer,
     diffSprites,
     diffLayer,
+    heatLayer,
     segmentLayer,
     chainLayer,
     overlay,
@@ -1104,6 +1107,16 @@ function mount(
       paintRanges()
       paintLinks()
     }
+    if (esChanged || last?.heat !== p.heat) {
+      heatLayer.clear()
+      if (p.heat) for (const e of p.es) {
+        const color = p.heat.get(e.id)
+        if (color === undefined) continue
+        const r = rect(p.c, e)
+        heatLayer.roundRect(r.x, r.y, r.w, r.h, 0.1).fill({color, alpha: 0.62})
+      }
+      draw()
+    }
     if (last?.ghostDiff !== p.ghostDiff) {
       if (p.ghostDiff) {
         preload(
@@ -1560,9 +1573,9 @@ export function Board(p: Props) {
       const channels = Object.values(snap.channelRecipes)
       const state = classifyDeviceTick(def, snap, p.c, p.frame?.tickNumber ?? 0, e.config)
       if (state.kind === 'power') {
-        stateText = '⚡ 超出供电范围'
+        stateText = snap.gridBlackout ? '地区停电' : snap.scheduledPowerCut ? '⚡ 计划断电' : '⚡ 超出供电范围'
         stateTone = 'warn'
-        diagHint = '点击左上角 ⚡ 检查范围，在附近补放供电桩'
+        diagHint = snap.gridBlackout ? '点击顶部电网查看存电与发电缺口' : snap.scheduledPowerCut ? '检查设备的供电调试计划' : '点击左上角 ⚡ 检查范围，在附近补放供电桩'
       } else if (state.kind === 'blocked') {
         stateText = '⛔ 输出堵塞'
         stateTone = 'amber'

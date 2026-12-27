@@ -30,8 +30,7 @@ private[simulation] object DenseSimulation:
       tick: Int,
       state: DenseKernelState,
       plots: Plots,
-      purifiers: Vector[DensePurifier],
-      powerOverrides: Vector[(Int, Boolean)] = Vector.empty
+      purifiers: Vector[DensePurifier]
   ): Either[String, Step] =
     val rate = assembly.recipe.standardTickRate
     val physicalTick = state.transport.tick
@@ -46,16 +45,6 @@ private[simulation] object DenseSimulation:
       wholeSecondTick = Some(physicalTick % rate == 0)
     )
 
-    val effectiveSignals =
-      if powerOverrides.isEmpty then signals
-      else
-        val overridden = powerOverrides.foldLeft(signals.devices) { case (devices, (index, hasPower)) =>
-          if index >= 0 && index < devices.length then
-            devices.updated(index, devices(index).copy(hasPower = hasPower))
-          else devices
-        }
-        signals.copy(devices = overridden)
-
     for
       normalized <- DenseAdmission.normalize(layout, counters, tick, rate)
       snapshot = DenseTransportAdmissionInput(
@@ -69,7 +58,7 @@ private[simulation] object DenseSimulation:
       allow = Option.when(admission.transportRules.nonEmpty)(
         DenseTransportAdmission.allow(snapshot)
       )
-      manual = purifiers.map(p => p.advance(effectiveSignals.devices(p.device).hasPower, rate))
+      manual = purifiers.map(p => p.advance(signals.devices(p.device).hasPower, rate))
       (result, changed) <- boundary[Either[String, (DenseKernelStepResult, Plots)]]:
         def recipeResult(
             value: Either[String, DenseRecipeTickResult]
@@ -102,7 +91,7 @@ private[simulation] object DenseSimulation:
 
         val advanced = plots.map(_.advance(if tick == 1 then 0.0 else 1.0 / rate))
         val prepared = state.copy(recipeTickInput = DenseCultivation.withYield(state.recipeTickInput, advanced))
-        DenseKernel.stepWithSettlement(prepared, effectiveSignals, Vector.empty) { (input, events) =>
+        DenseKernel.stepWithSettlement(prepared, signals, Vector.empty) { (input, events) =>
           DenseCultivation.settle(input, events, advanced, physicalTick.toDouble / rate)
         }
       moves = result.transport.moves.map { movement =>
@@ -291,12 +280,6 @@ private[simulation] object DenseSimulation:
       areas = areas
     )
 
-  /** 两个入口共用同一条逐拍路径。调用者只保留需要的汇总值。
-    *
-    * schedule 是按拍生效的供电覆盖（调试器口径）：(tick, entityId, hasPower)。
-    * 生效后持续到下一次覆盖；帧内 powerStatus 同步改写，模拟本身按
-    * signals.hasPower 推进。无 schedule 时与上游逐拍完全一致。
-    */
   def fold[A](
       assembly: DenseNativeRunAssembly.Assembly,
       catalog: Json,
@@ -304,19 +287,16 @@ private[simulation] object DenseSimulation:
       initial: A,
       schedule: Vector[(Int, String, Boolean)] = Vector.empty,
       diagnostics: Boolean = false,
-      traceEntityIds: Set[String] = Set.empty
+      traceEntityIds: Set[String] = Set.empty,
+      gridSettings: Option[DenseGrid.Settings] = None
   )(
       consume: (A, Json) => IO[A]
   ): IO[A] = IO.defer {
     val rate = assembly.recipe.standardTickRate
     val emitter = new DenseFrameEmitter(assembly)
-    val deviceIndexes = assembly.runtime.deviceOrder.zipWithIndex.toMap
     val entityByDeviceId = assembly.topology.devices.map { (id, dev) => id -> dev.sourceEntityId }
     val entityByDeviceIndex = assembly.runtime.deviceOrder.map(id => entityByDeviceId.getOrElse(id, ""))
-    val scheduleByTick = schedule
-      .groupBy(_._1)
-      .view.mapValues(changes => changes.map(change => (deviceIndexes.getOrElse(change._2, -1), change._3)))
-      .toMap
+    val grid = new DenseGrid(assembly, schedule, gridSettings)
     val traceCtx = Option.when(traceEntityIds.nonEmpty)(buildTraceContext(assembly, traceEntityIds))
 
     def attachTrace(
@@ -324,13 +304,11 @@ private[simulation] object DenseSimulation:
         state: DenseKernelState,
         moves: Vector[DenseMovement],
         events: Vector[DenseRecipeEvent],
-        counters: Vector[DenseAdmissionCounter],
-        overrides: Vector[(Int, Boolean)]
+        counters: Vector[DenseAdmissionCounter]
     ): Json =
       traceCtx match
         case None => frame
         case Some(ctx) =>
-          val overrideMap = overrides.toMap
           val storageCells = state.transport.storage.map(c => TraceExtractor.StorageCell(c.item, c.count, c.reserved))
           val moveInfos = moves.map(m => TraceExtractor.MoveInfo(m.edge, m.item))
           val recipeInfos = events.map { ev =>
@@ -347,7 +325,7 @@ private[simulation] object DenseSimulation:
           }.toMap
           val poweredByEntity = entityByDeviceIndex.zipWithIndex.map { case (eid, idx) =>
             val basePower = state.recipeTickInput.signals.devices.lift(idx).forall(_.hasPower)
-            eid -> overrideMap.getOrElse(idx, basePower)
+            eid -> basePower
           }.toMap
           val admInfos = counters.map(c => TraceExtractor.AdmissionInfo(c.count, c.windowCount))
           val traces = TraceExtractor.extract(ctx, storageCells, moveInfos, recipeInfos, channelStatuses, poweredByEntity, admInfos)
@@ -365,19 +343,15 @@ private[simulation] object DenseSimulation:
           "channel" -> e.channelId.asJson, "recipe" -> e.recipeId.asJson,
           "completed" -> (e.kind==DenseRecipeEvent.Completed).asJson,
           "output" -> amounts(e.warehouseProduced), "input" -> amounts(e.warehouseConsumed))).asJson))
-    def loop(layout: DenseAdmissionLayout, tick: Int, state: DenseKernelState,
+    def loop(layout: DenseAdmissionLayout, tick: Int, previous: DenseKernelState, gridState: DenseGrid.State,
         stats: DenseWarehouseStats, counters: Vector[DenseAdmissionCounter], plots: Plots,
         moves: Vector[DenseMovement], previousItems: Vector[String],
-        powerState: Map[Int, Boolean], acc: A, committed: Vector[DenseRecipeEvent], purifiers: Vector[DensePurifier]): IO[A] = IO.defer {
-      val applied = scheduleByTick.get(tick).fold(powerState)(changes =>
-        changes.foldLeft(powerState) { case (current, (index, hasPower)) =>
-          if index >= 0 then current.updated(index, hasPower) else current
-        })
-      val overrides = applied.toVector
+        acc: A, committed: Vector[DenseRecipeEvent], purifiers: Vector[DensePurifier]): IO[A] = IO.defer {
+      val (state, electricity) = grid.advance(tick, previous, gridState)
       for
         snapshots <- checked(DenseRecipeKernel.snapshots(state.recipeTickInput))
-        raw = emitter.frame(tick, state, moves, snapshots, stats, counters, plots)
-        patched = patchPowerStatus(assembly, raw, overrides)
+        raw = emitter.frame(tick, state, moves, snapshots, stats, counters, plots, electricity.cuts)
+        patched = if gridSettings.isEmpty then raw else raw.mapObject(_.add("grid", electricity.json(tick, rate)))
         // 上游按差量更新仓库对象。已出现的物品保留原顺序，同拍新增按目录顺序追加。
         warehouse = patched.hcursor.downField("warehouseStats").downField("items")
         items = warehouse.focus.flatMap(_.asObject).getOrElse(io.circe.JsonObject.empty)
@@ -385,16 +359,16 @@ private[simulation] object DenseSimulation:
         frame = warehouse.withFocus(_ => Json.fromFields(order.flatMap(key =>
           items(key).map(key -> _)))).top.getOrElse(patched)
         withCommits = trace(frame, committed)
-        finalFrame = attachTrace(withCommits, state, moves, committed, counters, overrides)
+        finalFrame = attachTrace(withCommits, state, moves, committed, counters)
         updated <- consume(acc, finalFrame)
         result <- if tick >= seconds * rate then IO.pure(updated)
-          else checked(stepOnce(assembly, layout, counters, tick + 1, state, plots, purifiers, overrides)).flatMap { step =>
+          else checked(stepOnce(assembly, layout, counters, tick + 1, state, plots, purifiers)).flatMap { step =>
             val events = step.result.recipe.events ++ step.manual
             val produced = events.flatMap(_.warehouseProduced).filter(_.amount > 0L).map(e => e.itemIndex -> e.amount)
             val consumed = events.flatMap(_.warehouseConsumed).filter(_.amount > 0L).map(e => e.itemIndex -> e.amount)
             val next = DenseWarehouseStats.commit(stats, tick + 1, produced, consumed, math.max(1, rate * 60))
-            loop(layout, tick + 1, step.result.state, next, step.counters, step.plots,
-              step.result.transport.moves, order, applied, updated, events, step.purifiers)
+            loop(layout, tick + 1, step.result.state, electricity, next, step.counters, step.plots,
+              step.result.transport.moves, order, updated, events, step.purifiers)
           }
       yield result
     }
@@ -402,9 +376,9 @@ private[simulation] object DenseSimulation:
       _ <- checked(Either.cond(seconds > 0 && seconds.toLong * rate < Int.MaxValue, (), "仿真拍数超出整数范围"))
       layout <- checked(DenseAdmission.compile(assembly.admission.rules))
       plots <- checked(DenseCultivation.compile(assembly, catalog))
-      result <- loop(layout, 0, DenseKernelState.initial(assembly.transport, assembly.recipe),
+      result <- loop(layout, 0, DenseKernelState.initial(assembly.transport, assembly.recipe), grid.initial,
         DenseWarehouseStats.initial(assembly.itemIds.size), layout.initialCounters, plots,
-        Vector.empty, Vector.empty, Map.empty, initial, Vector.empty, assembly.purifiers)
+        Vector.empty, Vector.empty, initial, Vector.empty, assembly.purifiers)
     yield result
   }
 
@@ -418,7 +392,8 @@ private[simulation] object DenseSimulation:
       catalog: Json,
       blueprint: Json,
       seconds: Int,
-      schedule: Vector[(Int, String, Boolean)] = Vector.empty
+      schedule: Vector[(Int, String, Boolean)] = Vector.empty,
+      gridSettings: Option[DenseGrid.Settings] = None
   )(
       onProgress: (Int, Int, Long) => IO[Unit]
   ): IO[(Long, SummaryAccumulator.State)] = IO.defer {
@@ -444,10 +419,7 @@ private[simulation] object DenseSimulation:
       val devId = deviceIdByEntity.getOrElse(meta.entityId, "")
       deviceIndexes.getOrElse(devId, -1)
     }
-    val scheduleByTick = schedule
-      .groupBy(_._1)
-      .view.mapValues(changes => changes.map(change => (deviceIndexes.getOrElse(change._2, -1), change._3)))
-      .toMap
+    val grid = new DenseGrid(assembly, schedule, gridSettings)
 
     def makeSnapshot(
         tick: Int,
@@ -455,8 +427,7 @@ private[simulation] object DenseSimulation:
         moves: Vector[DenseMovement],
         snapshots: Vector[Option[DenseRecipeSnapshot]],
         stats: DenseWarehouseStats,
-        committed: Vector[DenseRecipeEvent],
-        applied: Map[Int, Boolean]
+        committed: Vector[DenseRecipeEvent]
     ): SummaryAccumulator.TickSnapshot =
       val storage = state.transport.storage
       val channelStates = state.recipeTickInput.state.channelStates
@@ -479,14 +450,7 @@ private[simulation] object DenseSimulation:
 
       val deviceInputs = config.devices.map { meta =>
         val rtIdx = deviceRuntimeIndexes(meta.index)
-        val powerInfo = if rtIdx >= 0 then
-          val devId = assembly.runtime.deviceOrder(rtIdx)
-          assembly.powerByDevice.get(devId).map(_.status).getOrElse("")
-        else ""
-        val powered = applied.get(rtIdx) match
-          case Some(on) if rtIdx >= 0 =>
-            on || assembly.powerByDevice.get(assembly.runtime.deviceOrder(rtIdx)).forall(_.demand <= 0.0)
-          case _ => powerInfo != DensePower.OutOfPowerRange
+        val powered = state.recipeTickInput.signals.devices.lift(rtIdx).forall(_.hasPower)
         val chs = if rtIdx >= 0 then channelsByRuntimeDevice.getOrElse(rtIdx, Vector.empty) else Vector.empty
         val hasChannel = chs.exists { ch =>
           snapshots.lift(ch.index).flatten.exists(_.recipeId.nonEmpty)
@@ -538,30 +502,26 @@ private[simulation] object DenseSimulation:
         warehouseItems = whItems
       )
 
-    def loop(layout: DenseAdmissionLayout, tick: Int, state: DenseKernelState,
+    def loop(layout: DenseAdmissionLayout, tick: Int, previous: DenseKernelState, gridState: DenseGrid.State,
         stats: DenseWarehouseStats, counters: Vector[DenseAdmissionCounter], plots: Plots,
-        moves: Vector[DenseMovement], powerState: Map[Int, Boolean],
+        moves: Vector[DenseMovement],
         totalTransfers: Long, summary: SummaryAccumulator.State,
         committed: Vector[DenseRecipeEvent], purifiers: Vector[DensePurifier]): IO[(Long, SummaryAccumulator.State)] = IO.defer {
-      val applied = scheduleByTick.get(tick).fold(powerState)(changes =>
-        changes.foldLeft(powerState) { case (current, (index, hasPower)) =>
-          if index >= 0 then current.updated(index, hasPower) else current
-        })
-      val overrides = applied.toVector
+      val (state, electricity) = grid.advance(tick, previous, gridState)
       val nextTotal = totalTransfers + moves.size
       for
         snapshots <- checked(DenseRecipeKernel.snapshots(state.recipeTickInput))
-        tickSnap = makeSnapshot(tick, state, moves, snapshots, stats, committed, applied)
+        tickSnap = makeSnapshot(tick, state, moves, snapshots, stats, committed)
         nextSummary = summary.step(tickSnap)
         _ <- if tick % rate == 0 || tick == lastTick then onProgress(tick, lastTick, nextTotal) else IO.unit
         result <- if tick >= lastTick then IO.pure((nextTotal, nextSummary))
-          else checked(stepOnce(assembly, layout, counters, tick + 1, state, plots, purifiers, overrides)).flatMap { step =>
+          else checked(stepOnce(assembly, layout, counters, tick + 1, state, plots, purifiers)).flatMap { step =>
             val events = step.result.recipe.events ++ step.manual
             val produced = events.flatMap(_.warehouseProduced).filter(_.amount > 0L).map(e => e.itemIndex -> e.amount)
             val consumed = events.flatMap(_.warehouseConsumed).filter(_.amount > 0L).map(e => e.itemIndex -> e.amount)
             val next = DenseWarehouseStats.commit(stats, tick + 1, produced, consumed, math.max(1, rate * 60))
-            loop(layout, tick + 1, step.result.state, next, step.counters, step.plots,
-              step.result.transport.moves, applied, nextTotal, nextSummary, events, step.purifiers)
+            loop(layout, tick + 1, step.result.state, electricity, next, step.counters, step.plots,
+              step.result.transport.moves, nextTotal, nextSummary, events, step.purifiers)
           }
       yield result
     }
@@ -570,37 +530,11 @@ private[simulation] object DenseSimulation:
       _ <- checked(Either.cond(seconds > 0 && seconds.toLong * rate < Int.MaxValue, (), "仿真拍数超出整数范围"))
       layout <- checked(DenseAdmission.compile(assembly.admission.rules))
       plots <- checked(DenseCultivation.compile(assembly, catalog))
-      result <- loop(layout, 0, DenseKernelState.initial(assembly.transport, assembly.recipe),
+      result <- loop(layout, 0, DenseKernelState.initial(assembly.transport, assembly.recipe), grid.initial,
         DenseWarehouseStats.initial(assembly.itemIds.size), layout.initialCounters, plots,
-        Vector.empty, Map.empty, 0L, initialSummary, Vector.empty, assembly.purifiers)
+        Vector.empty, 0L, initialSummary, Vector.empty, assembly.purifiers)
     yield result
   }
-
-  /** 把供电覆盖写进帧的 devices[entityId].powerStatus，供回放与详情展示。 */
-  private def patchPowerStatus(
-      assembly: DenseNativeRunAssembly.Assembly,
-      frame: Json,
-      overrides: Vector[(Int, Boolean)]
-  ): Json =
-    if overrides.isEmpty then frame
-    else
-      val devices = frame.hcursor.downField("devices").focus.flatMap(_.asObject)
-        .getOrElse(io.circe.JsonObject.empty)
-      val patched = overrides.foldLeft(devices) { case (acc, (index, hasPower)) =>
-        val entityId = assembly.runtime.deviceOrder.applyOrElse(index, (_: Int) => "")
-        if entityId.isEmpty || !acc.contains(entityId) then acc
-        else
-          val demand = assembly.powerByDevice.get(entityId).map(_.demand).getOrElse(0.0)
-          val status =
-            if hasPower then
-              if demand <= 0 then "no-power-needed" else "in-power-range"
-            else if demand <= 0 then "no-power-needed"
-            else "out-of-power-range"
-          val updatedDevice = acc(entityId).map(_.mapObject(fields =>
-            fields.add("powerStatus", Json.fromString(status)))).getOrElse(Json.Null)
-          acc.add(entityId, updatedDevice)
-      }
-      frame.mapObject(fields => fields.add("devices", Json.fromJsonObject(patched)))
 
   def fold[A](assembly: DenseNativeRunAssembly.Assembly, catalog: Json, seconds: Int, initial: A)(
       consume: (A, Json) => IO[A]

@@ -63,6 +63,7 @@ export function RightDrawer({
   ghostDiffEnabled,
   onSetRate,
   onSetPortOverrides,
+  onOpenAnalysis,
   onShowReport,
   onShowChecks,
   onCloseDrawer,
@@ -106,6 +107,7 @@ export function RightDrawer({
   ghostDiffEnabled: boolean
   onSetRate: (n: number) => void
   onSetPortOverrides: (next: PortIsolationOverrides) => void
+  onOpenAnalysis: (id?: string) => void
   onShowReport: (v: boolean) => void
   onShowChecks: (v: boolean) => void
   onCloseDrawer: () => void
@@ -214,6 +216,11 @@ export function RightDrawer({
         产线概览<span className="ml-auto">{report ? '收起' : '查看'}</span>
       </button>
 
+      {run.kind === 'ready' && result?.summary && (
+        <button className="row" onClick={() => onOpenAnalysis(!report && chosen.length === 1 ? chosen[0].id : undefined)}>
+          {!report && chosen.length === 1 ? '查看设备运行历史' : '打开分析工作台'}
+        </button>
+      )}
       {!report && chosen.length > 0 && (
         <details className="trialTools shrink-0 order-last">
           <summary>选区调试</summary>

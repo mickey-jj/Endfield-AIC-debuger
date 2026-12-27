@@ -202,7 +202,7 @@ export function evaluateBreakpoints(
             rule,
             tick: frame.tickNumber,
             entityId,
-            message: `${entityTitle(catalog, doc, entityId)} 超出供电范围`,
+            message: `${entityTitle(catalog, doc, entityId)} ${frame.devices[entityId]?.gridBlackout ? '地区停电' : frame.devices[entityId]?.scheduledPowerCut ? '计划断电' : '超出供电范围'}`,
           }
         }
       }
@@ -301,7 +301,7 @@ function describeRule(rule: BreakpointRule, catalog: Catalog, doc: Blueprint): s
     case 'device-blocked':
       return `${who} · 输出受阻`
     case 'device-power-loss':
-      return `${who} · 超出供电范围`
+      return `${who} · 断电`
     case 'slot-full':
       return `${who} · ${rule.itemId ? `${item} ` : ''}槽位已满`
     case 'slot-empty':

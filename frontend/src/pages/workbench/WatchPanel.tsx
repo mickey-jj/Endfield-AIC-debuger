@@ -192,7 +192,7 @@ export function WatchPanel({
                       <span className={status?.textClass ?? 'text-[#889cab]'}>
                         {status?.text ?? (entity ? '未运行' : '设备已移除')}
                       </span>
-                      {power && <span className={power.tone}>{power.text}</span>}
+                      {power && <span className={power.tone}>{dev?.gridBlackout ? '地区停电' : dev?.scheduledPowerCut ? '计划断电' : power.text}</span>}
                       {target.storageGroupId && (
                         <span className="truncate text-[#889cab]">
                           {slotName(target.storageGroupId)}

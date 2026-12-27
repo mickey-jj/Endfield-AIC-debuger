@@ -58,7 +58,7 @@ try {
       if ($LASTEXITCODE -ne 0) {throw 'Storage tests failed'}
       npm.cmd run test:studio
       if ($LASTEXITCODE -ne 0) {throw 'Studio tests failed'}
-      foreach ($suite in 'resources','analysis','experiment','special') {
+      foreach ($suite in 'resources','analysis-protocol','analysis','experiment','special') {
         npm.cmd run "test:$suite"
         if ($LASTEXITCODE -ne 0) {throw "Workbench suite failed - $suite"}
       }

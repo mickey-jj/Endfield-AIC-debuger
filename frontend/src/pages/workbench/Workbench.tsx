@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Activity, useEffect, useMemo, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import type { Blueprint, Catalog } from '../../api/model'
 import { useDialog } from '../../components/DialogHost'
 import { diagnose, isCore } from './bases'
 import type { BlueprintGroup } from './blueprints'
+import { AnalysisWorkspace } from './analysis/AnalysisWorkspace'
+import { AnalysisPreview } from './analysis/AnalysisPreview'
 import { Board } from './Board'
 import { BlueprintDesigner, QuickBlueprints } from './BlueprintTools'
 import { BuildDock } from './BuildDock'
@@ -42,6 +44,8 @@ export function Workbench({ c }: { c: Catalog }) {
   const [overlayIcons, setOverlayIcons] = useState(() => localStorage.getItem('aic.overlay') !== '0')
   const { blueprints, setBlueprints, library, showLibrary, captureNext, actions } = useBlueprintActions()
   const [report, showReport] = useState(false)
+  const [analysis, setAnalysis] = useState<{machine?: string} | null>(null)
+  const [heat, setHeat] = useState<{colors: Map<string,number>; title: string}>()
   const [checks, showChecks] = useState(false)
   const [warehouseOpen, showWarehouse] = useState(false)
   const [labs, showLabs] = useState(false)
@@ -116,7 +120,7 @@ export function Workbench({ c }: { c: Catalog }) {
   const sim = useSimulation({
     c, doc, base: ds.base, trial: ds.trial, issues, selected, dialog, tell,
     onMarkSimulated: () => markGuide('simulated'),
-    onShowChecksFailure: () => { showChecks(true); showReport(true) },
+    onShowChecksFailure: () => { setAnalysis(null); showChecks(true); showReport(true) },
     onOpenReport: () => showReport(true),
     onCloseCatalog: () => showCatalog(false),
     onLocateEntity: locate,
@@ -171,6 +175,29 @@ export function Workbench({ c }: { c: Catalog }) {
   }
 
   const canCompare = sim.run.kind === 'ready' && !sim.run.isolated && !ds.trial && !sim.outside
+  const ready = sim.run.kind === 'ready' ? sim.run : undefined
+  const summary = ready?.result.summary
+  const [visitedAnalysis, setVisitedAnalysis] = useState(false)
+  useEffect(() => {
+    if (!summary) setVisitedAnalysis(false)
+    setHeat(undefined)
+  }, [summary])
+  useEffect(() => { setAnalysis(null) }, [doc])
+  function openOverview() {
+    setAnalysis(null)
+    showCatalog(false)
+    showChecks(false)
+    showReport(true)
+  }
+  function openAnalysis(machine?: string) {
+    showChecks(false)
+    markGuide('analyzed')
+    showCatalog(false)
+    showReport(false)
+    if (!sim.busy) sim.play(false)
+    setVisitedAnalysis(true)
+    setAnalysis({machine})
+  }
   const panel = report || (!catalog && chosen.length > 0 && !stamp)
 
   const { save, capture, selectOnBoard, testCopy } = actions(ds, hist, sim, tool, choose, pick, tell, runDemo)
@@ -181,7 +208,7 @@ export function Workbench({ c }: { c: Catalog }) {
     warehouseOpen, closeWarehouse: () => showWarehouse(false),
     parallelOpen, closeParallel: () => setParallelOpen(false),
     helpOpen, setHelpOpen, library, showLibrary, labs, showLabs, catalog, showCatalog,
-    report, showReport, showChecks,
+    report, openAnalysis, showReport, showChecks,
     outside: sim.outside, restoreIsolation: sim.restoreIsolation,
     result: sim.result, latestTick: sim.latest?.tickNumber,
     index: sim.index, seek: sim.seek, playing: sim.playing, play: sim.play,
@@ -202,7 +229,7 @@ export function Workbench({ c }: { c: Catalog }) {
       data-frames={sim.latest ? sim.latest.tickNumber + 1 : 0}
       data-tick={sim.frame?.tickNumber ?? 0}
     >
-      <TopBar
+      <TopBar frame={sim.frame}
         c={c} doc={doc} base={ds.base} allBases={allBases} stackDepth={ds.stack.length}
         dirty={dirty} watch={sim.watch} report={report} busy={sim.busy}
         trialLocked={Boolean(ds.trial)} seconds={sim.seconds} fileInputRef={fileInputRef}
@@ -219,7 +246,7 @@ export function Workbench({ c }: { c: Catalog }) {
         onResumeLayer={(s) => void nav.resume(Boolean(s))}
         onSelectBuildMode={() => { sim.setWatch(false); showReport(false); sim.play(false); choose('select'); pick([]) }}
         onSelectSimMode={() => { sim.setWatch(true); showReport(false); showCatalog(false) }}
-        onToggleReportMode={() => { showChecks(false); if (!report) markGuide('analyzed'); showReport(!report) }}
+        onToggleReportMode={() => openAnalysis()}
         onChangeSeconds={sim.setSeconds}
         onRunOrStop={() => (sim.busy ? sim.stopSimulation() : void sim.simulate(false))}
         onOpenLibrary={() => { markGuide('analyzed'); showLibrary(true) }}
@@ -249,7 +276,8 @@ export function Workbench({ c }: { c: Catalog }) {
           frame={sim.frame} seconds={sim.seconds} selected={selected}
           breakpoints={sim.breakpoints} breakpointHit={sim.breakpointHit} breakpointsOpen={sim.breakpointsOpen}
           watchTargets={sim.watchTargets}
-          hasActiveHighlight={Boolean(sim.highlightChain || sim.highlightSegment || sim.ghostDiff)}
+          hasActiveHighlight={Boolean(sim.highlightChain || sim.highlightSegment || heat || sim.ghostDiff)}
+          onOpenOverview={openOverview}
           onOpenChecks={() => { showReport(true); showChecks(true); showCatalog(false) }}
           onOpenWarehouse={() => { sim.play(false); showWarehouse(true) }}
           onUndo={hist.undo} onRedo={hist.redo}
@@ -265,11 +293,15 @@ export function Workbench({ c }: { c: Catalog }) {
           onExportDebugSession={sim.exportCurrentDebugSession}
           onImportDebugSessionClick={() => fileInputRef.current?.click()}
           onClearHighlights={() => {
-            sim.setHighlightChain(null); sim.setHighlightSegment(null); sim.handleToggleGhostDiff(false, null)
+            setHeat(undefined); sim.setHighlightChain(null); sim.setHighlightSegment(null); sim.handleToggleGhostDiff(false, null)
           }}
         />
 
-        <Board
+        {heat && <button className="absolute top-24 left-1/2 z-30 -translate-x-1/2 bg-slate-900 text-white"
+          style={{fontSize:30,background:'#14202f'}} title="关闭分析图层" onClick={()=>setHeat(undefined)}>
+          {heat.title}{!heat.title.includes('·') && <>　低 <span style={{color:'#4aa9d9'}}>■</span><span style={{color:'#40d59f'}}>■</span><span style={{color:'#ffc242'}}>■</span><span style={{color:'#ff704c'}}>■</span> 高</>}　<X/>
+        </button>}
+        <Board heat={heat?.colors}
           c={c} region={region} warnings={issues} playing={sim.playing} speed={sim.speed}
           yaw={yaw} layer={layer} stamp={stamp} es={es} links={doc.slotLinks}
           selected={selected} tool={tool} turn={turn} frame={sim.frame}
@@ -301,7 +333,7 @@ export function Workbench({ c }: { c: Catalog }) {
             },
             openCatalog: () => { markGuide('built'); sim.setWatch(false); showCatalog(true) },
             toggleOverlay,
-            openReport: () => { showChecks(false); showReport(true); markGuide('analyzed') },
+            openReport: () => openAnalysis(),
           }}
         />
 
@@ -341,7 +373,7 @@ export function Workbench({ c }: { c: Catalog }) {
           interiorOpen={interiorOpen} tracedEntityIds={sim.tracedEntityIds}
           ghostDiffEnabled={sim.ghostDiffEnabled}
           onSetRate={sim.setRate} onSetPortOverrides={sim.setPortOverrides}
-          onShowReport={showReport} onShowChecks={showChecks} onCloseDrawer={() => pick([])}
+          onOpenAnalysis={openAnalysis} onShowReport={showReport} onShowChecks={showChecks} onCloseDrawer={() => pick([])}
           onStartTrial={nav.startTrial} onLocate={locate} onEditDoc={hist.edit}
           onPlaceSingle={(e) => hist.place([e], true)} onRemove={hist.remove}
           onRotate={hist.rotate} onCopy={hist.copy}
@@ -354,6 +386,37 @@ export function Workbench({ c }: { c: Catalog }) {
         />
       )}
 
+      {analysis && !summary?.ticks && (
+        <AnalysisPreview c={c} doc={sim.run.kind === 'busy' ? sim.run.simulatedDoc : doc}
+          run={sim.run} seconds={sim.seconds} close={()=>setAnalysis(null)}
+          start={()=>void sim.simulate(false)} stop={sim.stopSimulation} report={openOverview}
+          locate={id=>{setAnalysis(null); if (doc.entities[id]) locate(id)}}/>
+      )}
+      {(visitedAnalysis || analysis) && ready && !!summary?.ticks && (
+        <Activity mode={analysis ? 'visible' : 'hidden'}>
+          <AnalysisWorkspace
+            c={c} doc={ready.simulatedDoc ?? doc} s={summary} links={ready.result.links}
+            scenarioInput={ready.simulatedDoc && ready.result.latest?.tickNumber === summary.ticks
+              ? {strictBase: !ready.isolated && (ds.trial?.strict ?? ds.base)} : undefined}
+            entry={analysis ?? {}} tick={sim.index} frame={sim.frame} playing={sim.playing}
+            play={v => { sim.follow.current = false; sim.play(v) }}
+            seek={tick => { sim.follow.current = false; sim.play(false); sim.seek(tick) }}
+            close={() => setAnalysis(null)}
+            lab={() => { setAnalysis(null); showLabs(true) }}
+            report={() => { setAnalysis(null); showChecks(false); showReport(true) }}
+            compare={canCompare ? () => { setAnalysis(null); nav.startTrial(doc.entityOrder) } : undefined}
+            overlay={(colors,title) => { setHeat({colors,title}); setAnalysis(null) }}
+            locate={(id,tick,chain) => {
+              if (!doc.entities[id]) { tell('该设备仅存在于仿真副本中'); return }
+              setAnalysis(null)
+              sim.setHighlightChain(chain ?? null)
+              const segment = summary.segments.find(x=>x.cells.includes(id))
+              sim.setHighlightSegment(segment ? {cells:segment.cells, bottleneckCellId: segment.stallTicks ? segment.bottleneckCellId : undefined} : null)
+              locate(id,tick)
+            }}
+          />
+        </Activity>
+      )}
       {helpOpen && (
         <ShortcutHelp
           close={() => setHelpOpen(false)}

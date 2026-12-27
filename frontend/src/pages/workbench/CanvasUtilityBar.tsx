@@ -145,6 +145,7 @@ export function CanvasUtilityBar({
   breakpointsOpen,
   watchTargets,
   hasActiveHighlight,
+  onOpenOverview,
   onOpenChecks,
   onOpenWarehouse,
   onUndo,
@@ -188,6 +189,7 @@ export function CanvasUtilityBar({
   breakpointsOpen: boolean
   watchTargets: WatchTarget[]
   hasActiveHighlight: boolean
+  onOpenOverview: () => void
   onOpenChecks: () => void
   onOpenWarehouse: () => void
   onUndo: () => void
@@ -242,6 +244,7 @@ export function CanvasUtilityBar({
   return (
     <>
       <div className="utility row">
+        <button type="button" title="产线概览" onClick={onOpenOverview}>概览</button>
         <button
           type="button"
           className={issues.length ? 'warn' : ''}

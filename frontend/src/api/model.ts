@@ -17,6 +17,9 @@ const endpoint = z.looseObject({ entityId: str, storageSlotGroupId: str, slotId:
 export const blueprintSchema = z
   .looseObject({
     schemaVersion: z.literal(7),
+    aicGrid: z.looseObject({
+      enabled: bool, baseKw: num.min(0).max(10000000), stored: num.min(0).max(100000), autoBackup: bool,
+    }).optional(),
     aicWarehouse: z
       .looseObject({
         stock: z.record(str, z.int().min(0).max(90000)),
@@ -287,6 +290,8 @@ const channel = z.object({
 })
 const snapshot = z.looseObject({
   powerStatus: str,
+  gridBlackout: bool.optional(),
+  scheduledPowerCut: bool.optional(),
   slotItems: z.array(
     z.object({
       storageGroupId: str,
@@ -333,6 +338,9 @@ const snapshot = z.looseObject({
     .optional(),
 })
 const frame = z.object({
+  grid: z.looseObject({
+    stored: num, supply: num, load: num, blackout: bool, backupSeconds: num, rechargeSeconds: num,
+  }).optional(),
   tickNumber: num,
   commits: z
     .array(

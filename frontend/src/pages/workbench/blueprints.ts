@@ -104,7 +104,7 @@ export function classifyLibraryEntry(entry: {
 
 export function describeLibraryEntry(name: string): { author?: string; summary: string } {
   if (name.startsWith('Bio-Hazard'))
-    return { author: 'Bio-Hazard', summary: '1.7 武陵全基地毕业基建套装成员，适合多基地并行联调' }
+    return { author: 'Bio-Hazard', summary: '1.7 武陵毕业基建套装成员，适合多基地并行联调' }
   if (name.startsWith('MR流星飞'))
     return { author: 'MR流星飞', summary: '武陵最终毕业基建套装成员，高密度满产布局' }
   if (name.includes('7核息壤')) return { author: '社区大佬', summary: '天王坪 7 烘炉息壤 210/分，自带砂叶回收' }
@@ -120,35 +120,30 @@ export function describeLibraryEntry(name: string): { author?: string; summary: 
   return { summary: '可直接独立调试、部署或加入多基地并行分析' }
 }
 
-export function builtinBlueprintGroups(c: Catalog): BlueprintGroup[] {
-  const byPrefix = (prefix: string) =>
-    c.library
-      .filter((e) => !e.fixture && e.name.startsWith(prefix))
-      .map((e) => ({ kind: 'library' as const, ref: e.url, label: e.name, copies: 1 }))
 
+const industrialBases = ['wuling_protocol_core', 'wuling_tianwangping_aid', 'stm_hongs_3',
+  'wuling_old_dam_construction_site', 'wuling_heart_repair_station']
+
+export function builtinBlueprintGroups(c: Catalog): BlueprintGroup[] {
   const groups: BlueprintGroup[] = []
-  const bio = byPrefix('Bio-Hazard')
-  if (bio.length >= 2) {
+  const source = (e: Catalog['library'][number]) =>
+    ({ kind: 'library' as const, ref: e.url, label: e.name, copies: 1 })
+  for (const [author, key] of [['Bio-Hazard', 'bio'], ['MR流星飞', 'mr']] as const) {
+    const entries = c.library.filter(e => !e.fixture && e.name.startsWith(key === 'bio' ? 'Bio-Hazard的1.7毕业蓝图-' : 'MR流星飞武陵最终毕业基建-'))
+    if (!entries.length) continue
+    const missing = industrialBases.filter(id => !entries.some(e => e.baseId === id))
+    const id = 'builtin-' + key + '-wuling'
     groups.push({
-      id: 'builtin-bio-wuling',
-      name: 'Bio-Hazard 1.7 武陵全毕业蓝图组',
-      description: `包含 ${bio.length} 座武陵基地完整产线，可自定义初始库存与外部矿产速直接并行压测。`,
-      builtin: true,
-      sources: bio,
-    })
-  }
-  const mr = byPrefix('MR流星飞')
-  if (mr.length >= 2) {
-    groups.push({
-      id: 'builtin-mr-wuling',
-      name: 'MR流星飞 武陵最终毕业蓝图组',
-      description: `包含 ${mr.length} 座武陵高密度毕业核心产线，一键评估共享仓净产耗与爆仓风险。`,
-      builtin: true,
-      sources: mr,
+      id, builtin: true, sources: entries.map(source),
+      name: author + ' 1.7 · ' + (5 - missing.length) + '/5 工业基地' +
+        (entries.some(e => e.name.includes('缘缘庄')) ? ' + 缘缘庄' : ''),
+      description: '已收录 · ' + entries.map(e => e.name.split('-').at(-1)).join('、'),
     })
   }
   return groups
 }
+
+
 
 // 纯美观、无实际生产作用的「赤石科技」示例：对称双环流光跑马灯阵
 export function createRedstoneMarquee(): Blueprint {

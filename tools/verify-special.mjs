@@ -10,7 +10,7 @@ const right = p.locator('.right')
 const click = (t) => p.getByRole('button', { name: t, exact: true }).first().click()
 const pick = async (id) => {
   if (await p.locator('.app[data-run=ready]').count()) await p.getByLabel('蓝图名称').fill('验收 ' + id)
-  await p.locator('header').getByText('分析', { exact: true }).click()
+  await p.getByTitle('产线概览', { exact: true }).click()
   await right
     .getByRole('button', { name: new RegExp(' · ' + id + '$') })
     .first()

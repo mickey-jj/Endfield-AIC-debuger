@@ -9,7 +9,8 @@
     "pixi.js": "^8.24.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "zod": "^4.5.4"
+    "zod": "^4.5.4",
+    "zustand": "^5.0.8"
   },
   "scripts": {
     "build": "tsc -p frontend && vite build --config frontend/vite.config.mjs",
@@ -30,14 +31,15 @@
     "test:shoudun": "node --experimental-strip-types tools/verify-complete-shoudun.mjs && node --experimental-strip-types tools/shoudun-dense.test.mjs",
     "test:long": "node --experimental-transform-types tools/long-replay.mjs",
     "test:studio": "node --experimental-strip-types --test tools/studio.test.mjs",
+    "test:analysis-protocol": "node --experimental-strip-types --test --test-concurrency=1 tools/analysis-protocol.test.mjs",
     "test:experiment": "node --experimental-transform-types --test tools/experiment.test.mjs && node tools/verify-experiment.mjs",
     "test:special": "node --experimental-transform-types --test tools/special.test.mjs && node --experimental-strip-types tools/check-panels.mjs && node --experimental-strip-types tools/verify-special.mjs",
     "test:full": "node tools/build-reference.mjs && node tools/full-library.mjs",
     "test:large": "node tools/benchmark-large.mjs",
-    "test:analysis": "node --experimental-transform-types --test tools/analysis.test.mjs && node --experimental-strip-types tools/verify-analysis.mjs",
+    "test:analysis": "node --experimental-transform-types --test tools/analysis.test.mjs tools/analysis-window.test.mjs tools/analysis-loss.test.mjs tools/material-trace.test.mjs tools/scenarios.test.mjs && node tools/verify-analysis-entry.mjs && node --experimental-strip-types tools/verify-analysis.mjs && node --experimental-strip-types tools/verify-target.mjs",
     "test:resources": "node --experimental-strip-types --test tools/resources.test.mjs && node tools/verify-resources.mjs && node tools/verify-inventory.mjs",
     "test:bases": "node tools/verify-bases.mjs",
-    "test:ui": "node --experimental-strip-types tools/verify-web.mjs",
+    "test:ui": "node --experimental-strip-types tools/verify-web.mjs && node tools/verify-grid.mjs",
     "test:storage": "node --experimental-strip-types --test tools/storage-backend.test.mjs",
     "search:terminal": "node --experimental-strip-types tools/terminal/search.mjs",
     "test:terminal": "node --experimental-strip-types tools/terminal.test.mjs",

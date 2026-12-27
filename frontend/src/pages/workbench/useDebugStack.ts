@@ -30,9 +30,9 @@ import { subgraph } from './geometry'
 
 export type Run =
   | { kind: 'idle' }
-  | { kind: 'busy'; result?: Replay; isolated: boolean; seconds: number }
+  | { kind: 'busy'; result?: Replay; isolated: boolean; seconds: number; simulatedDoc: Blueprint }
   | { kind: 'error'; issues: string[] }
-  | { kind: 'ready'; result: Replay; isolated: boolean }
+  | { kind: 'ready'; result: Replay; isolated: boolean; simulatedDoc?: Blueprint }
 
 export type Session = {
   childMode?: 'edit' | 'test' | 'import'

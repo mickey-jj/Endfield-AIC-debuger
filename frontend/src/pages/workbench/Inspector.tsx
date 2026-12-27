@@ -112,7 +112,7 @@ function Runtime({
     <>
       <div className={`mb-2 rounded-md border px-2.5 py-1.5 text-sm ${stateMeta.tone}`}>
         <div className="flex items-center justify-between gap-2">
-          <span className="font-semibold">{stateMeta.text}</span>
+          <span className="font-semibold">{d.gridBlackout ? '地区停电' : d.scheduledPowerCut ? '计划断电' : stateMeta.text}</span>
           <span className="text-xs opacity-80">第 {frame.tickNumber} 拍</span>
         </div>
         {tickState.kind === 'starved' && tickState.missingItemIds.length > 0 && (
@@ -131,7 +131,7 @@ function Runtime({
       </h3>
       <p className={d.powerStatus === 'out-of-power-range' ? 'warn' : 'good'}>
         {{
-          'out-of-power-range': '超出供电范围',
+          'out-of-power-range': d.gridBlackout ? '地区停电' : d.scheduledPowerCut ? '计划断电' : '超出供电范围',
           'in-power-range': '供电范围内',
           'no-power-needed': '无需供电',
         }[d.powerStatus] ?? '未知'}
@@ -459,6 +459,7 @@ function Config({ c, e, update, links, setLinks, inside, es, locate }: Props & {
           <summary>
             供电调试 <ChevronDown />
           </summary>
+          <p>仅切断本设备供电。恢复后仍需在供电范围内。</p>
           <label>
             断电时刻（秒）
             <input
@@ -480,7 +481,7 @@ function Config({ c, e, update, links, setLinks, inside, es, locate }: Props & {
             恢复时刻（秒）
             <input
               type="number"
-              min={Number(cfg.aicPowerOffAt ?? 0)}
+              min={Number(cfg.aicPowerOffAt ?? 0) + 0.25}
               max={536870911}
               step={0.25}
               placeholder="无"
@@ -720,7 +721,7 @@ export function Inspector(props: Props) {
       <div className="scroll inspector" key={frame && tab === 'run' ? 'runtime' : 'settings'}>
         {props.statistics && (
           <button className="primary" onClick={props.statistics}>
-            基地统计 · F10
+            基地统计
           </button>
         )}
         {frame && tab === 'run' ? (
@@ -843,7 +844,7 @@ export function Report({
       <p>需求功率　{frame.totalPowerDemand} kW</p>
       <h3>
         <Unplug />
-        供电范围外 <span>{outside.length}</span>
+        断电设备 <span>{outside.length}</span>
       </h3>
       {outside.map((k) => (
         <button key={k} onClick={() => locate(k)}>

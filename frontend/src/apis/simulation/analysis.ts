@@ -1,15 +1,19 @@
 import type { Blueprint, Catalog, Definition, Entity, Frame, Replay } from '../../api/model.ts'
 import { classifyDeviceTick, readSlotCapacity } from './deviceState.ts'
+import { faultMaterials, MaterialMeter, owner, type MaterialEvidence, type MaterialFlows } from './materialTrace.ts'
+export { owner } from './materialTrace.ts'
 
 type Counts = Record<string, number>
 export type FaultKind = 'power' | 'starved' | 'blocked'
-export type Fault = { tick: number; path: string[] }
+export type Fault = { tick: number; path: string[]; materials?: MaterialEvidence[] }
 export type MajorEventKind =
   | 'first-output'
   | 'warehouse-full'
   | 'warehouse-empty'
   | 'power-loss'
   | 'power-restore'
+  | 'grid-blackout'
+  | 'grid-backup'
   | 'block-start'
   | 'storage-full'
 
@@ -42,6 +46,18 @@ export type Performance = {
   producer: boolean
 }
 
+// Active and a fault can overlap on different channels of the same machine.
+export type MachineTicks = Pick<Performance, 'active' | 'power' | 'starved' | 'blocked'>
+type MachineSeries = Record<string, MachineTicks>
+
+function accumulateTicks(out: MachineSeries, id: string, ticks: MachineTicks, weight = 1) {
+  const row = (out[id] ??= { active: 0, power: 0, starved: 0, blocked: 0 })
+  row.active += ticks.active * weight
+  row.power += ticks.power * weight
+  row.starved += ticks.starved * weight
+  row.blocked += ticks.blocked * weight
+}
+
 export type TimeBucket = {
   startTick: number
   endTick: number
@@ -52,6 +68,8 @@ export type TimeBucket = {
   starvedMachines: number
   warehouseStock: Record<string, number>
   segmentMoves: Record<string, number>
+  machineTicks?: MachineSeries
+  stalledCells?: Counts
 }
 
 export type LogisticsSegment = {
@@ -63,6 +81,8 @@ export type LogisticsSegment = {
   avgLoadPct: number
   peakLoadPct: number
   bottleneckCellId: string
+  // A location is retained for navigation even if no prolonged dwell was observed.
+  stallTicks?: number
 }
 
 export type AreaSummary = {
@@ -79,6 +99,7 @@ export type AreaSummary = {
 }
 
 export type RunSummary = {
+  materialFlows?: MaterialFlows
   ticks: number
   rate: number
   machines: Record<string, Performance>
@@ -106,6 +127,8 @@ export type WindowWarehouseForecast = {
 }
 
 export type WindowSummary = {
+  estimated: boolean
+  machineTicks?: MachineSeries
   startTick: number
   endTick: number
   durationSeconds: number
@@ -120,7 +143,6 @@ export type WindowSummary = {
   warehouseForecast: Record<string, WindowWarehouseForecast>
 }
 
-export const owner = (slot: string) => slot.slice(7, slot.indexOf('/node:'))
 const counts = (): Counts => Object.create(null)
 function add(row: Counts, id: string, n: number) {
   row[id] = (row[id] ?? 0) + n
@@ -261,6 +283,13 @@ function olsWarehouseForecast(
   const r2 = ssTot > 1e-9 ? Math.max(0, Math.min(1, 1 - ssRes / ssTot)) : 1
   const netPerMin = slopePerSec * 60
 
+  if (durationSec < 60) {
+    return {
+      startCount, endCount, infinite: false, cap: w.cap, netPerMin, r2,
+      text: '观察不足 60 秒',
+    }
+  }
+
   if (Math.abs(netPerMin) < 1e-6) {
     return {
       startCount,
@@ -305,19 +334,72 @@ function olsWarehouseForecast(
   }
 }
 
+type Interval = { bucket: TimeBucket; ticks: number; fraction: number }
+
+// Keep a fixed 15-second span (or the entire shorter selection). A moving
+// average over piecewise constant buckets can peak at either edge of a bucket.
+function windowPeak(intervals: Interval[], segmentId: string, spanTicks: number) {
+  if (spanTicks <= 0) return 0
+  const edges = [0]
+  const prefix = [0]
+  for (const { bucket, ticks, fraction } of intervals) {
+    edges.push(edges.at(-1)! + ticks)
+    prefix.push(prefix.at(-1)! + (bucket.segmentMoves[segmentId] ?? 0) * fraction)
+  }
+  let max = 0
+  let left = 0
+  let right = 0
+  const cumulative = (x: number, i: number) =>
+    prefix[i] + ((prefix[i + 1] - prefix[i]) * (x - edges[i])) / (edges[i + 1] - edges[i])
+  for (let i = 0; i < edges.length; i++) {
+    const start = edges[i] - spanTicks
+    const end = edges[i] + spanTicks
+    if (start >= 0) {
+      while (edges[left + 1] < start) left++
+      max = Math.max(max, prefix[i] - cumulative(start, left))
+    }
+    if (end <= edges.at(-1)!) {
+      while (edges[right + 1] < end) right++
+      max = Math.max(max, cumulative(end, right) - prefix[i])
+    }
+  }
+  return max
+}
+
+function loadPercent(amount: number, seconds: number, capacity: number) {
+  return seconds > 0 && capacity > 0
+    ? Math.min(100, Number(((6000 * amount) / (seconds * capacity)).toFixed(2)))
+    : 0
+}
+
+function hottestCell(seg: LogisticsSegment, stalled: Counts) {
+  let stallTicks = 0
+  let bottleneckCellId = seg.cells[0]
+  for (const id of seg.cells) {
+    if (stalled[id] > 0 && stalled[id] >= stallTicks) {
+      stallTicks = stalled[id]
+      bottleneckCellId = id
+    }
+  }
+  return { stallTicks, bottleneckCellId }
+}
+
 export function computeWindowSummary(
   summary: RunSummary,
   startSec: number,
   endSec: number,
 ): WindowSummary {
   const rate = summary.rate || 4
-  const loSec = Math.max(0, Math.min(startSec, endSec))
-  const hiSec = Math.min(summary.ticks / rate, Math.max(startSec, endSec))
-  const startTick = Math.max(0, Math.round(loSec * rate))
-  const endTick = Math.min(summary.ticks, Math.max(startTick, Math.round(hiSec * rate)))
+  const clamp = (sec: number) => Math.min(summary.ticks, Math.max(0, Math.round(sec * rate)))
+  const startTick = clamp(Math.min(startSec, endSec))
+  const endTick = clamp(Math.max(startSec, endSec))
   const durationSeconds = Math.max(0, (endTick - startTick) / rate)
 
-  const isFullRun = startTick <= 1 && endTick >= summary.ticks
+  const isFullRun = startTick === 0 && endTick === summary.ticks
+  const intervals: Interval[] = []
+  const machineTicks: MachineSeries = Object.create(null)
+  const stalled = counts()
+  let estimated = false
   const produced = counts()
   const consumed = counts()
   const segMoves = counts()
@@ -327,7 +409,8 @@ export function computeWindowSummary(
   let totalOverlapTicks = 0
 
   for (const b of summary.buckets ?? []) {
-    const ovStart = Math.max(b.startTick, Math.max(1, startTick))
+    // A tick represents production during (t-1,t]. Adjacent windows never share a tick.
+    const ovStart = Math.max(b.startTick, startTick + 1)
     const ovEnd = Math.min(b.endTick, endTick)
     if (ovEnd < ovStart) continue
     const ovTicks = ovEnd - ovStart + 1
@@ -338,18 +421,27 @@ export function computeWindowSummary(
     weightedBlocked += b.blockedMachines * ovTicks
     weightedStarved += b.starvedMachines * ovTicks
     if (!isFullRun) {
+      intervals.push({ bucket: b, ticks: ovTicks, fraction: frac })
+      if (ovTicks !== bTicks) estimated = true
       for (const [k, v] of Object.entries(b.produced)) add(produced, k, v * frac)
       for (const [k, v] of Object.entries(b.consumed)) add(consumed, k, v * frac)
+      for (const [k, v] of Object.entries(b.segmentMoves)) add(segMoves, k, v * frac)
+      for (const [k, v] of Object.entries(b.stalledCells ?? {})) add(stalled, k, v * frac)
+      for (const [k, v] of Object.entries(b.machineTicks ?? {})) accumulateTicks(machineTicks, k, v, frac)
     }
-    for (const [k, v] of Object.entries(b.segmentMoves)) add(segMoves, k, v * frac)
   }
 
   if (isFullRun) {
     for (const [k, v] of Object.entries(summary.produced)) produced[k] = v
     for (const [k, v] of Object.entries(summary.consumed)) consumed[k] = v
-  } else {
-    for (const k of Object.keys(produced)) produced[k] = Math.round(produced[k] * 100) / 100
-    for (const k of Object.keys(consumed)) consumed[k] = Math.round(consumed[k] * 100) / 100
+    for (const [id, m] of Object.entries(summary.machines ?? {})) {
+      if (m.producer || m.powered || m.power || m.active || m.starved || m.blocked) {
+        accumulateTicks(machineTicks, id, m)
+      }
+    }
+  } else if (totalOverlapTicks !== endTick - startTick) {
+    // Legacy server summaries do not contain time bins.
+    estimated = true
   }
 
   const netPerMin: Record<string, number> = Object.create(null)
@@ -360,51 +452,59 @@ export function computeWindowSummary(
   }
 
   const denom = Math.max(1, totalOverlapTicks)
-  const avgPowerKw = totalOverlapTicks > 0 ? weightedPower / denom : 0
+  const avgPowerKw = totalOverlapTicks > 0 ? weightedPower / denom :
+    isFullRun && durationSeconds > 0 ? (3600 * summary.energy) / durationSeconds : 0
   const energyKwh = isFullRun ? summary.energy : (avgPowerKw * durationSeconds) / 3600
   const avgBlockedMachines = totalOverlapTicks > 0 ? weightedBlocked / denom : 0
   const avgStarvedMachines = totalOverlapTicks > 0 ? weightedStarved / denom : 0
 
   const segments: LogisticsSegment[] = (summary.segments ?? []).map((seg) => {
     if (isFullRun) return seg
-    const moved = Math.round(segMoves[seg.id] ?? 0)
-    const avgLoadPct =
-      durationSeconds > 0 && seg.capacityPerMin > 0
-        ? Math.min(100, Number(((100 * moved * 60) / (durationSeconds * seg.capacityPerMin)).toFixed(2)))
-        : 0
+    const moved = segMoves[seg.id] ?? 0
+    const span = Math.min(Math.max(1, Math.round(rate * 15)), totalOverlapTicks)
+    const peak = windowPeak(intervals, seg.id, span)
     return {
       ...seg,
+      ...hottestCell(seg, stalled),
       totalMoved: moved,
-      avgLoadPct,
+      avgLoadPct: loadPercent(moved, durationSeconds, seg.capacityPerMin),
+      peakLoadPct: loadPercent(peak, span / rate, seg.capacityPerMin),
     }
   })
 
   const warehouseForecast: Record<string, WindowWarehouseForecast> = Object.create(null)
   for (const [itemId, w] of Object.entries(summary.warehouse)) {
-    const pts: Array<{ t: number; y: number }> = []
+    // Include the exact initial/final stocks. Interpolate only window endpoints
+    // between samples, so the full-run end can never replace a selection's end.
+    const samples = new Map<number, number>()
     for (const h of summary.warehouseHistory ?? []) {
-      if (h.tick >= startTick && h.tick <= endTick && Object.hasOwn(h.stock, itemId)) {
-        pts.push({ t: h.tick / rate, y: h.stock[itemId] })
-      }
+      samples.set(h.tick, h.stock[itemId] ?? 0)
     }
     for (const b of summary.buckets ?? []) {
-      if (b.endTick >= startTick && b.endTick <= endTick && Object.hasOwn(b.warehouseStock, itemId)) {
-        pts.push({ t: b.endTick / rate, y: b.warehouseStock[itemId] })
-      }
+      samples.set(b.endTick, b.warehouseStock[itemId] ?? 0)
     }
-    pts.sort((a, b) => a.t - b.t)
-    const dedup: Array<{ t: number; y: number }> = []
-    for (const p of pts) {
-      if (!dedup.length || Math.abs(dedup.at(-1)!.t - p.t) > 1e-6) dedup.push(p)
-      else dedup[dedup.length - 1] = p
+    samples.set(0, w.start)
+    samples.set(summary.ticks, w.count)
+    const ticks = [...samples.keys()].sort((a, b) => a - b)
+    const at = (tick: number) => {
+      if (samples.has(tick)) return samples.get(tick)!
+      const hi = ticks.findIndex((t) => t > tick)
+      const prev = ticks[hi - 1]
+      const next = ticks[hi]
+      if (!w.infinite) estimated = true
+      return samples.get(prev)! + ((samples.get(next)! - samples.get(prev)!) * (tick - prev)) / (next - prev)
     }
-    if (dedup.length === 0 && startTick === 0) {
-      dedup.push({ t: 0, y: w.start }, { t: summary.ticks / rate, y: w.count })
+    const points = [{ t: startTick / rate, y: at(startTick) }]
+    for (const tick of ticks) {
+      if (tick > startTick && tick < endTick) points.push({ t: tick / rate, y: samples.get(tick)! })
     }
-    warehouseForecast[itemId] = olsWarehouseForecast(w, dedup, durationSeconds)
+    if (endTick !== startTick) points.push({ t: endTick / rate, y: at(endTick) })
+    warehouseForecast[itemId] = olsWarehouseForecast(w, points, durationSeconds)
   }
 
   return {
+    estimated,
+    machineTicks: Object.keys(machineTicks).length > 0 ? machineTicks : undefined,
     startTick,
     endTick,
     durationSeconds,
@@ -445,6 +545,7 @@ export function normalizeRunSummary(raw: Record<string, unknown>): RunSummary {
     ticks,
     rate,
     machines: (raw.machines as Record<string, Performance>) ?? Object.create(null),
+    materialFlows: raw.materialFlows as MaterialFlows | undefined,
     produced: (raw.produced as Counts) ?? counts(),
     consumed: (raw.consumed as Counts) ?? counts(),
     energy: Number(raw.energy ?? 0),
@@ -482,6 +583,8 @@ type GasPumpVentMeta = {
 
 const MAX_EVENTS = 200
 const MAX_BUCKETS = 240
+// Bound the number of per-machine records crossing the Worker boundary on large maps.
+const MAX_BUCKET_CELLS = 120_000
 const LOW_PRIORITY_KINDS = new Set<MajorEventKind>(['block-start', 'storage-full'])
 
 function buildLogisticsSegments(
@@ -562,7 +665,8 @@ function buildLogisticsSegments(
       totalMoved: 0,
       avgLoadPct: 0,
       peakLoadPct: 0,
-      bottleneckCellId: cells[cells.length - 1],
+      bottleneckCellId: cells[0],
+      stallTicks: 0,
     })
     for (const cellId of cells) {
       transportCells.set(cellId, {
@@ -592,6 +696,7 @@ function buildLogisticsSegments(
 
 export class Meter {
   readonly summary: RunSummary
+  private readonly materialMeter = new MaterialMeter()
   private readonly catalog: Catalog
   private readonly supply: Record<string, string[]> = Object.create(null)
   private readonly demand: Record<string, string[]> = Object.create(null)
@@ -619,18 +724,25 @@ export class Meter {
   private readonly openPowerLossByEntity = new Map<string, { ev: MajorEvent; remaining: { n: number } }>()
   private powerLossOccurrences = 0
   private powerRestoreOccurrences = 0
+  private activeGridBlackout: MajorEvent | null = null
+  private gridBlackoutOccurrences = 0
+  private activeGridBackup: MajorEvent | null = null
+  private gridBackupOccurrences = 0
   private sampleStride = 4
   private bucketTicks: number
+  private readonly maxBuckets: number
   private readonly entityAreaKey = new Map<string, string>()
   private readonly transportCells: Map<string, TransportCellMeta>
   private readonly moveWindows = new Map<string, SlidingMoveWindow>()
-  private readonly stalledTicks = new Map<string, number>()
-  private readonly bucketCellMoves = new Map<string, number>()
+  private readonly stalledTicks = counts()
+  private readonly occupiedSince = new Map<string, number>()
   private readonly prevGasPumpCount = new Map<string, number>()
 
   constructor(doc: Blueprint, c: Catalog, links: Replay['links'], rate: number) {
     this.catalog = c
     this.bucketTicks = Math.max(1, Math.round(rate || 4))
+    const budget = MAX_BUCKET_CELLS / Math.max(1, doc.entityOrder.length)
+    this.maxBuckets = Math.max(12, Math.min(MAX_BUCKETS, Math.floor(budget / 2) * 2))
     const machines: RunSummary['machines'] = Object.create(null)
     const { segments, transportCells } = buildLogisticsSegments(doc, c, links)
     this.transportCells = transportCells
@@ -655,6 +767,7 @@ export class Meter {
     }
 
     this.summary = {
+      materialFlows: this.materialMeter.data,
       ticks: 0,
       rate,
       machines,
@@ -752,28 +865,19 @@ export class Meter {
     return this.defaultWarehouseCap
   }
 
+  // A topology hint only. Never choose an arbitrary branch or walk through
+  // processing/storage to a different recipe. Measured flows use materialTrace.
   private trace(id: string, kind: FaultKind, f: Frame) {
     const edges = kind === 'blocked' ? this.demand : this.supply
-    const seen = new Set([id]),
-      queue = [[id]]
-    let path = queue[0]
+    const path = [id]
     if (kind === 'power') return path
-    for (let i = 0; i < queue.length && i < 2048; i++) {
-      const branch = queue[i]
-      for (const next of edges[branch.at(-1)!] ?? []) {
-        if (seen.has(next)) continue
-        seen.add(next)
-        const d = f.devices[next]
-        if (!d) continue
-        const step = [...branch, next]
-        const blocked = Object.values(d.channelRecipes).some((ch) => ch?.state === 'waiting-output')
-        const stock = d.slotItems.some((s) => s.count > 0)
-        if (d.powerStatus === 'out-of-power-range' || blocked) return step
-        if ((kind === 'blocked') === stock || step.length === 2) {
-          if (step.length > path.length) path = step
-          if (step.length < 128) queue.push(step)
-        }
-      }
+    while (path.length < 128) {
+      const choices = new Set(edges[path.at(-1)!])
+      if (choices.size !== 1) break
+      const [next] = choices
+      if (!f.devices[next] || path.includes(next)) break
+      path.push(next)
+      if (!this.transportCells.has(next)) break
     }
     return path
   }
@@ -796,14 +900,12 @@ export class Meter {
     this.summary.droppedEventsCount++
   }
 
-  private getOrCreateBucket(tick: number): { bucket: TimeBucket; isNew: boolean } {
+  private getOrCreateBucket(tick: number): TimeBucket {
     const buckets = this.summary.buckets
-    const startTick = Math.floor((tick - 1) / this.bucketTicks) * this.bucketTicks + 1
+    let startTick = Math.floor((tick - 1) / this.bucketTicks) * this.bucketTicks + 1
     const last = buckets.at(-1)
-    if (last && last.startTick === startTick) {
-      return { bucket: last, isNew: false }
-    }
-    if (buckets.length >= MAX_BUCKETS) {
+    if (last && last.startTick === startTick) return last
+    if (buckets.length >= this.maxBuckets) {
       const merged: TimeBucket[] = []
       for (let i = 0; i < buckets.length; i += 2) {
         const a = buckets[i]
@@ -815,6 +917,9 @@ export class Meter {
         const nA = Math.max(1, a.endTick - a.startTick + 1)
         const nB = Math.max(1, b.endTick - b.startTick + 1)
         const nTot = nA + nB
+        const machineTicks: MachineSeries = Object.create(null)
+        for (const [id, row] of Object.entries(a.machineTicks ?? {})) accumulateTicks(machineTicks, id, row)
+        for (const [id, row] of Object.entries(b.machineTicks ?? {})) accumulateTicks(machineTicks, id, row)
         merged.push({
           startTick: a.startTick,
           endTick: b.endTick,
@@ -825,28 +930,13 @@ export class Meter {
           starvedMachines: (a.starvedMachines * nA + b.starvedMachines * nB) / nTot,
           warehouseStock: { ...b.warehouseStock },
           segmentMoves: mergeCounts(a.segmentMoves, b.segmentMoves),
+          stalledCells: mergeCounts(a.stalledCells ?? {}, b.stalledCells ?? {}),
+          machineTicks,
         })
       }
       this.summary.buckets = merged
       this.bucketTicks *= 2
-      const nextStart = Math.floor((tick - 1) / this.bucketTicks) * this.bucketTicks + 1
-      const tail = merged.at(-1)
-      if (tail && tail.startTick === nextStart) {
-        return { bucket: tail, isNew: false }
-      }
-      const created: TimeBucket = {
-        startTick: nextStart,
-        endTick: tick,
-        produced: counts(),
-        consumed: counts(),
-        powerKw: 0,
-        blockedMachines: 0,
-        starvedMachines: 0,
-        warehouseStock: Object.create(null),
-        segmentMoves: Object.create(null),
-      }
-      this.summary.buckets.push(created)
-      return { bucket: created, isNew: true }
+      startTick = Math.floor((tick - 1) / this.bucketTicks) * this.bucketTicks + 1
     }
     const created: TimeBucket = {
       startTick,
@@ -858,9 +948,11 @@ export class Meter {
       starvedMachines: 0,
       warehouseStock: Object.create(null),
       segmentMoves: Object.create(null),
+      machineTicks: Object.create(null),
+      stalledCells: counts(),
     }
-    buckets.push(created)
-    return { bucket: created, isNew: true }
+    this.summary.buckets.push(created)
+    return created
   }
 
   private refreshSegments(tick: number) {
@@ -871,40 +963,11 @@ export class Meter {
     const effectiveWindowSec = Math.min(tick, windowTicks) / rate
 
     for (const seg of s.segments) {
-      let maxMoved = 0
-      let maxWindow = 0
-      let maxStalled = -1
-      let bottleneck = seg.cells[seg.cells.length - 1]
-      let topMover = seg.cells[0]
-
-      for (const cellId of seg.cells) {
-        const moved = s.machines[cellId]?.transport ?? 0
-        if (moved >= maxMoved) {
-          if (moved > maxMoved) topMover = cellId
-          maxMoved = moved
-        }
-        const win = this.moveWindows.get(cellId)
-        if (win && win.maxSum > maxWindow) maxWindow = win.maxSum
-        const stalled = this.stalledTicks.get(cellId) ?? 0
-        if (stalled > 0 && stalled >= maxStalled) {
-          maxStalled = stalled
-          bottleneck = cellId
-        }
-      }
-
-      seg.totalMoved = maxMoved
-      seg.bottleneckCellId = maxStalled > 0 ? bottleneck : topMover
-      seg.avgLoadPct =
-        durationSec > 0 && seg.capacityPerMin > 0
-          ? Math.min(100, Number(((100 * maxMoved * 60) / (durationSec * seg.capacityPerMin)).toFixed(2)))
-          : 0
-      seg.peakLoadPct =
-        effectiveWindowSec > 0 && seg.capacityPerMin > 0
-          ? Math.min(
-              100,
-              Number(((100 * maxWindow * 60) / (effectiveWindowSec * seg.capacityPerMin)).toFixed(2)),
-            )
-          : 0
+      const head = seg.cells[0]
+      seg.totalMoved = s.machines[head]?.transport ?? 0
+      Object.assign(seg, hottestCell(seg, this.stalledTicks))
+      seg.avgLoadPct = loadPercent(seg.totalMoved, durationSec, seg.capacityPerMin)
+      seg.peakLoadPct = loadPercent(this.moveWindows.get(head)?.maxSum ?? 0, effectiveWindowSec, seg.capacityPerMin)
     }
   }
 
@@ -1011,8 +1074,7 @@ export class Meter {
       return
     }
 
-    const { bucket, isNew } = this.getOrCreateBucket(t)
-    if (isNew) this.bucketCellMoves.clear()
+    const bucket = this.getOrCreateBucket(t)
     const prevTicksInBucket = Math.max(0, t - bucket.startTick)
     bucket.endTick = t
 
@@ -1022,12 +1084,16 @@ export class Meter {
 
     for (const transfer of f.transfers) {
       const srcId = owner(transfer.sourceSlotId)
+      this.materialMeter.push(transfer, t, srcId)
       const m = s.machines[srcId]
       if (m) m.transport += transfer.amount
       movedOutOnTick.set(srcId, (movedOutOnTick.get(srcId) ?? 0) + transfer.amount)
 
       const cellMeta = this.transportCells.get(srcId)
-      if (cellMeta) {
+      // Always use the same cross-section. Taking the busiest cell in each
+      // bucket can count a single travelling item once per bucket.
+      const seg = cellMeta && s.segments[cellMeta.segmentIndex]
+      if (seg && seg.cells[0] === srcId) {
         let win = this.moveWindows.get(srcId)
         if (!win) {
           win = { entries: [], head: 0, sum: 0, maxSum: 0 }
@@ -1045,20 +1111,22 @@ export class Meter {
         win.sum += transfer.amount
         if (win.sum > win.maxSum) win.maxSum = win.sum
 
-        const cellBucketTotal = (this.bucketCellMoves.get(srcId) ?? 0) + transfer.amount
-        this.bucketCellMoves.set(srcId, cellBucketTotal)
-        const seg = s.segments[cellMeta.segmentIndex]
-        if (seg && cellBucketTotal > (bucket.segmentMoves[seg.id] ?? 0)) {
-          bucket.segmentMoves[seg.id] = cellBucketTotal
-        }
+        add(bucket.segmentMoves, seg.id, transfer.amount)
       }
     }
 
-    for (const cellId of this.transportCells.keys()) {
-      if (movedOutOnTick.has(cellId)) continue
+    for (const [cellId, meta] of this.transportCells) {
       const snap = f.devices[cellId]
-      if (snap?.slotItems.some((sl) => sl.count > 0)) {
-        this.stalledTicks.set(cellId, (this.stalledTicks.get(cellId) ?? 0) + 1)
+      if (!snap?.slotItems.some((sl) => sl.count > 0)) {
+        this.occupiedSince.delete(cellId)
+        continue
+      }
+      const since = this.occupiedSince.get(cellId)
+      if (since === undefined || movedOutOnTick.has(cellId)) {
+        this.occupiedSince.set(cellId, t)
+      } else if (t - since >= Math.ceil((60 * rate) / meta.capacityPerMin)) {
+        add(this.stalledTicks, cellId, 1)
+        add(bucket.stalledCells!, cellId, 1)
       }
     }
 
@@ -1101,6 +1169,7 @@ export class Meter {
 
       const tickState = classifyDeviceTick(def, d, this.catalog, t, entity.config)
       const off = tickState.kind === 'power'
+      const mt = (bucket.machineTicks![id] ??= { active: 0, power: 0, blocked: 0, starved: 0 })
 
       if (off && !this.prevPowerOff.has(id)) {
         this.prevPowerOff.add(id)
@@ -1143,12 +1212,14 @@ export class Meter {
         }
         if (!off && gasPump.ratePerMin > 0 && curCount < gasPump.slotCapacity) {
           m.active++
+          mt.active++
           if (area) area.activeTicks++
         }
       } else {
         const running = Object.values(d.channelRecipes).some((ch) => ch?.isProgressing)
         if (running && !off) {
           m.active++
+          mt.active++
           if (area) area.activeTicks++
         }
       }
@@ -1160,6 +1231,7 @@ export class Meter {
 
       if (kind) {
         m[kind]++
+        mt[kind]++
         if (kind === 'blocked') {
           tickBlockedMachines++
           if (area) area.blockedTicks++
@@ -1170,11 +1242,17 @@ export class Meter {
           area.powerFaultTicks++
         }
 
-        m.faults[kind] ??= { tick: t, path: this.trace(id, kind, f) }
-        if (kind === 'blocked' && !this.activeBlock.has(id)) {
+        const first = !m.faults[kind]
+        const newBlock = kind === 'blocked' && !this.activeBlock.has(id)
+        const materials = first || newBlock
+          ? faultMaterials(def, entity, d, this.catalog, kind, tickState.missingItemIds)
+          : undefined
+        m.faults[kind] ??= { tick: t, path: this.trace(id, kind, f), materials }
+        if (newBlock) {
           const occ = (this.blockOccurrences.get(id) ?? 0) + 1
           this.blockOccurrences.set(id, occ)
-          const mainItem = d.slotItems.find((sl) => sl.count > 0 && sl.itemType)?.itemType ?? undefined
+          const outputs = materials?.filter(x => x.basis === 'waiting-output') ?? []
+          const mainItem = outputs.length === 1 ? outputs[0].itemId : gasPump?.itemId
           const ev: MajorEvent = {
             tick: t,
             kind: 'block-start',
@@ -1238,6 +1316,44 @@ export class Meter {
         count: restoredCount,
         occurrences: this.powerRestoreOccurrences,
       })
+    }
+
+    const grid = f.grid
+    if (grid) {
+      const deficit = Math.max(0, Math.round(grid.load - grid.supply))
+      if (grid.blackout) {
+        if (!this.activeGridBlackout) {
+          this.gridBlackoutOccurrences++
+          const ev: MajorEvent = {
+            tick: t,
+            kind: 'grid-blackout',
+            count: deficit,
+            occurrences: this.gridBlackoutOccurrences,
+          }
+          this.recordEvent(ev)
+          this.activeGridBlackout = ev
+        }
+      } else if (this.activeGridBlackout) {
+        this.activeGridBlackout.endTick = t
+        this.activeGridBlackout = null
+      }
+
+      if (grid.backupSeconds > 0 && !grid.blackout) {
+        if (!this.activeGridBackup) {
+          this.gridBackupOccurrences++
+          const ev: MajorEvent = {
+            tick: t,
+            kind: 'grid-backup',
+            count: deficit,
+            occurrences: this.gridBackupOccurrences,
+          }
+          this.recordEvent(ev)
+          this.activeGridBackup = ev
+        }
+      } else if (this.activeGridBackup) {
+        this.activeGridBackup.endTick = t
+        this.activeGridBackup = null
+      }
     }
 
     const nextTicksInBucket = prevTicksInBucket + 1

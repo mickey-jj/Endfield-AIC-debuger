@@ -158,6 +158,10 @@ export class ReplayIndustrialMessage {
             .parse(schedule)
           return parsed.filter((t) => t.atMs <= seconds * 1000).map((t) => ({ ...t, device }))
         }
+        if (!Number.isFinite(off) || off < 0 ||
+            (typeof on === 'number' && (!Number.isFinite(on) || Math.round(on * 1000) <= Math.round(off * 1000)))) {
+          throw Error(`设备 ${device} 的断电时刻须非负，恢复时刻须晚于断电时刻`)
+        }
         return [
           { device, atMs: Math.round(off * 1000), powered: false },
           ...(typeof on === 'number' ? [{ device, atMs: Math.round(on * 1000), powered: true }] : []),

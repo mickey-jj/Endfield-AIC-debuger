@@ -7,6 +7,7 @@ import org.http4s.HttpRoutes
 import org.http4s.dsl.io.*
 import org.http4s.ember.server.EmberServerBuilder
 import org.http4s.implicits.*
+import services.analysis.routes.AnalysisRoutes
 import services.blueprint.routes.BlueprintRoutes
 import services.presets.routes.PresetRoutes
 import services.registry.api.Registry
@@ -28,7 +29,7 @@ object Main extends IOApp.Simple:
       web <- IO.delay(sys.env.getOrElse("AIC_WEB_ROOT", "dist"))
       routes = HttpRoutes.of[IO] { case GET -> Root / "health" => Ok(catalog.version) } <+>
         RegistryRoutes(catalog) <+> BlueprintRoutes(catalog) <+> SimulationRoutes(catalog) <+>
-        SelectionRoutes(catalog) <+> PresetRoutes(catalog) <+> WorkspaceRoutes(catalog) <+>
+        AnalysisRoutes() <+> SelectionRoutes(catalog) <+> PresetRoutes(catalog) <+> WorkspaceRoutes(catalog) <+>
         ShoudunRoutes(catalog) <+> WorkbenchRoutes(web)
       _ <- EmberServerBuilder.default[IO].withHost(ipv4"127.0.0.1").withPort(port)
         .withHttpApp(routes.orNotFound).build.use(_ => IO.never[Unit])

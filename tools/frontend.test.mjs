@@ -232,3 +232,32 @@ test('Conveyor and pipe can reverse straight or curved cells in place while reta
     )
   }
 })
+
+import { builtinBlueprintGroups } from '../frontend/src/pages/workbench/blueprints.ts'
+import { wulingCodes } from '../frontend/src/pages/workbench/wulingCodes.ts'
+test('武陵各组仅收录同一作者当期图纸', () => {
+  const library = read('godot/industrial/blueprints/index.json').folders.flatMap(f => f.blueprints).map(id => {
+    const {name, baseId} = read('godot/industrial/blueprints/' + id + '.json')
+    return {name, baseId, url:id}
+  })
+  const groups = builtinBlueprintGroups({library})
+  assert.equal(groups.length, 2)
+  for (const group of groups) {
+    const author = group.id === 'builtin-bio-wuling' ? 'Bio-Hazard' : 'MR流星飞'
+    assert.ok(group.sources.every(s => s.label.startsWith(author)))
+  }
+  assert.equal(groups.find(g => g.id === 'builtin-bio-wuling').sources.length, 5)
+  assert.equal(groups.find(g => g.id === 'builtin-mr-wuling').sources.length, 3)
+  assert.equal(builtinBlueprintGroups({library:library.filter(e => !e.name.includes('旧水坝'))})
+    .some(g => g.id.endsWith('-mixed')), false)
+  assert.equal(new Set(wulingCodes.map(([,code]) => code)).size, 17)
+})
+
+import { mrNovember, mrDecember } from '../frontend/src/pages/workbench/wulingCodes.ts'
+test('流星飞两版分享码独立，首墩和景玉谷仅出现在十一月清单', () => {
+  assert.equal(mrNovember.length, 14)
+  assert.equal(mrDecember.length, 12)
+  const extra = ([name]) => /首墩|景玉谷/.test(name)
+  assert.equal(mrNovember.filter(extra).length, 3)
+  assert.equal(mrDecember.filter(extra).length, 0)
+})

@@ -632,7 +632,7 @@ export function Interior({ c, e, frame, close, update, mode, settings }: Props) 
             ? read.elapsedSimulationSeconds +
               ' s　' +
               (power === 'out-of-power-range'
-                ? '超出供电范围'
+                ? (snap?.gridBlackout ? '地区停电' : snap?.scheduledPowerCut ? '计划断电' : '超出供电范围')
                 : power === 'in-power-range'
                   ? '供电范围内'
                   : power === 'no-power-needed'

@@ -169,6 +169,32 @@ export function formatMajorEvents(
             (ev.occurrences && ev.occurrences > 1 ? ` · 第 ${ev.occurrences} 次恢复` : ''),
           entityId: ev.entityId,
         }
+      case 'grid-blackout':
+        return {
+          tick: ev.tick,
+          endTick: ev.endTick,
+          occurrences: ev.occurrences,
+          seconds,
+          level: 'critical',
+          badge: '地区停电',
+          title: '地区电网停电',
+          detail:
+            (ev.count ? `供电缺口 ${ev.count} kW，核心存电归零，全网设备停机` : '核心存电归零，全网设备停机') +
+            span,
+        }
+      case 'grid-backup':
+        return {
+          tick: ev.tick,
+          endTick: ev.endTick,
+          occurrences: ev.occurrences,
+          seconds,
+          level: 'warn',
+          badge: '备用供电',
+          title: '启用地区备用电源',
+          detail:
+            (ev.count ? `发电不足（缺口 ${ev.count} kW），核心存电耗尽后切换备用电源` : '核心存电耗尽，已切换备用电源') +
+            span,
+        }
       case 'first-output':
         return {
           tick: ev.tick,

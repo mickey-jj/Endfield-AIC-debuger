@@ -100,6 +100,8 @@ export function Analysis({
   const [windowRange, setWindowRange] = useState<[number, number] | null>(null)
   const [chartMode, setChartMode] = useState<'produced' | 'warehouse'>('produced')
   const [selectedSegId, setSelectedSegId] = useState<string | null>(null)
+  const [eventQuery, setEventQuery] = useState('')
+  const [eventBadgeFilter, setEventBadgeFilter] = useState('')
 
   const rate = s.rate || 4
   const fullDuration = s.ticks / rate
@@ -777,10 +779,44 @@ export function Analysis({
         </div>
       )}
 
-      {tab === '大事' && (
+      {tab === '大事' && (() => {
+        const q = (eventQuery || filter).trim().toLowerCase()
+        const badges = Array.from(new Set(events.map((e) => e.badge)))
+        const visibleEvents = events.filter((ev) => {
+          if (eventBadgeFilter && ev.badge !== eventBadgeFilter) return false
+          if (!q) return true
+          return [ev.badge, ev.title, ev.detail, ev.entityId].join(' ').toLowerCase().includes(q)
+        })
+        return (
         <>
-          <p className="text-xs text-slate-400">记录爆仓、断供、首堵、断电恢复区间与首产等重大事件。</p>
-          {events.slice(0, limit).map((ev, i) => (
+          <p className="text-xs text-slate-400">记录地区停电、备用供电、爆仓、断供、满箱、首堵与首产等重大事件。</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              type="search"
+              aria-label="搜索重大事件"
+              placeholder="搜索事件、设备、物料或坐标"
+              value={eventQuery}
+              onChange={(e) => setEventQuery(e.target.value)}
+              className="min-w-[180px] flex-1 rounded border border-slate-600/80 bg-slate-900/80 px-2.5 py-1 text-xs text-slate-100 placeholder:text-slate-500"
+            />
+            <select
+              aria-label="筛选事件类型"
+              value={eventBadgeFilter}
+              onChange={(e) => setEventBadgeFilter(e.target.value)}
+              className="rounded border border-slate-600/80 bg-slate-900/80 px-2 py-1 text-xs text-slate-100"
+            >
+              <option value="">全部类型（{events.length}）</option>
+              {badges.map((b) => (
+                <option key={b} value={b}>{b}</option>
+              ))}
+            </select>
+          </div>
+          {!visibleEvents.length && (
+            <p className="rounded border border-slate-700/60 bg-slate-900/50 px-3 py-2 text-xs text-slate-400">
+              没有匹配的事件记录
+            </p>
+          )}
+          {visibleEvents.slice(0, limit).map((ev, i) => (
             <div className={'blockrow eventRow ' + ev.level} key={ev.tick + '-' + ev.badge + '-' + i}>
               <div className="row justify-between">
                 <span className={'eventBadge ' + ev.level}>{ev.badge}</span>
@@ -828,7 +864,8 @@ export function Analysis({
             </>
           )}
         </>
-      )}
+        )
+      })()}
 
       {tab === '产能' &&
         producers.slice(0, limit).map(([id, m]) => {
@@ -886,7 +923,7 @@ export function Analysis({
 
       {tab === '故障' && (
         <>
-          <p className="text-xs text-slate-400">按影响权重排序，点击诊断卡片高亮因果链路并跳至首发拍。</p>
+          <p className="text-xs text-slate-400">按影响权重排序，点击诊断卡片高亮关联路径并跳至首发拍。</p>
           {faults.slice(0, limit).map((f) => (
             <div className="blockrow" key={f.id + f.kind}>
               <button
@@ -963,7 +1000,7 @@ export function Analysis({
                         onHighlightSegment?.({
                           id: seg.id,
                           cells: seg.cells,
-                          bottleneckCellId: seg.bottleneckCellId,
+                          bottleneckCellId: seg.stallTicks ? seg.bottleneckCellId : undefined,
                         })
                         locate(seg.bottleneckCellId || seg.cells[0])
                       }}
@@ -972,7 +1009,7 @@ export function Analysis({
                         <span className="font-medium text-slate-100">
                           {seg.pipe ? '管道干线' : '传送带干线'} · {seg.cells.length} 格
                         </span>
-                        <span className="text-[11px] text-slate-400">瓶颈 {seg.bottleneckCellId}</span>
+                        <span className="text-[11px] text-slate-400">{seg.stallTicks ? '疑似受阻 ' + seg.bottleneckCellId : '入口 ' + seg.cells[0]}</span>
                       </div>
                       <p className={seg.peakLoadPct >= 95 ? 'warn' : 'text-xs text-slate-300'}>
                         {fmt(avgRate)} / {fmt(seg.capacityPerMin)} 每分 · 均值 {fmt(seg.avgLoadPct, 1)}% · 峰值{' '}
@@ -1016,7 +1053,7 @@ export function Analysis({
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 font-medium">
                     <img width="18" height="18" alt="" src={icon(c, id)} />
-                    {label(c, id)} × {w.count}
+                    {label(c, id)} × {fmt(wf?.endCount ?? w.count)}
                     {w.cap !== undefined && !w.infinite && (
                       <span className="text-[11px] text-slate-400">/ {w.cap}</span>
                     )}

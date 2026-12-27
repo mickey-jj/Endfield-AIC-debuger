@@ -6,7 +6,7 @@ import fs2.Stream
 import io.circe.Json
 import io.circe.syntax.*
 import java.sql.Connection
-import services.simulation.dense.{DenseNativeRunAssembly, DenseSimulation}
+import services.simulation.dense.{DenseGrid, DenseNativeRunAssembly, DenseSimulation}
 import services.simulation.objects.apiTypes.ReplayRequest
 import services.system.api.APIMessage
 
@@ -60,12 +60,13 @@ final case class ReplayIndustrialMessage(request: ReplayRequest) extends APIMess
       else if request.seconds < 1 || request.seconds.toLong * catalog.hcursor.get[Int]("standardTickRate").getOrElse(4) >= Int.MaxValue then emit(reject("时长须为正整数，且总拍数须小于 2147483647。"))
       else if changes.exists(c => !ids.contains(c.device) || c.powered.isEmpty || c.active.nonEmpty ||
           c.atMs < 0 || c.atMs > request.seconds.toLong * 1000L) then emit(reject("供电计划包含无效设备、时刻或状态。"))
-      else DenseNativeRunAssembly.assemble(catalog, request.blueprint, request.strictBase.contains(true)).flatMap(checkStorage(_, catalog)) match
+      else DenseNativeRunAssembly.assemble(catalog, request.blueprint, request.strictBase.contains(true)).flatMap(checkStorage(_, catalog))
+          .flatMap(a => DenseGrid.settings(request.blueprint, request.strictBase.contains(true)).map(a -> _)) match
         case Left(problem) => emit(reject(problem))
-        case Right(assembly) =>
+        case Right((assembly, gridSettings)) =>
           val rate = assembly.recipe.standardTickRate
           val ticks = request.seconds * rate
-          val schedule = changes.flatMap(c => c.powered.map(on =>
+          val schedule = changes.sortBy(_.atMs).flatMap(c => c.powered.map(on =>
             (((c.atMs * rate + 999L) / 1000L).toInt, c.device, on)))
           val compact = request.compact.contains(true)
           val summaryOnly = request.summaryOnly.contains(true)
@@ -90,7 +91,7 @@ final case class ReplayIndustrialMessage(request: ReplayRequest) extends APIMess
           if summaryOnly then
             for
               _ <- emit(header)
-              result <- DenseSimulation.foldSummary(assembly, catalog, request.blueprint, request.seconds, schedule) {
+              result <- DenseSimulation.foldSummary(assembly, catalog, request.blueprint, request.seconds, schedule, gridSettings) {
                 (tickNumber, lastTick, totalTransfers) =>
                   emit(Json.obj(
                     "type" -> "progress".asJson,
@@ -113,7 +114,7 @@ final case class ReplayIndustrialMessage(request: ReplayRequest) extends APIMess
               _ <- emit(header)
               cursor <- DenseSimulation.fold(
                 assembly, catalog, request.seconds, Cursor(0L, Map.empty),
-                schedule, request.diagnostics.contains(true), traceIds
+                schedule, request.diagnostics.contains(true), traceIds, gridSettings
               ) { (prev, frame) =>
                 val updated = prev.total + frame.hcursor.get[Int]("transferCount").getOrElse(0)
                 val delta = compact && prev.devices.nonEmpty

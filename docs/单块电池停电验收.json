@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 7,
+  "blueprintId": "d549ef55-8dd2-459a-96a6-88e4d9b8bdb4",
+  "name": "停电验收 · 单块低容电池",
+  "baseId": "wuling_protocol_core",
+  "version": "1",
+  "entities": {
+    "feed0": {
+      "id": "feed0",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 270,
+      "config": {
+        "storageSlotGroups[0].slots[0].initialItemType": "item_iron_ore",
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "storageSlotGroups[0].slots[0].initialCount": 1
+      },
+      "tags": []
+    },
+    "belt0-1": {
+      "id": "belt0-1",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 1,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt0-2": {
+      "id": "belt0-2",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 2,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt0-3": {
+      "id": "belt0-3",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 3,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt0-7": {
+      "id": "belt0-7",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 7,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt0-8": {
+      "id": "belt0-8",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 8,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt0-9": {
+      "id": "belt0-9",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 9,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt0-13": {
+      "id": "belt0-13",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 13,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt0-14": {
+      "id": "belt0-14",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 14,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt0-15": {
+      "id": "belt0-15",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 15,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "furnace0": {
+      "id": "furnace0",
+      "definitionId": "furnance_1",
+      "position": {
+        "x": 4,
+        "y": 0
+      },
+      "rotation": 270,
+      "config": {
+        "channelRecipes": {
+          "default": "r_furnace_iron_nugget_from_iron_ore_basic"
+        }
+      },
+      "tags": []
+    },
+    "mill0": {
+      "id": "mill0",
+      "definitionId": "grinder_1",
+      "position": {
+        "x": 10,
+        "y": 0
+      },
+      "rotation": 270,
+      "config": {
+        "channelRecipes": {
+          "default": "r_crusher_iron_powder_from_iron_nugget_basic"
+        }
+      },
+      "tags": []
+    },
+    "box0": {
+      "id": "box0",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 16,
+        "y": 0
+      },
+      "rotation": 270,
+      "config": {},
+      "tags": []
+    },
+    "feed1": {
+      "id": "feed1",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 0,
+        "y": 5
+      },
+      "rotation": 270,
+      "config": {
+        "storageSlotGroups[0].slots[0].initialItemType": "item_quartz_sand",
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "storageSlotGroups[0].slots[0].initialCount": 1
+      },
+      "tags": []
+    },
+    "belt1-1": {
+      "id": "belt1-1",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 1,
+        "y": 6
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt1-2": {
+      "id": "belt1-2",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 2,
+        "y": 6
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt1-3": {
+      "id": "belt1-3",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 3,
+        "y": 6
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt1-7": {
+      "id": "belt1-7",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 7,
+        "y": 6
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt1-8": {
+      "id": "belt1-8",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 8,
+        "y": 6
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt1-9": {
+      "id": "belt1-9",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 9,
+        "y": 6
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt1-13": {
+      "id": "belt1-13",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 13,
+        "y": 6
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt1-14": {
+      "id": "belt1-14",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 14,
+        "y": 6
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt1-15": {
+      "id": "belt1-15",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 15,
+        "y": 6
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "furnace1": {
+      "id": "furnace1",
+      "definitionId": "furnance_1",
+      "position": {
+        "x": 4,
+        "y": 5
+      },
+      "rotation": 270,
+      "config": {
+        "channelRecipes": {
+          "default": "r_furnace_quartz_glass_from_quartz_sand_basic"
+        }
+      },
+      "tags": []
+    },
+    "mill1": {
+      "id": "mill1",
+      "definitionId": "grinder_1",
+      "position": {
+        "x": 10,
+        "y": 5
+      },
+      "rotation": 270,
+      "config": {
+        "channelRecipes": {
+          "default": "r_crusher_quartz_powder_from_quartz_glass_basic"
+        }
+      },
+      "tags": []
+    },
+    "box1": {
+      "id": "box1",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 16,
+        "y": 5
+      },
+      "rotation": 270,
+      "config": {},
+      "tags": []
+    },
+    "feed2": {
+      "id": "feed2",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 0,
+        "y": 10
+      },
+      "rotation": 270,
+      "config": {
+        "storageSlotGroups[0].slots[0].initialItemType": "item_plant_moss_1",
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "storageSlotGroups[0].slots[0].initialCount": 1
+      },
+      "tags": []
+    },
+    "belt2-1": {
+      "id": "belt2-1",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 1,
+        "y": 11
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt2-2": {
+      "id": "belt2-2",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 2,
+        "y": 11
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt2-3": {
+      "id": "belt2-3",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 3,
+        "y": 11
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt2-7": {
+      "id": "belt2-7",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 7,
+        "y": 11
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt2-8": {
+      "id": "belt2-8",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 8,
+        "y": 11
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt2-9": {
+      "id": "belt2-9",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 9,
+        "y": 11
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt2-13": {
+      "id": "belt2-13",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 13,
+        "y": 11
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt2-14": {
+      "id": "belt2-14",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 14,
+        "y": 11
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt2-15": {
+      "id": "belt2-15",
+      "definitionId": "belt_straight_1x1",
+      "position": {
+        "x": 15,
+        "y": 11
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "furnace2": {
+      "id": "furnace2",
+      "definitionId": "furnance_1",
+      "position": {
+        "x": 4,
+        "y": 10
+      },
+      "rotation": 270,
+      "config": {
+        "channelRecipes": {
+          "default": "r_furnace_carbon_mtl_from_moss_1_basic"
+        }
+      },
+      "tags": []
+    },
+    "mill2": {
+      "id": "mill2",
+      "definitionId": "grinder_1",
+      "position": {
+        "x": 10,
+        "y": 10
+      },
+      "rotation": 270,
+      "config": {
+        "channelRecipes": {
+          "default": "r_crusher_carbon_powder_from_carbon_mtl_basic"
+        }
+      },
+      "tags": []
+    },
+    "box2": {
+      "id": "box2",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 16,
+        "y": 10
+      },
+      "rotation": 270,
+      "config": {},
+      "tags": []
+    },
+    "power5-3": {
+      "id": "power5-3",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 5,
+        "y": 3
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "power13-3": {
+      "id": "power13-3",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 13,
+        "y": 3
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "power5-8": {
+      "id": "power5-8",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 5,
+        "y": 8
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "power13-8": {
+      "id": "power13-8",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 13,
+        "y": 8
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "battery": {
+      "id": "battery",
+      "definitionId": "power_sta_1",
+      "position": {
+        "x": 8,
+        "y": 13
+      },
+      "rotation": 0,
+      "config": {
+        "storageSlotGroups[0].slots[0].initialItemType": "item_proc_battery_1",
+        "storageSlotGroups[0].slots[0].initialCount": 1,
+        "storageSlotGroups[0].slots[0].ignoreStock": false
+      },
+      "tags": []
+    },
+    "grid": {
+      "id": "grid",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 9,
+        "y": 20
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "load2-15": {
+      "id": "load2-15",
+      "definitionId": "mix_pool_2",
+      "position": {
+        "x": 2,
+        "y": 15
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "load2-22": {
+      "id": "load2-22",
+      "definitionId": "mix_pool_2",
+      "position": {
+        "x": 2,
+        "y": 22
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "load12-15": {
+      "id": "load12-15",
+      "definitionId": "mix_pool_2",
+      "position": {
+        "x": 12,
+        "y": 15
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "load12-22": {
+      "id": "load12-22",
+      "definitionId": "mix_pool_2",
+      "position": {
+        "x": 12,
+        "y": 22
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    }
+  },
+  "entityOrder": [
+    "feed0",
+    "belt0-1",
+    "belt0-2",
+    "belt0-3",
+    "belt0-7",
+    "belt0-8",
+    "belt0-9",
+    "belt0-13",
+    "belt0-14",
+    "belt0-15",
+    "furnace0",
+    "mill0",
+    "box0",
+    "feed1",
+    "belt1-1",
+    "belt1-2",
+    "belt1-3",
+    "belt1-7",
+    "belt1-8",
+    "belt1-9",
+    "belt1-13",
+    "belt1-14",
+    "belt1-15",
+    "furnace1",
+    "mill1",
+    "box1",
+    "feed2",
+    "belt2-1",
+    "belt2-2",
+    "belt2-3",
+    "belt2-7",
+    "belt2-8",
+    "belt2-9",
+    "belt2-13",
+    "belt2-14",
+    "belt2-15",
+    "furnace2",
+    "mill2",
+    "box2",
+    "power5-3",
+    "power13-3",
+    "power5-8",
+    "power13-8",
+    "battery",
+    "grid",
+    "load2-15",
+    "load2-22",
+    "load12-15",
+    "load12-22"
+  ],
+  "slotLinks": [],
+  "regions": [],
+  "description": "运行 60 秒。负载 445 kW，基础供电 200 kW，在线自动备用已关闭。热能池供电 40 秒，45 秒时存电耗尽，三线停机。",
+  "initialGridPoint": {
+    "x": 0,
+    "y": 0
+  },
+  "createdAt": "2026-12-27T09:57:30.977Z",
+  "updatedAt": "2026-12-27T09:57:30.978Z",
+  "aicGrid": {
+    "enabled": true,
+    "baseKw": 200,
+    "stored": 2225,
+    "autoBackup": false
+  }
+}
